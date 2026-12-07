@@ -22,7 +22,12 @@ summary:focus-visible,
   }
 }
 
-/* 3. Prekidač Tamne/Svetle teme u zaglavlju */
+/* 3. Sprečavanje horizontalnog prelivanja na mobilnim ekranima */
+html, body {
+  overflow-x: clip;
+}
+
+/* 4. Prekidač Tamne/Svetle teme u zaglavlju */
 .site-controls {
   display: inline-flex;
   align-items: center;
@@ -38,7 +43,7 @@ summary:focus-visible,
   height: 36px;
   border-radius: 999px;
   border: 1px solid rgba(85, 40, 201, 0.22);
-  background: rgba(85, 40, 201, 0.07);
+  background: rgba(85, 40, 201, 0.08);
   color: #2c1e5a;
   font-size: 16px;
   line-height: 1;
@@ -47,11 +52,11 @@ summary:focus-visible,
 }
 
 .theme-toggle:hover {
-  background: rgba(85, 40, 201, 0.15);
+  background: rgba(85, 40, 201, 0.16);
   border-color: rgba(85, 40, 201, 0.45);
 }
 
-/* 4. Bedž za prošireno gradivo */
+/* 5. Bedž za prošireno gradivo */
 .extended-badge {
   display: inline-block;
   margin-left: 8px;
@@ -66,215 +71,846 @@ summary:focus-visible,
   vertical-align: middle;
 }
 
-/* 5. Tamna tema (Dark Mode) */
+/* =========================================================
+   6. TAMNA TEMA (Dark Mode) — kompletan sistem varijabli i boja
+   ========================================================= */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1221;
-  --surface: #171c31;
-  --surface-2: #1f2640;
-  --card: #171c31;
-  --text: #eef1ff;
+  --paper: #0f1221;
   --ink: #eef1ff;
-  --muted: #b4bddb;
-  --line: rgba(180, 192, 235, 0.16);
-  --border: rgba(180, 192, 235, 0.16);
-  --accent: #9b7bff;
-  --accent-strong: #b49cff;
+  --muted: #b6c0de;
+  --purple: #b197ff;
+  --lav: #222947;
+  --lime: #d7ff64;
+  --line: rgba(186, 198, 240, 0.18);
 }
 
 html[data-theme="dark"] body {
-  background: #0f1221 !important;
-  color: #eef1ff !important;
+  background: #0f1221;
+  color: #eef1ff;
 }
 
+/* Zaglavlje i navigacija */
 html[data-theme="dark"] .site-header {
-  background: rgba(15, 18, 33, 0.92) !important;
-  border-bottom-color: rgba(180, 192, 235, 0.15) !important;
+  background: rgba(15, 18, 33, 0.94);
+  border-bottom-color: rgba(186, 198, 240, 0.16);
 }
 
-html[data-theme="dark"] .brand,
-html[data-theme="dark"] h1,
-html[data-theme="dark"] h2,
-html[data-theme="dark"] h3,
-html[data-theme="dark"] h4,
-html[data-theme="dark"] strong,
+html[data-theme="dark"] .brand {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .brand > span:first-child {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .brand > span:last-child {
+  color: #b89eff;
+}
+
 html[data-theme="dark"] .site-menu a {
-  color: #eef1ff !important;
+  color: #cfd7f2;
 }
 
 html[data-theme="dark"] .site-menu a:hover,
 html[data-theme="dark"] .site-menu a.active {
-  color: #c4b0ff !important;
-  background: rgba(155, 123, 255, 0.16) !important;
+  background: rgba(124, 77, 255, 0.22);
+  color: #ffffff;
 }
 
-html[data-theme="dark"] .site-menu.open {
-  background: #171c31 !important;
-  border-color: rgba(180, 192, 235, 0.18) !important;
+html[data-theme="dark"] .menu-toggle {
+  background: #222947;
+  border: 1px solid rgba(186, 198, 240, 0.24);
 }
 
 html[data-theme="dark"] .menu-toggle i {
-  background: #eef1ff !important;
+  background: #eef1ff;
+}
+
+@media (max-width: 1050px) {
+  html[data-theme="dark"] .site-menu {
+    background: #171c31;
+    border-color: rgba(186, 198, 240, 0.2);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  }
 }
 
 html[data-theme="dark"] .site-script-switch {
-  background: #1f2640 !important;
-  border-color: rgba(180, 192, 235, 0.2) !important;
+  background: #202744;
+  border: 1px solid rgba(186, 198, 240, 0.18);
 }
 
 html[data-theme="dark"] .site-script-switch button {
-  color: #c7d0ee !important;
+  color: #c7d0ee;
 }
 
 html[data-theme="dark"] .site-script-switch button.active {
-  background: #7c4dff !important;
-  color: #ffffff !important;
+  background: #7c4dff;
+  color: #ffffff;
 }
 
 html[data-theme="dark"] .theme-toggle {
-  background: #1f2640;
-  border-color: rgba(180, 192, 235, 0.25);
+  background: #202744;
+  border-color: rgba(186, 198, 240, 0.24);
   color: #ffe082;
 }
 
 html[data-theme="dark"] .theme-toggle:hover {
-  background: #2a3356;
-  border-color: rgba(196, 176, 255, 0.5);
+  background: #2b3459;
+  border-color: rgba(196, 176, 255, 0.55);
 }
 
 html[data-theme="dark"] .extended-badge {
-  background: rgba(155, 123, 255, 0.22);
-  color: #d6c8ff;
+  background: rgba(155, 123, 255, 0.24);
+  color: #e0d4ff;
 }
 
-html[data-theme="dark"] p,
-html[data-theme="dark"] li,
-html[data-theme="dark"] small,
-html[data-theme="dark"] .breadcrumbs,
-html[data-theme="dark"] .breadcrumbs a,
-html[data-theme="dark"] .site-footer {
+/* Primarna dugmad (.cta, .next) — NIKAD var(--ink) u tamnoj temi */
+html[data-theme="dark"] .cta,
+html[data-theme="dark"] .next {
+  background: linear-gradient(135deg, #7c4dff, #6334e6);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(124, 77, 255, 0.34);
+}
+
+html[data-theme="dark"] .cta:hover,
+html[data-theme="dark"] .next:hover {
+  background: linear-gradient(135deg, #8b61ff, #7143f2);
+}
+
+/* Početna stranica (/) */
+html[data-theme="dark"] .home-hero {
+  background: linear-gradient(150deg, #121629 20%, #1c183c 100%);
+  border-bottom: 1px solid rgba(186, 198, 240, 0.12);
+}
+
+html[data-theme="dark"] .home-hero h1 {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .home-hero h1 em {
+  color: #b89eff;
+}
+
+html[data-theme="dark"] .home-hero .lead {
   color: #c7d0ee;
 }
 
-html[data-theme="dark"] .home-hero,
-html[data-theme="dark"] .area-overview-head {
-  background: linear-gradient(135deg, #171c31 0%, #1d1a3d 100%) !important;
-  border-color: rgba(180, 192, 235, 0.14) !important;
+html[data-theme="dark"] .home-symbols {
+  background: #1b1738;
+  border: 1px solid rgba(186, 198, 240, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
 }
 
-html[data-theme="dark"] .area-card,
-html[data-theme="dark"] .lesson-card,
-html[data-theme="dark"] .area-progress,
-html[data-theme="dark"] .smart-area-card,
-html[data-theme="dark"] .smart-question-card,
+html[data-theme="dark"] .home-symbols > span:first-child {
+  background: #d7ff64;
+  color: #17142e;
+}
+
+html[data-theme="dark"] .home-symbols > strong {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .continue-learning {
+  background: rgba(23, 28, 49, 0.92);
+  border-color: rgba(177, 151, 255, 0.35);
+}
+
+html[data-theme="dark"] .continue-button {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .continue-button b {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .area-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.16);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .area-card:hover {
+  background: #1e2540;
+  border-color: rgba(177, 151, 255, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] .area-card h3 {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .area-card > b {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .area-card.initial > span { background: #d7ff64; color: #1d2b05; }
+html[data-theme="dark"] .area-card.natural > span { background: #1e355c; color: #9bc5ff; }
+html[data-theme="dark"] .area-card.divisibility > span { background: #4a3312; color: #ffd080; }
+html[data-theme="dark"] .area-card.sets > span { background: #153c47; color: #8be4f5; }
+html[data-theme="dark"] .area-card.fractions > span { background: #372059; color: #deb8ff; }
+html[data-theme="dark"] .area-card.geometry > span { background: #133f35; color: #7ef0cf; }
+
+/* Pregled oblasti (/oblast.html) */
+html[data-theme="dark"] .area-overview {
+  background: #0f1221;
+}
+
+html[data-theme="dark"] .area-overview-head {
+  background: transparent;
+}
+
+html[data-theme="dark"] .area-overview-head h1 {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .area-progress {
+  background: linear-gradient(135deg, #171c31, #201c40);
+  border-color: rgba(177, 151, 255, 0.28);
+}
+
+html[data-theme="dark"] .area-progress > div:first-child strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .progress-track {
+  background: #262e4d;
+}
+
+html[data-theme="dark"] .reset-progress {
+  color: #a9b5d9;
+}
+
+html[data-theme="dark"] .reset-progress:hover {
+  color: #ff94a8;
+}
+
+html[data-theme="dark"] .smart-area-card {
+  background: linear-gradient(135deg, #211942, #342466);
+  border-color: rgba(177, 151, 255, 0.36);
+}
+
+html[data-theme="dark"] .smart-weak {
+  background: #463573;
+  border-color: #8470b8;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .smart-weak.disabled {
+  opacity: 0.68;
+  color: #dfd9f5;
+}
+
+html[data-theme="dark"] .lesson-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.16);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .lesson-card:hover {
+  background: #1e2540;
+  border-color: rgba(177, 151, 255, 0.52);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .lesson-card > span {
+  background: #252d4f;
+  color: #ccb9ff;
+}
+
+html[data-theme="dark"] .lesson-card small {
+  color: #b89eff;
+}
+
+html[data-theme="dark"] .lesson-card h2 {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .lesson-card > b {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .lesson-card.test {
+  background: #192425;
+  border-color: rgba(215, 255, 100, 0.42);
+}
+
+html[data-theme="dark"] .lesson-card.test > span,
+html[data-theme="dark"] .lesson-card.completed > span {
+  background: #d7ff64;
+  color: #17142e;
+}
+
+html[data-theme="dark"] .lesson-card.practice {
+  background: #1d1a38;
+  border-color: rgba(177, 151, 255, 0.34);
+}
+
+html[data-theme="dark"] .lesson-card.completed {
+  background: #172421;
+  border-color: rgba(163, 230, 53, 0.45);
+}
+
+html[data-theme="dark"] .completion-badge {
+  color: #bef264;
+}
+
+/* Navigacija lekcije (/lekcija.html) */
+html[data-theme="dark"] .lesson-nav {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .lesson-nav > a {
+  background: transparent;
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .lesson-nav > a:hover {
+  background: rgba(124, 77, 255, 0.18);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lesson-nav .lesson-overview-link {
+  background: #232a47;
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .lesson-complete-note {
+  background: rgba(163, 230, 53, 0.18);
+  color: #d9f99d;
+}
+
+html[data-theme="dark"] .best-score-note {
+  background: #232a47;
+  color: #d4c4ff;
+}
+
+/* Lekcije i SVG ilustracije (čuvamo originalni .lesson raspored bez kvarenja margina) */
+html[data-theme="dark"] .lesson {
+  background: #181433;
+}
+
+html[data-theme="dark"] .term-lesson {
+  background: linear-gradient(145deg, #181433, #231c45);
+}
+
+html[data-theme="dark"] .angle-anatomy,
+html[data-theme="dark"] .geometry-board,
+html[data-theme="dark"] .geometry-extra-visual,
+html[data-theme="dark"] .term-geometry,
+html[data-theme="dark"] .digit-detector,
+html[data-theme="dark"] .last-two,
+html[data-theme="dark"] .digit-sum,
+html[data-theme="dark"] .relation-formula,
+html[data-theme="dark"] .rounding-visual {
+  background: #13172c;
+  border: 1px solid rgba(186, 198, 240, 0.2);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .angle-anatomy p,
+html[data-theme="dark"] .last-two i,
+html[data-theme="dark"] .rounding-visual small {
+  color: #cfd7f2;
+}
+
+html[data-theme="dark"] .angle-anatomy strong,
+html[data-theme="dark"] .digit-detector > strong,
+html[data-theme="dark"] .digit-detector i,
+html[data-theme="dark"] .relation-formula b,
+html[data-theme="dark"] .rounding-visual strong {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .digit-detector span {
+  border-color: rgba(186, 198, 240, 0.22);
+  background: #1b213b;
+}
+
+html[data-theme="dark"] .last-two strong {
+  border-color: #a78bfa;
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .digit-sum b {
+  background: #252d4f;
+  color: #d6c8ff;
+}
+
+html[data-theme="dark"] .digit-sum strong {
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .rounding-visual i {
+  background: #d7ff64;
+  color: #17142e;
+}
+
+html[data-theme="dark"] .angle-type-grid svg,
+html[data-theme="dark"] .line-relation-grid svg {
+  background: #13172c;
+  border: 1px solid rgba(186, 198, 240, 0.16);
+}
+
+html[data-theme="dark"] .angle-anatomy line,
+html[data-theme="dark"] .angle-type-grid line,
+html[data-theme="dark"] .geometry-board line,
+html[data-theme="dark"] .line-relation-grid line,
+html[data-theme="dark"] .geometry-extra-visual line,
+html[data-theme="dark"] .geometry-extra-visual polyline,
+html[data-theme="dark"] .geometry-extra-visual polygon,
+html[data-theme="dark"] .term-geometry line,
+html[data-theme="dark"] .term-geometry path {
+  stroke: #a78bfa;
+}
+
+html[data-theme="dark"] .angle-anatomy path,
+html[data-theme="dark"] .angle-type-grid path,
+html[data-theme="dark"] .line-relation-grid .right-angle,
+html[data-theme="dark"] .geometry-extra-visual .arc,
+html[data-theme="dark"] .geometry-extra-visual .construction {
+  stroke: #ff7eb3;
+}
+
+html[data-theme="dark"] .angle-anatomy .angle-alpha,
+html[data-theme="dark"] .geometry-extra-visual .measure {
+  fill: #ff7eb3;
+}
+
+html[data-theme="dark"] .angle-anatomy circle,
+html[data-theme="dark"] .angle-type-grid circle,
+html[data-theme="dark"] .geometry-board circle,
+html[data-theme="dark"] .line-relation-grid circle,
+html[data-theme="dark"] .geometry-extra-visual circle,
+html[data-theme="dark"] .term-geometry circle {
+  fill: #d7ff64;
+  stroke: #13172c;
+}
+
+html[data-theme="dark"] .angle-anatomy text,
+html[data-theme="dark"] .geometry-board text,
+html[data-theme="dark"] .line-relation-grid text,
+html[data-theme="dark"] .geometry-extra-visual text,
+html[data-theme="dark"] .term-geometry text {
+  fill: #eef1ff;
+}
+
+html[data-theme="dark"] .geometry-board marker path {
+  fill: #a78bfa;
+}
+
+html[data-theme="dark"] .geometry-board .geo-plane path {
+  fill: rgba(167, 139, 250, 0.16);
+  stroke: #a78bfa;
+}
+
+/* Kvizovi i testovi u lekcijama */
+html[data-theme="dark"] .quiz,
+html[data-theme="dark"] .final-test {
+  background: #0f1221;
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .score {
+  background: #222947;
+  border: 1px solid rgba(186, 198, 240, 0.18);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .score strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .readiness-scale span,
+html[data-theme="dark"] .grade-scale span {
+  background: #202744;
+  border: 1px solid rgba(186, 198, 240, 0.2);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .readiness-scale span b,
+html[data-theme="dark"] .readiness-scale span strong,
+html[data-theme="dark"] .grade-scale span b,
+html[data-theme="dark"] .grade-scale span strong {
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .question-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  color: #eef1ff;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] .question-card h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .question-meta span:last-child {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .answer-grid button {
+  background: #202845;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .answer-grid button:hover:not(:disabled) {
+  background: #2b355c;
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .answer-grid button.correct,
+html[data-theme="dark"] .answer-grid button.correct-answer,
+html[data-theme="dark"] .term-mini .answer-grid button.correct {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+html[data-theme="dark"] .answer-grid button.wrong,
+html[data-theme="dark"] .answer-grid button.wrong-answer,
+html[data-theme="dark"] .term-mini .answer-grid button.wrong {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
+  color: #fee2e2;
+}
+
+html[data-theme="dark"] .term-mini [data-mini-feedback].correct {
+  color: #86efac;
+}
+
+html[data-theme="dark"] .term-mini [data-mini-feedback].wrong {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .result {
+  background: #1a2038;
+  border: 1px solid rgba(177, 151, 255, 0.26);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .result-icon {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lesson-picker a {
+  background: #1f2642;
+  border-color: rgba(186, 198, 240, 0.2);
+  color: #d6c8ff;
+}
+
+/* Pametno vežbanje (/pametno-vezbanje.html) */
+html[data-theme="dark"] .smart-practice-page {
+  background: linear-gradient(180deg, #161a32 0%, #0f1221 360px);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .smart-head h1,
+html[data-theme="dark"] .practice-session-head h1 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .smart-head > p:last-child {
+  color: #c7d0ee;
+}
+
+html[data-theme="dark"] .practice-notice,
+html[data-theme="dark"] .resume-session {
+  background: #1c223d;
+  border-color: rgba(177, 151, 255, 0.42);
+  color: #dfd4ff;
+}
+
 html[data-theme="dark"] .level-card,
 html[data-theme="dark"] .weak-start,
-html[data-theme="dark"] .practice-result,
-html[data-theme="dark"] .lesson article,
-html[data-theme="dark"] .lesson aside,
-html[data-theme="dark"] .question-card,
-html[data-theme="dark"] .result,
-html[data-theme="dark"] .term-example-grid article,
-html[data-theme="dark"] .classroom-card,
-html[data-theme="dark"] .classroom-layout aside,
-html[data-theme="dark"] .continue-learning,
-html[data-theme="dark"] .lesson-nav a {
-  background: #171c31 !important;
-  border-color: rgba(180, 192, 235, 0.16) !important;
-  color: #eef1ff !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+html[data-theme="dark"] .smart-question-card,
+html[data-theme="dark"] .practice-result {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  color: #eef1ff;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
 }
 
-html[data-theme="dark"] .area-card:hover,
-html[data-theme="dark"] .lesson-card:hover,
 html[data-theme="dark"] .level-card:hover {
-  background: #1f2640 !important;
-  border-color: rgba(155, 123, 255, 0.5) !important;
+  background: #1f2642;
+  border-color: rgba(177, 151, 255, 0.55);
 }
 
-html[data-theme="dark"] .remember,
-html[data-theme="dark"] .class-formula,
-html[data-theme="dark"] .help-panel,
-html[data-theme="dark"] .practice-diagram,
-html[data-theme="dark"] .repeat-recommendations,
-html[data-theme="dark"] .topic-result,
-html[data-theme="dark"] .result-metrics p,
-html[data-theme="dark"] .smart-topic-stats li {
-  background: #1f2640 !important;
-  border-color: rgba(180, 192, 235, 0.18) !important;
-  color: #eef1ff !important;
+html[data-theme="dark"] .level-card strong {
+  color: #ffffff;
 }
 
-html[data-theme="dark"] input,
-html[data-theme="dark"] select,
-html[data-theme="dark"] textarea {
-  background: #101426 !important;
-  color: #eef1ff !important;
-  border-color: rgba(180, 192, 235, 0.3) !important;
+html[data-theme="dark"] .weak-start button,
+html[data-theme="dark"] .practice-answer-form button,
+html[data-theme="dark"] .next-practice,
+html[data-theme="dark"] .result-actions button {
+  background: #7c4dff;
+  color: #ffffff;
 }
 
-html[data-theme="dark"] .practice-choices button,
-html[data-theme="dark"] .answer-grid button,
-html[data-theme="dark"] .touch-choices button,
-html[data-theme="dark"] .touch-keypad button,
-html[data-theme="dark"] .stage-list button,
-html[data-theme="dark"] .new-variant,
+html[data-theme="dark"] .weak-start button:disabled {
+  background: #252d4b;
+  color: #8f9bc0;
+}
+
+html[data-theme="dark"] .result-actions a {
+  background: #232a47;
+  color: #d8caff;
+}
+
+html[data-theme="dark"] .level-pill.basic {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+
+html[data-theme="dark"] .level-pill.medium {
+  background: rgba(234, 179, 8, 0.22);
+  color: #fde047;
+}
+
+html[data-theme="dark"] .level-pill.advanced {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
 html[data-theme="dark"] .exit-practice,
-html[data-theme="dark"] .reset-progress,
-html[data-theme="dark"] [data-hint],
-html[data-theme="dark"] [data-solution] {
-  background: #202845 !important;
-  color: #eef1ff !important;
-  border-color: rgba(180, 192, 235, 0.22) !important;
+html[data-theme="dark"] .new-variant {
+  background: transparent;
+  border: 0;
+  color: #c4b0ff;
 }
 
-html[data-theme="dark"] .practice-choices button:hover:not(:disabled),
-html[data-theme="dark"] .answer-grid button:hover:not(:disabled),
-html[data-theme="dark"] .touch-choices button:hover:not(:disabled) {
-  background: #2c355c !important;
-  border-color: #9b7bff !important;
+html[data-theme="dark"] .session-progress {
+  background: #262e4d;
 }
 
-html[data-theme="dark"] .practice-choices button.chosen-correct,
-html[data-theme="dark"] .answer-grid button.correct,
-html[data-theme="dark"] .touch-choices button.correct {
-  background: rgba(34, 197, 94, 0.22) !important;
-  border-color: #4ade80 !important;
-  color: #dcfce7 !important;
+html[data-theme="dark"] .practice-diagram {
+  background: #13172c;
+  border: 1px solid rgba(186, 198, 240, 0.18);
 }
 
-html[data-theme="dark"] .practice-choices button.chosen-wrong,
-html[data-theme="dark"] .answer-grid button.wrong,
-html[data-theme="dark"] .touch-choices button.wrong {
-  background: rgba(239, 68, 68, 0.22) !important;
-  border-color: #f87171 !important;
-  color: #fee2e2 !important;
+html[data-theme="dark"] .practice-diagram line,
+html[data-theme="dark"] .practice-diagram circle,
+html[data-theme="dark"] .practice-diagram rect,
+html[data-theme="dark"] .practice-diagram polygon,
+html[data-theme="dark"] .practice-diagram path {
+  stroke: #d9e0ff;
 }
 
-html[data-theme="dark"] .practice-diagram svg line,
-html[data-theme="dark"] .practice-diagram svg circle,
-html[data-theme="dark"] .practice-diagram svg rect,
-html[data-theme="dark"] .practice-diagram svg polygon,
-html[data-theme="dark"] .practice-diagram svg path {
-  stroke: #d9dfff;
-}
-
-html[data-theme="dark"] .practice-diagram svg text {
+html[data-theme="dark"] .practice-diagram text {
   fill: #eef1ff;
 }
 
-html[data-theme="dark"] .practice-diagram svg circle:not([r="45"]):not(.accent-point) {
+html[data-theme="dark"] .practice-diagram circle.accent-point {
+  fill: #b197ff;
+  stroke: #b197ff;
+}
+
+html[data-theme="dark"] .practice-diagram .smart-venn rect,
+html[data-theme="dark"] .practice-diagram .strip-empty,
+html[data-theme="dark"] .practice-diagram .strip-frame {
+  fill: #13172c;
+}
+
+html[data-theme="dark"] .practice-diagram .strip-empty,
+html[data-theme="dark"] .practice-diagram .strip-frame {
+  stroke: #a78bfa;
+}
+
+html[data-theme="dark"] .practice-diagram .grid {
+  stroke: rgba(186, 198, 240, 0.16);
+}
+
+html[data-theme="dark"] .practice-diagram marker path {
   fill: #eef1ff;
 }
 
+html[data-theme="dark"] .practice-prompt {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .practice-answer-form input {
+  background: #101426;
+  border-color: rgba(186, 198, 240, 0.3);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .practice-answer-form input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.22);
+}
+
+html[data-theme="dark"] .practice-choices button {
+  background: #202845;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .practice-choices button:hover:not(:disabled) {
+  background: #2b355c;
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .practice-choices button.chosen-correct {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+html[data-theme="dark"] .practice-choices button.chosen-wrong {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
+  color: #fee2e2;
+}
+
+html[data-theme="dark"] .practice-feedback.wrong {
+  color: #ff94a8;
+}
+
+html[data-theme="dark"] .practice-feedback.correct {
+  color: #86efac;
+}
+
+html[data-theme="dark"] .practice-feedback.solution {
+  color: #c9b8ff;
+}
+
+html[data-theme="dark"] .help-actions button {
+  background: #252d4f;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #e0d4ff;
+}
+
+html[data-theme="dark"] .help-panel.hint {
+  background: #2c2614;
+  border-color: #b4932a;
+  color: #fef08a;
+}
+
+html[data-theme="dark"] .help-panel.solution {
+  background: #201c3d;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #ece6ff;
+}
+
+html[data-theme="dark"] .practice-result h1 {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .first-try-note {
+  color: #b6c0de;
+}
+
+html[data-theme="dark"] .result-metrics.smart p {
+  background: #202744;
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .eventual-score,
+html[data-theme="dark"] .topic-result.good {
+  background: rgba(34, 197, 94, 0.18);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .topic-result.repeat {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+}
+
+html[data-theme="dark"] .topic-result a {
+  background: #1b223d;
+  color: #d8caff;
+}
+
+/* Školski čas (/cas.html) */
+html[data-theme="dark"] #classroom-root {
+  background: linear-gradient(145deg, #13172b 0%, #0f1221 55%, #151e2e 100%);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .classroom-top h1 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .classroom-top p {
+  color: #b6c0de;
+}
+
+html[data-theme="dark"] .class-back {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .classroom-actions a,
+html[data-theme="dark"] .classroom-actions button {
+  background: #1f2642;
+  border-color: rgba(186, 198, 240, 0.25);
+  color: #dfd4ff;
+}
+
+html[data-theme="dark"] .classroom-actions a:hover,
+html[data-theme="dark"] .classroom-actions button:hover {
+  background: #2b355c;
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .classroom-progress {
+  background: #262e4d;
+}
+
+html[data-theme="dark"] .classroom-layout > aside {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .classroom-layout > aside h2 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .classroom-layout > aside > ul {
+  color: #c7d0ee;
+}
+
+html[data-theme="dark"] .stage-list button {
+  background: transparent;
+  color: #cfd7f2;
+}
+
+html[data-theme="dark"] .stage-list button:hover,
+html[data-theme="dark"] .stage-list button.active {
+  background: #272f54;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .stage-list b {
+  background: #252d4f;
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .stage-list .active b {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .stage-list small {
+  color: #9da9cf;
+}
+
+html[data-theme="dark"] .classroom-error a {
+  color: #c4b0ff;
+}
+
+/* Fokus prsten u tamnoj temi */
 html[data-theme="dark"] a:focus-visible,
 html[data-theme="dark"] button:focus-visible,
 html[data-theme="dark"] input:focus-visible,
 html[data-theme="dark"] summary:focus-visible {
   outline-color: #c4b0ff;
-}
-
-/* 6. Sprečavanje horizontalnog prelivanja na mobilnim ekranima */
-html, body {
-  overflow-x: clip;
 }
