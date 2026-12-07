@@ -2,3 +2,81 @@
 .segment-symbol::before,.vector-symbol::before{position:absolute;top:1px;right:0;left:0;height:1.5px;background:currentColor;content:""}
 .vector-symbol::after{position:absolute;top:-1px;right:-1px;width:6px;height:6px;border-top:1.5px solid;border-right:1.5px;transform:rotate(45deg);content:""}
 .ray-symbol{display:inline-block;font-family:serif;font-style:italic;white-space:nowrap}
+
+/* Globalno poravnanje razlomaka u rečenicama, formulama, kvizovima i časovima */
+.math-fraction{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  min-width:1.25em;
+  margin:0 .14em;
+  line-height:1.05;
+  text-align:center;
+  font-size:.84em;
+  position:relative;
+  top:.08em;
+}
+.math-fraction>span{
+  display:block;
+  width:100%;
+  line-height:1.05;
+}
+.math-fraction>span:first-child{
+  padding:0 .22em .1em;
+  border-bottom:.095em solid currentColor;
+}
+.math-fraction>span:last-child{
+  padding:.1em .22em 0;
+}
+
+/* Prored u rečenicama i listama sa razlomcima da se redovi ne sudaraju */
+p:has(.math-fraction),
+li:has(.math-fraction),
+.remember p:has(.math-fraction){
+  line-height:2.15;
+}
+
+/* Formule i jednakosti: razlomačka crta u istoj osi sa znakom =, +, −, ·, : */
+.fraction-quotient strong,
+.fraction-property>div,
+.operation-rule>div,
+.long-operation{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:.24em;
+}
+.long-operation>span{
+  display:inline-flex;
+  align-items:center;
+  gap:.12em;
+}
+.fraction-quotient strong .math-fraction,
+.fraction-property .math-fraction,
+.operation-rule .math-fraction,
+.long-operation .math-fraction,
+.fraction-visual strong .math-fraction,
+.fraction-type-grid article>strong .math-fraction,
+.decimal-fraction-grid .math-fraction,
+.class-formula .math-fraction{
+  font-size:.92em;
+  top:.09em;
+}
+.answer-grid .math-fraction,
+.practice-choices .math-fraction,
+.touch-choices .math-fraction{
+  font-size:.96em;
+  top:.06em;
+}
+.question-card .math-fraction,
+.practice-prompt .math-fraction{
+  font-size:.9em;
+  top:.08em;
+}
+.result-icon .math-fraction{
+  font-size:.65em;
+  top:0;
+}
