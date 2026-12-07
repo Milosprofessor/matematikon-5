@@ -1,0 +1,280 @@
+/* MatematikON 5 — Pristupačnost (:focus-visible, reduced-motion), Tamna tema i bedževi */
+
+/* 1. Tastaturna pristupačnost */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #6b3df0;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* 2. Poštovanje sistemskog smanjenja pokreta */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3. Prekidač Tamne/Svetle teme u zaglavlju */
+.site-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(85, 40, 201, 0.22);
+  background: rgba(85, 40, 201, 0.07);
+  color: #2c1e5a;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(85, 40, 201, 0.15);
+  border-color: rgba(85, 40, 201, 0.45);
+}
+
+/* 4. Bedž za prošireno gradivo */
+.extended-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(85, 40, 201, 0.12);
+  color: #4b23b3;
+  vertical-align: middle;
+}
+
+/* 5. Tamna tema (Dark Mode) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1221;
+  --surface: #171c31;
+  --surface-2: #1f2640;
+  --card: #171c31;
+  --text: #eef1ff;
+  --ink: #eef1ff;
+  --muted: #b4bddb;
+  --line: rgba(180, 192, 235, 0.16);
+  --border: rgba(180, 192, 235, 0.16);
+  --accent: #9b7bff;
+  --accent-strong: #b49cff;
+}
+
+html[data-theme="dark"] body {
+  background: #0f1221 !important;
+  color: #eef1ff !important;
+}
+
+html[data-theme="dark"] .site-header {
+  background: rgba(15, 18, 33, 0.92) !important;
+  border-bottom-color: rgba(180, 192, 235, 0.15) !important;
+}
+
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] .site-menu a {
+  color: #eef1ff !important;
+}
+
+html[data-theme="dark"] .site-menu a:hover,
+html[data-theme="dark"] .site-menu a.active {
+  color: #c4b0ff !important;
+  background: rgba(155, 123, 255, 0.16) !important;
+}
+
+html[data-theme="dark"] .site-menu.open {
+  background: #171c31 !important;
+  border-color: rgba(180, 192, 235, 0.18) !important;
+}
+
+html[data-theme="dark"] .menu-toggle i {
+  background: #eef1ff !important;
+}
+
+html[data-theme="dark"] .site-script-switch {
+  background: #1f2640 !important;
+  border-color: rgba(180, 192, 235, 0.2) !important;
+}
+
+html[data-theme="dark"] .site-script-switch button {
+  color: #c7d0ee !important;
+}
+
+html[data-theme="dark"] .site-script-switch button.active {
+  background: #7c4dff !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: #1f2640;
+  border-color: rgba(180, 192, 235, 0.25);
+  color: #ffe082;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+  background: #2a3356;
+  border-color: rgba(196, 176, 255, 0.5);
+}
+
+html[data-theme="dark"] .extended-badge {
+  background: rgba(155, 123, 255, 0.22);
+  color: #d6c8ff;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .breadcrumbs,
+html[data-theme="dark"] .breadcrumbs a,
+html[data-theme="dark"] .site-footer {
+  color: #c7d0ee;
+}
+
+html[data-theme="dark"] .home-hero,
+html[data-theme="dark"] .area-overview-head {
+  background: linear-gradient(135deg, #171c31 0%, #1d1a3d 100%) !important;
+  border-color: rgba(180, 192, 235, 0.14) !important;
+}
+
+html[data-theme="dark"] .area-card,
+html[data-theme="dark"] .lesson-card,
+html[data-theme="dark"] .area-progress,
+html[data-theme="dark"] .smart-area-card,
+html[data-theme="dark"] .smart-question-card,
+html[data-theme="dark"] .level-card,
+html[data-theme="dark"] .weak-start,
+html[data-theme="dark"] .practice-result,
+html[data-theme="dark"] .lesson article,
+html[data-theme="dark"] .lesson aside,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .result,
+html[data-theme="dark"] .term-example-grid article,
+html[data-theme="dark"] .classroom-card,
+html[data-theme="dark"] .classroom-layout aside,
+html[data-theme="dark"] .continue-learning,
+html[data-theme="dark"] .lesson-nav a {
+  background: #171c31 !important;
+  border-color: rgba(180, 192, 235, 0.16) !important;
+  color: #eef1ff !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-theme="dark"] .area-card:hover,
+html[data-theme="dark"] .lesson-card:hover,
+html[data-theme="dark"] .level-card:hover {
+  background: #1f2640 !important;
+  border-color: rgba(155, 123, 255, 0.5) !important;
+}
+
+html[data-theme="dark"] .remember,
+html[data-theme="dark"] .class-formula,
+html[data-theme="dark"] .help-panel,
+html[data-theme="dark"] .practice-diagram,
+html[data-theme="dark"] .repeat-recommendations,
+html[data-theme="dark"] .topic-result,
+html[data-theme="dark"] .result-metrics p,
+html[data-theme="dark"] .smart-topic-stats li {
+  background: #1f2640 !important;
+  border-color: rgba(180, 192, 235, 0.18) !important;
+  color: #eef1ff !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #101426 !important;
+  color: #eef1ff !important;
+  border-color: rgba(180, 192, 235, 0.3) !important;
+}
+
+html[data-theme="dark"] .practice-choices button,
+html[data-theme="dark"] .answer-grid button,
+html[data-theme="dark"] .touch-choices button,
+html[data-theme="dark"] .touch-keypad button,
+html[data-theme="dark"] .stage-list button,
+html[data-theme="dark"] .new-variant,
+html[data-theme="dark"] .exit-practice,
+html[data-theme="dark"] .reset-progress,
+html[data-theme="dark"] [data-hint],
+html[data-theme="dark"] [data-solution] {
+  background: #202845 !important;
+  color: #eef1ff !important;
+  border-color: rgba(180, 192, 235, 0.22) !important;
+}
+
+html[data-theme="dark"] .practice-choices button:hover:not(:disabled),
+html[data-theme="dark"] .answer-grid button:hover:not(:disabled),
+html[data-theme="dark"] .touch-choices button:hover:not(:disabled) {
+  background: #2c355c !important;
+  border-color: #9b7bff !important;
+}
+
+html[data-theme="dark"] .practice-choices button.chosen-correct,
+html[data-theme="dark"] .answer-grid button.correct,
+html[data-theme="dark"] .touch-choices button.correct {
+  background: rgba(34, 197, 94, 0.22) !important;
+  border-color: #4ade80 !important;
+  color: #dcfce7 !important;
+}
+
+html[data-theme="dark"] .practice-choices button.chosen-wrong,
+html[data-theme="dark"] .answer-grid button.wrong,
+html[data-theme="dark"] .touch-choices button.wrong {
+  background: rgba(239, 68, 68, 0.22) !important;
+  border-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+
+html[data-theme="dark"] .practice-diagram svg line,
+html[data-theme="dark"] .practice-diagram svg circle,
+html[data-theme="dark"] .practice-diagram svg rect,
+html[data-theme="dark"] .practice-diagram svg polygon,
+html[data-theme="dark"] .practice-diagram svg path {
+  stroke: #d9dfff;
+}
+
+html[data-theme="dark"] .practice-diagram svg text {
+  fill: #eef1ff;
+}
+
+html[data-theme="dark"] .practice-diagram svg circle:not([r="45"]):not(.accent-point) {
+  fill: #eef1ff;
+}
+
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] summary:focus-visible {
+  outline-color: #c4b0ff;
+}
+
+/* 6. Sprečavanje horizontalnog prelivanja na mobilnim ekranima */
+html, body {
+  overflow-x: clip;
+}

@@ -1,26 +1,49 @@
 #!/usr/bin/env python3
-"""Build a GitHub Pages copy of MatematikON 5 without touching original source."""
+"""Sync root source assets to dist/ (with --sync) and build GitHub Pages _site/ copy."""
 from pathlib import Path
 import re
 import shutil
 import sys
 
 BASE = '/matematikon-5/'
+ROOT = Path('.')
 SOURCE = Path('dist')
 DEST = Path('_site')
-ASSET_PATTERN = re.compile(r'''(?P<quote>["'`])/(?P<name>[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:html|js|css))(?=[?"'`#])''')
+ASSET_EXTS = {'.html', '.js', '.css', '.svg', '.webmanifest'}
+REWRITE_EXTS = {'.html', '.js', '.css'}
+ASSET_PATTERN = re.compile(
+    r'''(?P<quote>["'`])/(?P<name>[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:html|js|css|svg|webmanifest))(?=[?"'`#])'''
+)
+
+
+def sync_root_to_dist() -> int:
+    SOURCE.mkdir(exist_ok=True)
+    root_files = {
+        p.name: p for p in ROOT.iterdir()
+        if p.is_file() and p.suffix in ASSET_EXTS
+    }
+    for existing in list(SOURCE.iterdir()):
+        if existing.is_file() and existing.name not in root_files:
+            existing.unlink()
+    for name, src in sorted(root_files.items()):
+        shutil.copy2(src, SOURCE / name)
+    return len(root_files)
 
 
 def main() -> None:
+    if '--sync' in sys.argv:
+        synced = sync_root_to_dist()
+        print(f'Synced {synced} source files from root -> dist/')
+
     if not (SOURCE / 'index.html').is_file():
-        sys.exit('Missing original dist/index.html')
+        sys.exit('Missing dist/index.html')
     if DEST.exists():
         shutil.rmtree(DEST)
     shutil.copytree(SOURCE, DEST)
     filenames = {path.name for path in SOURCE.iterdir() if path.is_file()}
     changed = 0
     for file in DEST.iterdir():
-        if file.suffix not in ('.html', '.js', '.css'):
+        if file.suffix not in REWRITE_EXTS:
             continue
         original = file.read_text(encoding='utf-8')
 
@@ -39,7 +62,7 @@ def main() -> None:
     (DEST / '.nojekyll').write_text('', encoding='utf-8')
     problems = []
     for file in DEST.iterdir():
-        if file.suffix not in ('.html', '.js', '.css'):
+        if file.suffix not in REWRITE_EXTS:
             continue
         content = file.read_text(encoding='utf-8')
         if 'href="/"' in content or "location.replace('/')" in content:
@@ -47,7 +70,7 @@ def main() -> None:
         for match in ASSET_PATTERN.finditer(content):
             if match.group('name') in filenames:
                 problems.append(f'{file.name}: root-local asset {match.group(0)}')
-        for match in re.finditer(r'/matematikon-5/([a-zA-Z0-9._-]+\.(?:html|js|css))', content):
+        for match in re.finditer(r'/matematikon-5/([a-zA-Z0-9._-]+\.(?:html|js|css|svg|webmanifest))', content):
             if match.group(1) not in filenames:
                 problems.append(f'{file.name}: missing asset {match.group(1)}')
     if problems:

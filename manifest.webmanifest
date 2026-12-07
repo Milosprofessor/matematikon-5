@@ -1,0 +1,19 @@
+{
+  "name": "MatematikON — Matematika za 5. razred",
+  "short_name": "MatematikON 5",
+  "description": "Interaktivne lekcije, pametno vežbanje po nivoima, pripreme za pismene zadatke i školski časovi iz matematike za 5. razred.",
+  "lang": "sr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5fb",
+  "theme_color": "#5528c9",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

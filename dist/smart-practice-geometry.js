@@ -42,5 +42,5 @@ numeric('a-polyline-combined','advanced','mnogougaona-linija-oblast',[[42,8,11,9
 function build(template,variantIndex){const variant=template.variants[((variantIndex%template.variants.length)+template.variants.length)%template.variants.length],question=template.make(variant);return Object.assign(question,{templateId:template.id,level:template.level,topic:template.topic,kind:template.kind,variantIndex})}
 function validate(question){if(!question||!question.prompt||!question.hint||!question.steps?.length)return false;if(question.kind==='number')return Number.isFinite(question.answer);if(question.kind==='choice')return question.choices?.some(x=>x.value===question.answer);return false}
 window.MatematikONPracticeAreas=window.MatematikONPracticeAreas||{};
-window.MatematikONPracticeAreas.geometrija={id:'geometrija',title:L('Geometrija','Геометрија'),topics,templates,build,validate};
+window.MatematikONPracticeAreas.geometrija={id:'geometrija',title:L('Geometrija','Геометрија'),testId:'test-geometrija',topics,templates,build,validate};
 })();

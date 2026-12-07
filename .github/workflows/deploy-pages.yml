@@ -3,8 +3,13 @@ on:
   push:
     branches: [main]
     paths:
+      - "*.html"
+      - "*.js"
+      - "*.css"
+      - "*.svg"
+      - "*.webmanifest"
       - "dist/**"
-      - "scripts/build-pages.py"
+      - "scripts/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -24,11 +29,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout complete original project
+      - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Prepare GitHub Pages copy
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run full QA verification and build GitHub Pages site
         run: |
-          python3 scripts/build-pages.py
+          python3 scripts/build-pages.py --sync
+          python3 scripts/qa_verify_all.py
           for f in _site/*.js; do node --check "$f"; done
           test -f _site/index.html
       - name: Configure GitHub Pages
