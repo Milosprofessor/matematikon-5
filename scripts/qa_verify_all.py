@@ -74,12 +74,33 @@ def check_html_and_css_standards() -> None:
         fail("cas.html: nedostaje term2-classroom-lessons.js")
 
     a11y_css = (ROOT / "theme-a11y.css").read_text(encoding="utf-8")
-    for token in [":focus-visible", "prefers-reduced-motion", 'data-theme="dark"', ".extended-badge"]:
+    for token in [
+        ":focus-visible",
+        "prefers-reduced-motion",
+        'data-theme="dark"',
+        ".extended-badge",
+        'html[data-theme="dark"] .cta',
+        'html[data-theme="dark"] .next',
+        'html[data-theme="dark"] .menu-toggle',
+        'html[data-theme="dark"] .smart-practice-page',
+        'html[data-theme="dark"] #classroom-root',
+    ]:
         if token not in a11y_css:
-            fail(f"theme-a11y.css: nedostaje {token}")
+            fail(f"theme-a11y.css: nedostaje vizuelna/kontrastna zastita {token}")
+
+    notation_css = (ROOT / "smart-notation.css").read_text(encoding="utf-8")
+    for token in [
+        ".math-fraction",
+        "display:inline-flex",
+        "vertical-align:middle",
+        "p:has(.math-fraction)",
+        ".fraction-quotient strong",
+    ]:
+        if token not in notation_css:
+            fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke ({token})")
     if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file():
         fail("Nedostaje favicon.svg ili manifest.webmanifest")
-    ok("HTML, SEO/Open Graph, PWA, notacija i A11y/Dark CSS standardi provereni")
+    ok("HTML, SEO/Open Graph, PWA, tipografija razlomaka i A11y/Dark CSS standardi provereni")
 
 
 def check_math_and_classroom_runtime() -> None:

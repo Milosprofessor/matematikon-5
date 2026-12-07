@@ -13,13 +13,15 @@ Napomena o kredibilitetu: sva imena su interne radne uloge AI tima i nikada se n
 
 ### Inženjersko, dizajnersko, pravno i QA jezgro
 - **Vuk & Stefan** — Inženjering i obavezna QA provera (`python3 scripts/qa_verify_all.py`, sintaksa, generatori, parser odgovora).
-- **Tara Kovačević** — UI/UX, Tamna i Svetla tema, pristupačnost (`:focus-visible`, `prefers-reduced-motion`, mobilni prikaz bez horizontalnog prelivanja).
+- **Tara Kovačević** — UI/UX & Visual QA Gatekeeper (Tamna i Svetla tema, pristupačnost `:focus-visible`, `prefers-reduced-motion`, obavezna vizuelna provera u pregledaču na `1280px` i `390px` pre svake objave).
 - **Ana Ristić** — Pravna zaštita (100% autorski zadaci i tekstovi, bez kopiranja tuđih udžbenika/zbirki).
 - **Đorđe Kostić** — Git verzionisanje, sinhronizacija korena i `dist/`, GitHub Pages CI/CD.
 - **Ivana Marković** — Standardi moderne EdTech platforme (`README.md`, SEO/Open Graph, favicon, PWA manifest, kredibilitet).
 
-## 2. Obavezna Pravila Koda i Kompatibilnosti
+## 2. Obavezna Pravila Koda, Tipografije i Vizuelnog QA
 - Sva komunikacija i UI moraju u potpunosti podržavati **oba pisma (Ćirilica i Latinica)** bez zakucanih stringova u jednom pismu.
+- **Vizuelni QA Gate (Tara & Stefan):** Nakon svake izmene CSS-a, teme ili notacije, obavezno vizuelno proveriti ključne stranice u **Tamnom i Svetlom režimu** (desktop `1280px` i mobilni `390px`) — proveriti primarna dugmad (`.cta`, `.next`), mobilni meni (`.menu-toggle`), SVG dijagrame, korake časa i odsustvo horizontalnog prelivanja.
+- **Tipografija razlomaka i notacije (Prof. Milutin & Tara):** `.math-fraction` mora ostati `display: inline-flex; flex-direction: column; vertical-align: middle;` sa centriranom razlomačkom crtom u osi znakova `=`, `+`, `−` i dovoljnim proredom u rečenicama; `smart-notation.css` mora biti uključen na svih 5 HTML stranica.
 - **Čuvaj postojeće `localStorage` ključeve i šemu napretka učenika** (`matematikon-script`, `matematikon-progress-v1` itd.). Nikada ne brisati postojeći napredak učenika pri nadogradnjama; za nova podešavanja (npr. tamna tema) koristiti zaseban ključ (`matematikon-theme`).
 - Nikada ne menjati postojeće ID-jeve lekcija, oblasti ili URL rute kako postojeći linkovi ne bi prestali da rade.
 - Matematički simboli (`.segment-symbol`, `.vector-symbol`, `.ray-symbol`) moraju biti stilizovani na svim stranicama koje ih koriste (`smart-notation.css`).
