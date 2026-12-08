@@ -262,6 +262,10 @@ function checkPair(pair, label) {
     if (/\b(?:КЛ|КП|МП|НП|МК|НБ|АН|БН|ДЕ|БО|ЦЕ|ФЕ|ОТ|ТА|ТБ|ОС)\b/.test(plain1) && !/ТАЧНО|ОСН/.test(plain1)) {
       errs.push(`Geometrijska oznaka pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
     }
+    const formatted = studio.formatMath(pair[1], label.endsWith('.formula')).replace(/<[^>]+>/g, '');
+    if (/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(?:\([^()]{1,28}\)|\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zαβγ])\/(?:\([^()]{1,28}\)|\d{1,3}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/.test(formatted)) {
+      errs.push(`Neformatiran razlomak sa kosom crtom (/) ostao posle formatMath u: ${label} -> ${formatted}`);
+    }
   }
 }
 

@@ -294,7 +294,7 @@
 }
 
 .ppt-slide-formula {
-  padding: 14px 20px;
+  padding: 16px 22px;
   border-radius: 14px;
   background: #f4f0ff;
   border: 1px solid #d7c9fb;
@@ -302,8 +302,25 @@
   font-size: clamp(1.02rem, 1.5vw, 1.24rem);
   font-weight: 800;
   text-align: center;
-  line-height: 2.05;
+  line-height: 2.35;
   overflow-wrap: anywhere;
+}
+
+.formula-sep {
+  display: inline-block;
+  width: 2px;
+  height: 1.55em;
+  margin: 0 14px;
+  vertical-align: middle;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.formula-cond {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 8px;
 }
 
 .ppt-slide-list-head {

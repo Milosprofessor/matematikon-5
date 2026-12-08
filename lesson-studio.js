@@ -22,16 +22,32 @@ function writeNotebook(state){
 
 const SAFE_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi;
 
-/* Formatira razlomke a/b u .math-fraction i bezbedno čuva znake < i > van HTML tagova */
-function formatMath(input){
+/* Formatira sve matematičke razlomke (brojevne, algebarske i u zagradama) u .math-fraction i bezbedno čuva < i > */
+function fracHtml(num,den){
+  return `<span class="math-fraction"><span>${num.trim()}</span><span>${den.trim()}</span></span>`;
+}
+function formatMath(input,isFormula=false){
   const str=String(input||'');
   const parts=str.split(SAFE_TAG_RE);
-  return parts.map(part=>{
+  const out=parts.map(part=>{
     if(SAFE_TAG_RE.test(part)){SAFE_TAG_RE.lastIndex=0;return part;}
     SAFE_TAG_RE.lastIndex=0;
-    const escaped=part.replace(/&(?!(?:lt|gt|amp|quot|nbsp|#\d+);)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    return escaped.replace(/(?<![\w/])(\d{1,3})\/(\d{1,3})(?![\w/])/g,'<span class="math-fraction"><span>$1</span><span>$2</span></span>');
+    let s=part.replace(/&(?!(?:lt|gt|amp|quot|nbsp|#\d+);)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* 1. (izraz)/(izraz) */
+    s=s.replace(/\(([^()<>]{1,36})\)\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
+    /* 2. (izraz)/atom */
+    s=s.replace(/\(([^()<>]{1,42})\)\s*\/\s*(\d{1,3}[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    /* 3. atom/(izraz) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
+    /* 4. atom/atom (npr. 3/4, a/c, b/c, a/b, 1/n, n/7, x/12, 3k/5k, |AB|/2, α/2) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zαβγ])\/(\d{1,3}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    if(isFormula){
+      s=s.replace(/\s{2,}\|\s{2,}/g,'<span class="formula-sep" aria-hidden="true"></span>');
+      s=s.replace(/\(([a-z]\s*≠\s*0(?:,\s*[a-z]\s*≠\s*0)*)\)/g,'<span class="formula-cond">($1)</span>');
+    }
+    return s;
   }).join('');
+  return out;
 }
 
 function stripHtml(html){
@@ -345,7 +361,7 @@ function renderSlideHtml(slide,idx,total){
     <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
     ${slide.subtitle?`<p class="ppt-slide-sub">${formatMath(slide.subtitle)}</p>`:''}
     ${slide.lead?`<p class="ppt-slide-lead">${formatMath(slide.lead)}</p>`:''}
-    ${slide.formula?`<div class="ppt-slide-formula">${formatMath(slide.formula)}</div>`:''}
+    ${slide.formula?`<div class="ppt-slide-formula">${formatMath(slide.formula,true)}</div>`:''}
     ${slide.bulletsHeading?`<p class="ppt-slide-list-head">${formatMath(slide.bulletsHeading)}</p>`:''}
     ${slide.bullets&&slide.bullets.length?`<ol class="ppt-slide-list">${slide.bullets.map(b=>`<li>${formatMath(b)}</li>`).join('')}</ol>`:''}
     ${slide.answer?`<div class="ppt-slide-answer"><strong>${tx('Odgovor:','Одговор:')}</strong> <span>${formatMath(slide.answer)}</span></div>`:''}

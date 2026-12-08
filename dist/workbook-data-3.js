@@ -672,7 +672,7 @@ R({
     summary:'Kompletna priprema za treći pismeni zadatak: sve četiri operacije sa razlomcima i decimalnim brojevima, jednačine, brojevni izrazi i tekstualni problemi.',
     goals:['Rešavaj složene brojevne izraze sa razlomcima i decimalnim brojevima','Rešavaj jednačine sa razlomcima i decimalnim brojevima','Primeni razlomke i decimalne brojeve u realnim tekstualnim zadacima'],
     keyIdea:'Na trećem pismenom pobeđuje urednost: pravi izbor zapisa (razlomci vs decimalni), skraćivanje pre množenja i precizno vođenje decimalnog zareza!',
-    formula:'Zagrade → Množenje/Deljenje → Sabiranje/Oduzimanje   |   (a/b) : (c/d) = (a/b) · (d/c)',
+    formula:'Zagrade → Množenje/Deljenje → Sabiranje/Oduzimanje   |   a/b : c/d = a/b · d/c',
     keyFacts:['Ako se javlja 1/3, 1/6, 1/7 ili 1/9 — radi u razlomcima!','Pri deljenju decimalnih brojeva uvek oslobodi delilac decimala.','Kod oduzimanja mešovitih brojeva proveri pozajmljivanje 1 celog.'],
     strategy:['Pregledaj ceo izraz pre nego što počneš da računaš.','Svaki korak piši u novom redu ispod znaka =.','Rezultat u razlomcima obavezno skrati i pretvori u mešoviti broj ako je nepravi.'],
     pitfall:'Najčešće greške na 3. pismenom: sabiranje pre množenja, skraćivanje pre okretanja kod deljenja razlomaka i pogrešno mesto zareza pri deljenju decimalnih brojeva.',
