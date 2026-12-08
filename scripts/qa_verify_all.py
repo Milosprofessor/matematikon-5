@@ -250,6 +250,18 @@ function checkPair(pair, label) {
     if (/[а-яА-Я]\s*\/\s*[a-zA-Z]|[a-zA-Z]\s*\/\s*[а-яА-Я]/.test(plain1)) {
       errs.push(`Pomešana ćirilica i latinica u razlomku: ${label}`);
     }
+    if (/слова речи|речи „[А-ЯЂЈЉЊЋЏ]{3,}“/.test(plain1) && (/\{[^}]*[A-Za-z][^}]*\}/.test(plain1) || /(?:[A-Z], ){2,}/.test(plain1))) {
+      errs.push(`Latinični elementi skupa za ćiriličnu reč u: ${label}`);
+    }
+    if (/(?:праву|праве|оса|осе|осу|кружница|кружнице|кружницу|слике|симетралу|симетрале)\s+[аск][₁₂′']?(?=[\s.,;:?!\(\)\[\]]|$)/i.test(plain1)) {
+      errs.push(`Matematička oznaka (a/s/k) pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
+    }
+    if (/(?:^|[.!?]\s+)A\s+(?:за|колико|ако|шта|како|где|онда)\b/.test(plain1)) {
+      errs.push(`Latinično A na početku ćirilične rečenice u: ${label}`);
+    }
+    if (/\b(?:КЛ|КП|МП|НП|МК|НБ|АН|БН|ДЕ|БО|ЦЕ|ФЕ|ОТ|ТА|ТБ|ОС)\b/.test(plain1) && !/ТАЧНО|ОСН/.test(plain1)) {
+      errs.push(`Geometrijska oznaka pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
+    }
   }
 }
 

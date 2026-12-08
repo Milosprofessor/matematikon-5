@@ -482,10 +482,14 @@ R({
         answer:'Obim je 18 cm, a |AA′| = 6 cm.'
       },
       {
-        title:'Ose simetrije kod slova ćirilice i latinice',
-        statement:'Izdvoj slova koja imaju bar jednu osu simetrije: A, B, F, H, M, N, O, S, T.',
-        steps:['Vertikalna osa: A, M, T, H, O.','Horizontalna osa: B, H, O.','Nemaju osu simetrije: F, N, S (N i S imaju centar simetrije, ali nemaju osu!).'],
-        answer:'Imaju osu simetrije: A, B, H, M, O, T (H i O imaju po 2 ose, a O kao krug beskonačno mnogo).'
+        title:['Ose simetrije kod štampanih slova latinice','Осе симетрије код штампаних слова ћирилице'],
+        statement:['Izdvoj slova koja imaju bar jednu osu simetrije: A, B, F, H, M, N, O, S, T.','Издвој слова која имају бар једну осу симетрије: А, В, Г, Ж, М, Н, О, П, Р, Т.'],
+        steps:[
+          ['Vertikalna osa: A, M, T, H, O.','Вертикална оса: А, Ж, М, Н, О, П, Т.'],
+          ['Horizontalna osa: B, H, O.','Хоризонтална оса: В, Ж, Н, О.'],
+          ['Nemaju osu simetrije: F, N, S (N i S imaju centar simetrije, ali nemaju osu!).','Немају осу симетрије: Г, Р.']
+        ],
+        answer:['Imaju osu simetrije: A, B, H, M, O, T (H i O imaju po 2 ose, a O kao krug beskonačno mnogo).','Имају осу симетрије: А, В, Ж, М, Н, О, П, Т (Ж, Н и О имају по 2 осе, а О као круг бесконачно много).']
       }
     ],
     tasks:[

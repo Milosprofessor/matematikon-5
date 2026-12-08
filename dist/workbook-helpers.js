@@ -12,8 +12,11 @@ const CHAR_MAP={
 /* Samo pravi HTML tagovi (ne matematički znaci < i >) */
 const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi;
 
-/* Matematičke oznake, promenljive, tačke, duži, uglovi i jedinice koje ostaju na latinici */
-const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikON|pptx|PDF|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|A′|B′|C′|D′|M′|P′|AB|BA|BC|CB|CD|DC|AD|DA|AC|CA|BD|DB|AM|MB|MA|AO|OA|OA′|OB|OC|OD|OM|PA|PB|PC|MN|NM|PQ|QP|EF|XY|KN|KM|MC|AA′|BB′|CC′|A′B′|B′C′|A′B′C′|OAB|ABC|ABD|ACD|BCD|ABCD|AOB|BOC|BOD|AOC|AOD|COD|ACB|CAB|CBA|ABA|PAB|AOS|SOB|MON|XOY|POQ|PQR|N₀)$/;
+/* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu */
+const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SA|OD|DO|ZA|PO|UZ|IZ|KO|DA|PA|SE|JE|SU|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|ISTI|ISTE|ISTU|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
+
+/* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
+const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikON|pptx|PDF|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp)$/;
 
 function convertWord(word){
   if(word==='NZD')return 'НЗД';
@@ -24,8 +27,9 @@ function convertWord(word){
   if(/^[uiasok]$/.test(word))return CHAR_MAP[word];
   if(word==='I'||word==='U'||word==='O'||word==='A'||word==='S')return CHAR_MAP[word];
   if(KEEP_TOKEN.test(word))return word;
-  /* Oznake tačaka/duži sa primom (npr. A′, B′) */
-  if(/^[A-Z]{1,3}[′']$/.test(word))return word;
+  /* Geometrijske oznake sa primom ili indeksom (npr. A′, k′, k₁, s₁, AA′, ABA′C, O₁AO₂B, O₁O₂) */
+  if(/^[A-Za-z][′'₁₂₃]$/.test(word))return word;
+  if(/^(?:[A-Z][′'₁₂₃]?){2,4}$/.test(word)&&!SERBIAN_ALL_CAPS.test(word))return word;
   /* Reči sa promenljivom tipa 3x, 2a, 4n, 2r */
   if(/^\d+[a-z]$/.test(word))return word;
   let out=word;
@@ -41,29 +45,36 @@ function toCyrl(text){
   return parts.map(part=>{
     if(HTML_TAG_RE.test(part)){HTML_TAG_RE.lastIndex=0;return part;}
     HTML_TAG_RE.lastIndex=0;
-    const tokens=part.split(/([A-Za-zČĆŽŠĐčćžšđ′']+)/g);
+    const tokens=part.split(/([A-Za-zČĆŽŠĐčćžšđ′'₁₂₃]+)/g);
+    const orig=tokens.slice();
     for(let i=0;i<tokens.length;i++){
-      const tok=tokens[i];
-      if(!tok||!/^[A-Za-zČĆŽŠĐčćžšđ′']+$/.test(tok))continue;
-      const prev=tokens[i-1]||'';
-      const prevWord=(tokens[i-2]||'')+prev;
-      const next=tokens[i+1]||'';
+      const tok=orig[i];
+      if(!tok||!/^[A-Za-zČĆŽŠĐčćžšđ′'₁₂₃]+$/.test(tok))continue;
+      const prev=orig[i-1]||'';
+      const prev2=orig[i-2]||'';
+      const prev4=(orig[i-4]||'')+(orig[i-3]||'')+prev2+prev;
+      const prevWord=prev2+prev;
+      const next=orig[i+1]||'';
+      const nextWord=next+(orig[i+2]||'');
       const isSerbianPrep=/^[iuoasUIASOk]$/.test(tok);
-      /* Jednoslovna slova u matematičkom kontekstu (npr. "a = 5", "a/b", "pravu a", "tačka A", "skup A") */
-      const hasMathNext=/^\s*[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥°,\)\]}]/.test(next);
-      const hasMathPrev=/[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥∠]\s*$/.test(prev);
-      const hasBracketPrev=/[\(\[\{]\s*$/.test(prev)&&(!isSerbianPrep||/^\s*[,=<>≤≥≠+\-−·:\/\)\]}]/.test(next));
-      const hasMathLabel=/\b(?:tačk[aeiu]|prav[aeiu]|poluprav[aeiu]|duž[ie]?|ugl[aoau]|ugao|skup[au]?|centar|centr[au]|tačaka|kružnic[aeu]|vektor[au]?|stranic[aeu]|teme(?:na|nu)?|broj[aeu]?|cifr[aeu]|delilac|ostatak|količnik|poluprečnik|prečnik|os[aeiu]|simetral[aeiu]|izraz[au]?|promenljiv[aeu])\s*$/i.test(prevWord);
-      const isUpperPoint=(tok==='A'||tok==='B'||tok==='C'||tok==='D'||tok==='M'||tok==='O'||tok==='P'||tok==='N'||tok==='S')&&!(/^\s+[a-zčćžšđ]{2,}/.test(next)&&prev==='');
-      const mathSingle=/^[A-Za-z][′']?$/.test(tok)&&(hasMathNext||hasMathPrev||hasBracketPrev||hasMathLabel||isUpperPoint);
-      if(mathSingle){
-        /* Reč na početku rečenice (npr. "U odeljenju", "O čemu", "I ako", "A ako") -> ćirilica */
-        if(/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+[a-zčćžšđ]{2,}/.test(next)&&!hasMathLabel&&!hasMathPrev){
-          tokens[i]=CHAR_MAP[tok];
-        }else{
-          tokens[i]=tok;
+      const isSingleMath=/^[A-Za-z][′'₁₂₃]?$/.test(tok);
+      if(isSingleMath){
+        const hasMathNext=/^\s*[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥°,\)\]}]/.test(next)||/^\(/.test(next);
+        const hasMathPrev=/[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥∠]\s*$/.test(prev);
+        const hasBracketPrev=/[\(\[\{]\s*$/.test(prev)&&(!isSerbianPrep||/^\s*[,=<>≤≥≠+\-−·:\/\)\]}]/.test(next));
+        const hasMathLabel=/\b(?:tačk[aeiu]|prav[aeiu]|poluprav[aeiu]|duž[ie]?|ugl[aoau]|ugao|skup[au]?|centar|centr[au]|tačaka|kružnic[aeu]|slik[aeu]|vektor[au]?|stranic[aeu]|teme(?:na|nu)?|broj[aeu]?|cifr[aeu]|delilac|ostatak|količnik|poluprečnik|prečnik|os[aeiu]|simetral[aeiu]|izraz[au]?|promenljiv[aeu]|rec[ie])\s*$/i.test(prevWord)||/\b(?:os[aeiu]\s+simetrij[aeu])\s*$/i.test(prev4);
+        const isSentenceStart=prev===''||/[.!?]\s+$/.test(prev);
+        const isPointPred=/^\s+(?:je|su|leži|pripada|ima|i)\b/i.test(nextWord);
+        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+[a-zčćžšđ]{2,}/.test(nextWord)&&!isPointPred);
+        if(hasMathNext||hasMathPrev||hasBracketPrev||hasMathLabel||isUpperPoint){
+          /* Reč na početku rečenice (npr. "U odeljenju", "A za deljivost", "A koliko") -> ćirilica */
+          if(/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+[a-zčćžšđ]{2,}/.test(nextWord)&&!isPointPred&&!hasMathLabel&&!hasMathPrev){
+            tokens[i]=CHAR_MAP[tok];
+          }else{
+            tokens[i]=tok;
+          }
+          continue;
         }
-        continue;
       }
       tokens[i]=convertWord(tok);
     }
@@ -71,7 +82,7 @@ function toCyrl(text){
   }).join('');
 }
 
-function pair(latn,cyrl){return [latn,cyrl!==undefined?cyrl:toCyrl(latn)]}
+function pair(latn,cyrl){if(Array.isArray(latn))return latn;return [latn,cyrl!==undefined?cyrl:toCyrl(latn)]}
 function pairs(arr){return arr.map(x=>Array.isArray(x)?x:pair(x))}
 
 function register(entries){

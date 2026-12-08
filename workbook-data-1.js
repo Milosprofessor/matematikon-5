@@ -537,7 +537,7 @@ R({
     keyIdea:'Skup je potpuno određen svojim elementima; redosled zapisivanja nije važan, a isti element se piše samo jednom.',
     formula:'A = {2, 4, 6, 8}  ⇔  A = {x ∈ N | x je paran i x < 10}',
     keyFacts:['Skupove označavamo velikim slovima (A, B, C), a elemente malim slovima ili brojevima.','Znak ∈ znači „pripada skupu“, a ∉ „ne pripada skupu“.','Prazan skup ∅ nema nijedan element (nije isto što i {0}!).'],
-    strategy:['Kada zadaješ skup svojstvom, pažljivo proveri znakove < i ≤ (da li je granica uključena).','Svaki element napiši samo jednom (npr. slova reči „MATEMATIKA“ daju {m, a, t, e, i, k}).','Prebroj elemente |A| ili n(A) nakon što ih ispišeš.'],
+    strategy:['Kada zadaješ skup svojstvom, pažljivo proveri znakove < i ≤ (da li je granica uključena).',['Svaki element napiši samo jednom (npr. slova reči „MATEMATIKA“ daju {m, a, t, e, i, k}).','Сваки елемент напиши само једном (нпр. слова речи „МАТЕМАТИКА“ дају {м, а, т, е, и, к}).'],'Prebroj elemente |A| ili n(A) nakon što ih ispišeš.'],
     pitfall:'Česta greška je mešanje praznog skupa ∅ i skupa {0}: skup {0} ima JEDAN element (broj nula), dok ∅ ima NULA elemenata!',
     remember:'U skupu se nijedan element ne ponavlja, a prazan skup ∅ nema nijedan element.',
     examples:[
@@ -549,9 +549,13 @@ R({
       },
       {
         title:'Skup slova i provera pripadnosti',
-        statement:'Neka je S skup svih slova reči „GEOMETRIJA“. Zapiši S nabrajanjem i ubaci ∈ ili ∉: E __ S, K __ S, A __ S.',
-        steps:['Slova reči GEOMETRIJA bez ponavljanja su: G, E, O, M, T, R, I, J, A (slovo E se javlja dvaput, ali ga pišemo jednom).','S = {G, E, O, M, T, R, I, J, A} (9 elemenata).','E ∈ S, K ∉ S, A ∈ S.'],
-        answer:'S = {G, E, O, M, T, R, I, J, A}; E ∈ S, K ∉ S, A ∈ S.'
+        statement:['Neka je S skup svih slova reči „GEOMETRIJA“. Zapiši S nabrajanjem i ubaci ∈ ili ∉: E __ S, K __ S, A __ S.','Нека је S скуп свих слова речи „ГЕОМЕТРИЈА“. Запиши S набрајањем и убаци ∈ или ∉: Е __ S, К __ S, А __ S.'],
+        steps:[
+          ['Slova reči GEOMETRIJA bez ponavljanja su: G, E, O, M, T, R, I, J, A (slovo E se javlja dvaput, ali ga pišemo jednom).','Слова речи ГЕОМЕТРИЈА без понављања су: Г, Е, О, М, Т, Р, И, Ј, А (слово Е се јавља двапут, али га пишемо једном).'],
+          ['S = {G, E, O, M, T, R, I, J, A} (9 elemenata).','S = {Г, Е, О, М, Т, Р, И, Ј, А} (9 елемената).'],
+          ['E ∈ S, K ∉ S, A ∈ S.','Е ∈ S, К ∉ S, А ∈ S.']
+        ],
+        answer:['S = {G, E, O, M, T, R, I, J, A}; E ∈ S, K ∉ S, A ∈ S.','S = {Г, Е, О, М, Т, Р, И, Ј, А}; Е ∈ S, К ∉ S, А ∈ S.']
       }
     ],
     tasks:[
