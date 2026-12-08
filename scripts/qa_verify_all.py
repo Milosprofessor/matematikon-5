@@ -259,8 +259,17 @@ function checkPair(pair, label) {
     if (/(?:^|[.!?]\s+)A\s+(?:за|колико|ако|шта|како|где|онда)\b/.test(plain1)) {
       errs.push(`Latinično A na početku ćirilične rečenice u: ${label}`);
     }
-    if (/\b(?:КЛ|КП|МП|НП|МК|НБ|АН|БН|ДЕ|БО|ЦЕ|ФЕ|ОТ|ТА|ТБ|ОС)\b/.test(plain1) && !/ТАЧНО|ОСН/.test(plain1)) {
+    if (/\b(?:КЛ|КП|МП|НП|МК|НБ|АН|БН|ДЕ|БО|ЦЕ|ФЕ|ОТ|ТА|ТБ|ОС|ОД|ПА|ДА|ДО|ПО|СА|АБЦДЕ|АБЦДЕФ)\b/.test(plain1) && !/ТАЧНО|ОСН/.test(plain1)) {
       errs.push(`Geometrijska oznaka pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
+    }
+    if (/\|[А-Яа-яЂђЈјЉљЊњЋћЏџA-Za-z0-9′'₁₂]{1,6}\|/.test(plain1) && (plain1.match(/\|[А-Яа-яЂђЈјЉљЊњЋћЏџA-Za-z0-9′'₁₂]{1,6}\|/g) || []).some(tok => /[А-Яа-яЂђЈјЉљЊњЋћЏџ]/.test(tok))) {
+      errs.push(`Ćirilična oznaka unutar apsolutne vrednosti / dužine |...| u: ${label} -> ${plain1}`);
+    }
+    if (/(?:\s\|\s+[а-яА-Я](?=[\s.,;:?!]|$)|(?:^|\s)[а-яА-Я]\s+\|\s)/.test(plain1)) {
+      errs.push(`Ćirilična promenljiva uz znak deljivosti (|) u: ${label} -> ${plain1}`);
+    }
+    if (/(?:^|\s)[iu](?=\s|$)|,\s+a\s+\|[A-Z]/.test(plain1)) {
+      errs.push(`Latinični veznik/predlog (i/u/a) u ćiriličnoj rečenici: ${label} -> ${plain1}`);
     }
     const formatted = studio.formatMath(pair[1], label.endsWith('.formula')).replace(/<[^>]+>/g, '');
     if (/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(?:\([^()]{1,28}\)|\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zαβγ])\/(?:\([^()]{1,28}\)|\d{1,3}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/.test(formatted)) {

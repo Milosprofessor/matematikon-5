@@ -12,17 +12,21 @@ const CHAR_MAP={
 /* Samo pravi HTML tagovi (ne matematički znaci < i >) */
 const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi;
 
-/* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu */
-const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SA|OD|DO|ZA|PO|UZ|IZ|KO|DA|PA|SE|JE|SU|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|ISTI|ISTE|ISTU|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
+/* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu.
+   PAŽNJA: dvoslovne kombinacije koje su geometrijske duži/vektori (OD, PA, DA, DO, PO, SA, KO...)
+   NAMERNO nisu ovde kako bi |OD|, |PA|, DA, PO itd. uvek ostali na latinici! */
+const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|ISTI|ISTE|ISTU|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
 
 /* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
-const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikON|pptx|PDF|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp)$/;
+const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikON|pptx|PDF|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
 
-function convertWord(word){
+function convertWord(word,isGeomContext){
   if(word==='NZD')return 'НЗД';
   if(word==='NZS')return 'НЗС';
   if(word==='nzd')return 'нзд';
   if(word==='nzs')return 'нзс';
+  /* U geometrijskom/matematičkom kontekstu (npr. |OD|, |PA|, ∠AOB, [NA)) 2-4 velika slova uvek ostaju na latinici */
+  if(isGeomContext&&/^(?:[A-Z][′'₁₂₃]?){2,4}$/.test(word))return word;
   /* Jednoslovne srpske reči u prozi uvek idu u ćirilicu ako nisu prepoznate kao matematički simbol */
   if(/^[uiasok]$/.test(word))return CHAR_MAP[word];
   if(word==='I'||word==='U'||word==='O'||word==='A'||word==='S')return CHAR_MAP[word];
@@ -56,13 +60,16 @@ function toCyrl(text){
       const prevWord=prev2+prev;
       const next=orig[i+1]||'';
       const nextWord=next+(orig[i+2]||'');
+      const isGeomContext=/[|∠\[∥⊥]\s*$/.test(prev)||/^\s*[|\]\)∥⊥]/.test(next);
       const isSerbianPrep=/^[iuoasUIASOk]$/.test(tok);
-      const isSingleMath=/^[A-Za-z][′'₁₂₃]?$/.test(tok);
+      const isSingleMath=/^[A-Za-z][′'₁₂₃]?$/.test(tok)&&!/^[iu]$/.test(tok);
       if(isSingleMath){
-        const hasMathNext=/^\s*[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥°,\)\]}]/.test(next)||/^\(/.test(next);
-        const hasMathPrev=/[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥∠]\s*$/.test(prev);
+        const hasMathNext=/^\s*[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥°,\)\]}]/.test(next)||/^\s+\|\s/.test(next)||/^\(/.test(next);
+        const hasMathPrev=/[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥∠]\s*$/.test(prev)||/\s\|\s+$/.test(prev);
         const hasBracketPrev=/[\(\[\{]\s*$/.test(prev)&&(!isSerbianPrep||/^\s*[,=<>≤≥≠+\-−·:\/\)\]}]/.test(next));
-        const hasMathLabel=/\b(?:tačk[aeiu]|prav[aeiu]|poluprav[aeiu]|duž[ie]?|ugl[aoau]|ugao|skup[au]?|centar|centr[au]|tačaka|kružnic[aeu]|slik[aeu]|vektor[au]?|stranic[aeu]|teme(?:na|nu)?|broj[aeu]?|cifr[aeu]|delilac|ostatak|količnik|poluprečnik|prečnik|os[aeiu]|simetral[aeiu]|izraz[au]?|promenljiv[aeu]|rec[ie])\s*$/i.test(prevWord)||/\b(?:os[aeiu]\s+simetrij[aeu])\s*$/i.test(prev4);
+        /* Srpski veznici/predlozi 'i', 'u', 'o' nikada nisu jednoslovne oznake posle imenica (npr. "količnik i ostatak", "izraz u zagradi") */
+        const canFollowLabel=!/^[iuo]$/.test(tok);
+        const hasMathLabel=canFollowLabel&&(/\b(?:tačk[aeiu]|prav[aeiu]|poluprav[aeiu]|duž[ie]?|ugl[aoau]|ugao|skup[au]?|centar|centr[au]|tačaka|kružnic[aeu]|slik[aeu]|vektor[au]?|stranic[aeu]|teme(?:na|nu)?|broj[aeu]?|cifr[aeu]|delilac|ostatak|količnik|poluprečnik|prečnik|os[aeiu]|simetral[aeiu]|izraz[au]?|promenljiv[aeu]|rec[ie])\s*$/i.test(prevWord)||/\b(?:os[aeiu]\s+simetrij[aeu])\s*$/i.test(prev4));
         const isSentenceStart=prev===''||/[.!?]\s+$/.test(prev);
         const isPointPred=/^\s+(?:je|su|leži|pripada|ima|i)\b/i.test(nextWord);
         const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+[a-zčćžšđ]{2,}/.test(nextWord)&&!isPointPred);
@@ -76,7 +83,7 @@ function toCyrl(text){
           continue;
         }
       }
-      tokens[i]=convertWord(tok);
+      tokens[i]=convertWord(tok,isGeomContext);
     }
     return tokens.join('');
   }).join('');
