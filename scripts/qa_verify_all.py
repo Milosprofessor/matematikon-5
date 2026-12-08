@@ -99,6 +99,7 @@ def check_html_and_css_standards() -> None:
         "workbook-data-1.js",
         "workbook-data-2.js",
         "workbook-data-3.js",
+        "lesson-visuals.js",
         "lesson-studio.js",
     ]:
         if req not in lekcija_html:
@@ -225,11 +226,12 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + route catalog
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','lesson-studio.js','route-loader.js']) {
+// Load Lesson Studio + Workbooks + Visuals + route catalog
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','lesson-visuals.js','lesson-studio.js','route-loader.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
+const visuals = sandbox.MatematikONLessonVisuals;
 const studio = sandbox.MatematikONLessonStudio;
 const entries = sandbox.MatematikONCatalog?.allEntries || [];
 const nonTests = entries.filter(e => e.item[3] !== 'test');
@@ -295,6 +297,15 @@ for (const e of nonTests) {
   checkPair(wb.pitfall, `${id}.pitfall`);
   checkPair(wb.remember, `${id}.remember`);
   if (!Array.isArray(wb.goals) || wb.goals.length < 2) errs.push(`${id}: premalo ciljeva`);
+  else wb.goals.forEach((g, gi) => {
+    checkPair(g, `${id}.goals[${gi}]`);
+    if (!String(g[0]).startsWith('Da ') || !String(g[1]).startsWith('Да ')) {
+      errs.push(`${id}.goals[${gi}]: cilj mora počinjati sa „Da ...“ / „Да ...“ (posle „Šta ćeš naučiti:“) -> ${g[0]}`);
+    }
+  });
+  if (!visuals?.LESSON_MAP?.[id] || !visuals.forLesson(id).includes('<svg')) {
+    errs.push(`${id}: nedostaje eksplicitna tematska SVG ilustracija u lesson-visuals.js`);
+  }
   if (!Array.isArray(wb.keyFacts) || wb.keyFacts.length < 2) errs.push(`${id}: premalo činjenica`);
   if (!Array.isArray(wb.strategy) || wb.strategy.length < 2) errs.push(`${id}: premalo koraka postupka`);
 

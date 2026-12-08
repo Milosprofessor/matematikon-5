@@ -609,6 +609,67 @@
   color: #211b3e;
 }
 
+/* Tabla primera na Slajdovima 4 i 5 */
+.ppt-example-board {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ppt-example-board.is-adv {
+  background: linear-gradient(160deg, #fdf2f8 0%, #fff7ed 100%);
+  border-color: #f3c4dc;
+}
+
+.ppt-board-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(91, 50, 214, 0.16);
+}
+
+.ppt-board-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ppt-accent);
+}
+
+.ppt-board-formula {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #1f1747;
+  line-height: 2.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ppt-board-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(91, 50, 214, 0.07);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #362d5e;
+}
+
+.ppt-board-flow i {
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.ppt-board-flow .done {
+  color: #15803d;
+}
+
 /* Slajd 6: Sažetak i motivacija */
 .ppt-golden-box {
   padding: 13px 16px;
@@ -1517,6 +1578,33 @@ html[data-theme="dark"] .ppt-example-banner.is-adv {
 
 html[data-theme="dark"] .ppt-example-icon {
   background: #171c31;
+}
+
+html[data-theme="dark"] .ppt-example-board.is-adv {
+  background: linear-gradient(160deg, #321d38 0%, #241c38 100%);
+  border-color: rgba(244, 114, 182, 0.36);
+}
+
+html[data-theme="dark"] .ppt-board-block {
+  background: rgba(17, 21, 40, 0.84);
+  border-color: rgba(186, 198, 240, 0.18);
+}
+
+html[data-theme="dark"] .ppt-board-label {
+  color: #c7b2ff;
+}
+
+html[data-theme="dark"] .ppt-board-formula {
+  color: #f3f0ff;
+}
+
+html[data-theme="dark"] .ppt-board-flow {
+  background: rgba(124, 77, 255, 0.16);
+  color: #dde3fa;
+}
+
+html[data-theme="dark"] .ppt-board-flow .done {
+  color: #86efac;
 }
 
 html[data-theme="dark"] .ppt-slide-kicker {

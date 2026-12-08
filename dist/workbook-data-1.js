@@ -5,7 +5,7 @@ if(!R)return;
 R({
   ostatak:{
     summary:'Deljenje prirodnih brojeva sa ostatkom povezuje deljenik, delilac, količnik i ostatak u osnovnu jednakost.',
-    goals:['Zapiši svako deljenje u obliku a = b · q + r','Zapamti da je ostatak uvek strogo manji od delioca (0 ≤ r < b)','Reši složenije tekstualne zadatke gde treba pronaći nepoznat deljenik ili delilac'],
+    goals:['Da zapišeš svako deljenje u obliku a = b · q + r','Da zapamtiš da je ostatak uvek strogo manji od delioca (0 ≤ r < b)','Da rešiš složenije tekstualne zadatke gde treba pronaći nepoznat deljenik ili delilac'],
     keyIdea:'Kada broj a podelimo brojem b (b ≠ 0), dobijamo jedinstven količnik q i ostatak r manji od b.',
     formula:'a = b · q + r,   0 ≤ r < b',
     keyFacts:['Ako je r = 0, kažemo da je broj a deljiv brojem b.','Najveći mogući ostatak pri deljenju brojem b iznosi b − 1.','Tačnost deljenja uvek proveravamo množenjem b · q i dodavanjem ostatka r.'],
@@ -38,7 +38,7 @@ R({
 
   jednacine:{
     summary:'Jednačine i nejednačine sa prirodnim brojevima i nulom rešavamo primenom veza između računskih operacija.',
-    goals:['Reši jednačine sa sabiranjem, oduzimanjem, množenjem i deljenjem, uključujući dvostepene jednačine','Odredi skup rešenja nejednačine u skupu N₀','Postavi i reši jednačinu iz tekstualnog problema'],
+    goals:['Da rešiš jednačine sa sabiranjem, oduzimanjem, množenjem i deljenjem, uključujući dvostepene jednačine','Da odrediš skup rešenja nejednačine u skupu N₀','Da postaviš i rešiš jednačinu iz tekstualnog problema'],
     keyIdea:'Nepoznatu oslobađamo korak po korak suprotnim operacijama, a kod jednačine svako rešenje proveravamo zamenom.',
     formula:'a · x + b = c  ⇒  a · x = c − b  ⇒  x = (c − b) : a',
     keyFacts:['Jednačina ima najčešće jedno rešenje, dok nejednačina najčešće ima skup rešenja.','U skupu N₀ (prirodni brojevi i nula) nula jeste dozvoljeno rešenje, a u skupu N nije.','Zagrada se u jednačini prvo posmatra kao jedan ceo nepoznati izraz.'],
@@ -71,7 +71,7 @@ R({
 
   pridruzivanje:{
     summary:'Pridruživanje povezuje elemente dva skupa po određenom pravilu, u tabeli, dijagramom ili formulom.',
-    goals:['Prepoznaj pravilo pridruživanja iz tabele ili streličastog dijagrama','Izračunaj pridružene vrednosti za date ulazne brojeve','Pronađi nepoznati ulaz kada je poznat izlaz i pravilo'],
+    goals:['Da prepoznaš pravilo pridruživanja iz tabele ili streličastog dijagrama','Da izračunaš pridružene vrednosti za date ulazne brojeve','Da pronađeš nepoznati ulaz kada je poznat izlaz i pravilo'],
     keyIdea:'Pridruživanje svakom elementu prvog skupa dodeljuje odgovarajući element drugog skupa po jasnom pravilu.',
     formula:'x  ↦  a · x + b   (npr. x ↦ 2 · x + 3)',
     keyFacts:['Pridruživanje možemo zapisati rečima, tabelom, streličastim dijagramom ili formulom.','Za dati ulaz x, izlaz y dobijamo direktnim računanjem po pravilu.','Ako je dat izlaz y, ulaz x nalazimo rešavanjem jednačine.'],
@@ -104,7 +104,7 @@ R({
 
   'skupovi-ds':{
     summary:'Skup delilaca D(n) je uvek konačan, dok je skup sadržalaca S(n) beskonačan skup prirodnih brojeva.',
-    goals:['Zapiši sve delioce broja n u paru da nijednog ne preskočiš','Zapiši prve elemente beskonačnog skupa sadržalaca S(n)','Odredi zajedničke delioce i zajedničke sadržaoce dva broja'],
+    goals:['Da zapišeš sve delioce broja n u paru da nijednog ne preskočiš','Da zapišeš prve elemente beskonačnog skupa sadržalaca S(n)','Da odrediš zajedničke delioce i zajedničke sadržaoce dva broja'],
     keyIdea:'Delioci dele dati broj bez ostatka (najviše ih je do n), a sadržaoci se dobijaju množenjem broja n prirodnim brojevima 1, 2, 3, ...',
     formula:'D(12) = {1, 2, 3, 4, 6, 12}   |   S(12) = {12, 24, 36, 48, ...}',
     keyFacts:['Broj 1 je delilac svakog prirodnog broja, a svaki broj je delilac samog sebe.','Skup D(n) je konačan, a skup S(n) je beskonačan.','Ako je a delilac broja b, onda je b sadržalac broja a.'],
@@ -137,7 +137,7 @@ R({
 
   lekcija:{
     summary:'Svojstva deljivosti zbira, razlike i proizvoda omogućavaju da bez računanja utvrdimo da li je izraz deljiv datim brojem.',
-    goals:['Primenjuj svojstvo deljivosti zbira i razlike','Primenjuj svojstvo deljivosti proizvoda','Obrazloži u svesci zašto je neki složeni izraz deljiv ili nije deljiv datim brojem'],
+    goals:['Da primenjuješ svojstvo deljivosti zbira i razlike','Da primenjuješ svojstvo deljivosti proizvoda','Da obrazložiš u svesci zašto je neki složeni izraz deljiv ili nije deljiv datim brojem'],
     keyIdea:'Ako d deli oba sabirka, onda d deli i njihov zbir i razliku. Ako d deli bar jedan činilac, onda d deli ceo proizvod.',
     formula:'d | a  i  d | b  ⇒  d | (a + b)  i  d | (a − b)   |   d | a  ⇒  d | (a · k)',
     keyFacts:['Ako je jedan sabirak deljiv sa d, a drugi nije, zbir NIJE deljiv sa d.','Ako nijedan sabirak nije deljiv sa d, zbir ipak MOŽE biti deljiv sa d (npr. 5 + 7 = 12 deljivo sa 3).','Deljivost je tranzitivna: ako a | b i b | c, onda a | c.'],
@@ -170,7 +170,7 @@ R({
 
   'kriterijumi-2-5-10':{
     summary:'Deljivost brojevima 2, 5, 10, 100 i 1 000 određujemo isključivo na osnovu završnih cifara broja.',
-    goals:['Prepoznaj brojeve deljive sa 2, 5 i dekadnim jedinicama bez deljenja','Odredi nepoznatu poslednju cifru tako da broj zadovolji više uslova','Reši kombinatorne zadatke sastavljanja brojeva sa uslovima deljivosti'],
+    goals:['Da prepoznaš brojeve deljive sa 2, 5 i dekadnim jedinicama bez deljenja','Da odrediš nepoznatu poslednju cifru tako da broj zadovolji više uslova','Da rešiš kombinatorne zadatke sastavljanja brojeva sa uslovima deljivosti'],
     keyIdea:'Svaki broj možemo napisati kao zbir desetica (deljivih sa 10, pa i sa 2 i 5) i poslednje cifre jedinica.',
     formula:'2 | n ⇔ kraj ∈ {0,2,4,6,8}   |   5 | n ⇔ kraj ∈ {0,5}   |   10 | n ⇔ kraj = 0',
     keyFacts:['Broj je deljiv sa 10 ako i samo ako je deljiv i sa 2 i sa 5.','Broj je deljiv sa 100 ako se završava sa dve nule (00), a sa 1 000 sa tri nule (000).','Nula je parna cifra!'],
@@ -203,7 +203,7 @@ R({
 
   'kriterijumi-4-25':{
     summary:'Pošto je 100 = 4 · 25, za deljivost sa 4 i sa 25 posmatramo isključivo dvocifreni završetak broja.',
-    goals:['Proveri deljivost velikih brojeva sa 4 i sa 25 gledajući samo poslednje dve cifre','Odredi nepoznatu cifru u dvocifrenom završetku','Reši zadatke sa zajedničkom deljivošću sa 4 i 25 (deljivost sa 100)'],
+    goals:['Da proveriš deljivost velikih brojeva sa 4 i sa 25 gledajući samo poslednje dve cifre','Da odrediš nepoznatu cifru u dvocifrenom završetku','Da rešiš zadatke sa zajedničkom deljivošću sa 4 i 25 (deljivost sa 100)'],
     keyIdea:'Svaki broj je zbir celih stotina (koje su uvek deljive i sa 4 i sa 25) i broja koji čine poslednje dve cifre.',
     formula:'4 | n ⇔ 4 | (poslednje dve cifre)   |   25 | n ⇔ završetak ∈ {00, 25, 50, 75}',
     keyFacts:['Dvocifreni završeci deljivi sa 25 su samo 00, 25, 50 i 75.','Broj deljiv i sa 4 i sa 25 završava se na 00 (deljiv je sa 100).','Svaki broj deljiv sa 4 je paran, ali nije svaki paran broj deljiv sa 4 (npr. 14).'],
@@ -236,7 +236,7 @@ R({
 
   'kriterijumi-3-9':{
     summary:'Deljivost brojevima 3 i 9 zavisi od zbira svih cifara broja — bez obzira na njihov redosled.',
-    goals:['Proveri deljivost sa 3 i sa 9 sabiranjem cifara','Odredi sve moguće vrednosti nepoznate cifre u broju','Reši kombinovane uslove deljivosti (npr. sa 6, 15, 18 ili 45)'],
+    goals:['Da proveriš deljivost sa 3 i sa 9 sabiranjem cifara','Da odrediš sve moguće vrednosti nepoznate cifre u broju','Da rešiš kombinovane uslove deljivosti (npr. sa 6, 15, 18 ili 45)'],
     keyIdea:'Broj je deljiv sa 3 (odnosno 9) ako i samo ako je zbir njegovih cifara deljiv sa 3 (odnosno 9).',
     formula:'3 | n ⇔ 3 | (zbir cifara)   |   9 | n ⇔ 9 | (zbir cifara)',
     keyFacts:['Svaki broj deljiv sa 9 je automatski deljiv i sa 3, ali obrnuto ne važi (npr. 15).','Ako promenimo redosled cifara broja, njegova deljivost sa 3 i 9 se ne menja.','Ostatak pri deljenju broja sa 9 jednak je ostatku zbira njegovih cifara pri deljenju sa 9.'],
@@ -269,7 +269,7 @@ R({
 
   'kriterijumi-pregled':{
     summary:'Objedinjeni pregled svih pravila deljivosti omogućava rešavanje složenih zadataka sa više istovremenih uslova (6, 12, 15, 18, 36, 45).',
-    goals:['Izaberi pravo pravilo za svaki delilac (2, 3, 4, 5, 9, 10, 25)','Rastavi složen uslov deljivosti (npr. sa 6 na 2 i 3; sa 15 na 3 i 5)','Sistematski ispitaj sve slučajeve u svesci bez preskakanja rešenja'],
+    goals:['Da izabereš pravo pravilo za svaki delilac (2, 3, 4, 5, 9, 10, 25)','Da rastaviš složen uslov deljivosti (npr. sa 6 na 2 i 3; sa 15 na 3 i 5)','Da sistematski ispitaš sve slučajeve u svesci bez preskakanja rešenja'],
     keyIdea:'Složene uslove deljivosti razlažemo na uzajamno proste delioce: 6 = 2·3, 12 = 3·4, 15 = 3·5, 18 = 2·9, 45 = 5·9.',
     formula:'6 ⇔ (2 i 3)  |  12 ⇔ (3 i 4)  |  15 ⇔ (3 i 5)  |  18 ⇔ (2 i 9)  |  45 ⇔ (5 i 9)',
     keyFacts:['Pravila za 2, 5, 10 gledaju 1 cifru; za 4 i 25 gledaju 2 cifre; za 3 i 9 zbir svih cifara.','Deljivost sa 2 i 4 NE znači deljivost sa 8 (jer 2 i 4 nisu uzajamno prosti!).','Redosled rešavanja: uvek prvo uslov za poslednje cifre, a na kraju zbir cifara.'],
@@ -302,7 +302,7 @@ R({
 
   prosti:{
     summary:'Prosti brojevi su osnovni „gradivni blokovi“ svih prirodnih brojeva većih od 1.',
-    goals:['Razlikuj proste brojeve, složene brojeve i broj 1','Prepoznaj sve proste brojeve do 50','Ispitaj da li je dvocifreni ili trocifreni broj prost'],
+    goals:['Da razlikuješ proste brojeve, složene brojeve i broj 1','Da prepoznaš sve proste brojeve do 50','Da ispitaš da li je dvocifreni ili trocifreni broj prost'],
     keyIdea:'Prirodan broj veći od 1 je prost ako ima tačno dva delioca (1 i samog sebe), a složen ako ima više od dva delioca.',
     formula:'Prosti brojevi: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, ...',
     keyFacts:['Broj 1 nije NI prost NI složen (ima samo jednog delioca).','Broj 2 je JEDINI paran prost broj.','Svi prosti brojevi veći od 5 završavaju se cifrom 1, 3, 7 ili 9.'],
@@ -335,7 +335,7 @@ R({
 
   sito:{
     summary:'Eratostenovo sito je starogrčki algoritam kojim sistematski izdvajamo sve proste brojeve do zadate granice.',
-    goals:['Primeni korake Eratostenovog sita za tabelu od 1 do 100','Razumi zašto za tabelu do 100 dovoljno precrtavati sadržaoce samo za 2, 3, 5 i 7','Odredi koliko ima prostih brojeva u pojedinim deseticama'],
+    goals:['Da primeniš korake Eratostenovog sita za tabelu od 1 do 100','Da razumeš zašto za tabelu do 100 dovoljno precrtavati sadržaoce samo za 2, 3, 5 i 7','Da odrediš koliko ima prostih brojeva u pojedinim deseticama'],
     keyIdea:'Precrtamo 1, zadržimo najmanji neprecrtani broj kao prost, pa precrtamo sve njegove veće sadržaoce.',
     formula:'Za proste brojeve do 100 dovoljno je prosejati sadržaoce od 2, 3, 5 i 7 (jer je 11 · 11 = 121 > 100).',
     keyFacts:['Prvi neprecrtani složeni sadržalac prostog broja p uvek je p · p.','Od 1 do 100 postoji tačno 25 prostih brojeva.','Poslednji broj koji se precrtava pri prosejavanju do 100 je 91 (= 7 · 13) i 77 (= 7 · 11) i 49 (= 7 · 7).'],
@@ -368,7 +368,7 @@ R({
 
   cinioci:{
     summary:'Svaki složeni prirodan broj može se na jedinstven način zapisati kao proizvod prostih brojeva.',
-    goals:['Rastavi dvocifrene i trocifrene brojeve vertikalnom crtom na proste činioce','Zapiši ponovljene proste činioce pomoću stepena (npr. 2³ · 3²)','Koristi rastavljanje za nalaženje broja delilaca i rešavanje jednačina'],
+    goals:['Da rastaviš dvocifrene i trocifrene brojeve vertikalnom crtom na proste činioce','Da zapišeš ponovljene proste činioce pomoću stepena (npr. 2³ · 3²)','Da koristiš rastavljanje za nalaženje broja delilaca i rešavanje jednačina'],
     keyIdea:'Delimo broj redom najmanjim mogućim prostim brojevima (2, 3, 5, 7, ...) sve dok količnik ne postane 1.',
     formula:'60 = 2 · 2 · 3 · 5 = 2² · 3 · 5',
     keyFacts:['Osnovna teorema aritmetike garantuje da je rastavljanje jedinstveno (do na redosled činilaca).','U rastavljanju smeju stajati ISKLJUČIVO prosti brojevi (nikada 4, 6, 9, 10).','Završna provera: proizvod svih činilaca mora dati početni broj.'],
@@ -401,7 +401,7 @@ R({
 
   nzd:{
     summary:'Najveći zajednički delilac NZD(a, b) je najveći prirodan broj koji bez ostatka deli oba data broja.',
-    goals:['Izračunaj NZD(a, b) pomoću prostih činilaca i za dva i za tri broja','Prepoznaj uzajamno proste brojeve (NZD = 1)','Reši praktične tekstualne zadatke o podeli na najveći broj jednakih paketića'],
+    goals:['Da izračunaš NZD(a, b) pomoću prostih činilaca i za dva i za tri broja','Da prepoznaš uzajamno proste brojeve (NZD = 1)','Da rešiš praktične tekstualne zadatke o podeli na najveći broj jednakih paketića'],
     keyIdea:'Za NZD uzimamo SAMO zajedničke proste činioce sa MANJIM izložiocem i množimo ih.',
     formula:'a = 2³ · 3²,  b = 2² · 3 · 5  ⇒  NZD(a, b) = 2² · 3 = 12',
     keyFacts:['Ako je NZD(a, b) = 1, brojevi a i b su uzajamno prosti (npr. 8 i 15).','NZD(a, b) je uvek manji ili jednak manjem od dva broja.','Ako a deli b, tada je NZD(a, b) = a.'],
@@ -434,7 +434,7 @@ R({
 
   euklid:{
     summary:'Euklidov algoritam brzo nalazi NZD velikih brojeva uzastopnim deljenjem sa ostatkom, bez rastavljanja na činioce.',
-    goals:['Primenjuj Euklidov algoritam na parove velikih brojeva','Koristi činjenicu da je NZD(a, b) = NZD(b, r)','Upotrebi Euklidov algoritam za skraćivanje velikih razlomaka'],
+    goals:['Da primenjuješ Euklidov algoritam na parove velikih brojeva','Da koristiš činjenicu da je NZD(a, b) = NZD(b, r)','Da upotrebiš Euklidov algoritam za skraćivanje velikih razlomaka'],
     keyIdea:'Ako je a = b · q + r, onda svaki zajednički delilac za a i b deli i r, pa je NZD(a, b) = NZD(b, r).',
     formula:'a = b · q + r  ⇒  NZD(a, b) = NZD(b, r)   (poslednji nenulti ostatak = NZD)',
     keyFacts:['Algoritam se uvek završava jer su ostaci sve manji nenegativni brojevi.','Kada je ostatak 0, trenutni delilac (tj. prethodni nenulti ostatak) jeste NZD.','Posebno je brz kada su brojevi veliki ili imaju velike proste činioce (npr. 221 i 323).'],
@@ -467,7 +467,7 @@ R({
 
   nzs:{
     summary:'Najmanji zajednički sadržalac NZS(a, b) je najmanji prirodan broj deljiv i sa a i sa b.',
-    goals:['Izračunaj NZS za dva i tri broja rastavljanjem na proste činioce','Reši tekstualne probleme sa periodičnim susretima (autobusi, svetla, trkači)','Primenjuj NZS za svođenje razlomaka na zajednički imenilac'],
+    goals:['Da izračunaš NZS za dva i tri broja rastavljanjem na proste činioce','Da rešiš tekstualne probleme sa periodičnim susretima (autobusi, svetla, trkači)','Da primenjuješ NZS za svođenje razlomaka na zajednički imenilac'],
     keyIdea:'Za NZS uzimamo SVE proste činioce koji se javljaju bar u jednom broju, sa njihovim NAJVEĆIM izložiocem.',
     formula:'a = 2³ · 3,  b = 2² · 3² · 5  ⇒  NZS(a, b) = 2³ · 3² · 5 = 360',
     keyFacts:['Ako su a i b uzajamno prosti, tada je NZS(a, b) = a · b.','Ako a deli b, tada je NZS(a, b) = b.','NZS(a, b) je uvek veći ili jednak većem od dva broja.'],
@@ -500,7 +500,7 @@ R({
 
   'veza-nzd-nzs':{
     summary:'Proizvod najvećeg zajedničkog delioca i najmanjeg zajedničkog sadržaoca dva broja uvek je jednak proizvodu ta dva broja.',
-    goals:['Primenjuj formulu NZD(a, b) · NZS(a, b) = a · b','Izračunaj NZS čim nađeš NZD (ili obrnuto) bez novog rastavljanja','Pronađi nepoznati broj b ako znaš a, NZD i NZS'],
+    goals:['Da primenjuješ formulu NZD(a, b) · NZS(a, b) = a · b','Da izračunaš NZS čim nađeš NZD (ili obrnuto) bez novog rastavljanja','Da pronađeš nepoznati broj b ako znaš a, NZD i NZS'],
     keyIdea:'Svaki prost činilac u a · b podeljen je između NZD (manji izložilac) i NZS (veći izložilac), pa je njihov proizvod isti.',
     formula:'NZD(a, b) · NZS(a, b) = a · b',
     keyFacts:['Ova formula važi za SVA dva prirodna broja a i b.','OPREZ: Ne važi opšte za tri broja (NZD(a,b,c) · NZS(a,b,c) ≠ a·b·c)!','Za računanje NZS zgodnije je deliti pre množenja: NZS = (a : NZD) · b.'],
@@ -533,7 +533,7 @@ R({
 
   skupovi:{
     summary:'Skup je osnovni matematički pojam kojim objedinjujemo elemente sa zajedničkim svojstvom.',
-    goals:['Zapiši skup nabrajanjem elemenata i pomoću karakterističnog svojstva','Pravilno koristi oznake pripadnosti ∈ i ∉','Razlikuj konačan, beskonačan i prazan skup ∅'],
+    goals:['Da zapišeš skup nabrajanjem elemenata i pomoću karakterističnog svojstva','Da pravilno koristiš oznake pripadnosti ∈ i ∉','Da razlikuješ konačan, beskonačan i prazan skup ∅'],
     keyIdea:'Skup je potpuno određen svojim elementima; redosled zapisivanja nije važan, a isti element se piše samo jednom.',
     formula:'A = {2, 4, 6, 8}  ⇔  A = {x ∈ N | x je paran i x < 10}',
     keyFacts:['Skupove označavamo velikim slovima (A, B, C), a elemente malim slovima ili brojevima.','Znak ∈ znači „pripada skupu“, a ∉ „ne pripada skupu“.','Prazan skup ∅ nema nijedan element (nije isto što i {0}!).'],
@@ -570,7 +570,7 @@ R({
 
   podskup:{
     summary:'Skup A je podskup skupa B ako svaki element skupa A pripada i skupu B; jednaki skupovi imaju potpuno iste elemente.',
-    goals:['Pravilno razlikuj oznake ∈ (element skupa) i ⊂ (podskup skupa)','Utvrdi jednakost dva skupa zadata na različite načine','Ispiši sve podskupove malog skupa (uključujući ∅ i sam skup)'],
+    goals:['Da pravilno razlikuješ oznake ∈ (element skupa) i ⊂ (podskup skupa)','Da utvrdiš jednakost dva skupa zadata na različite načine','Da ispišeš sve podskupove malog skupa (uključujući ∅ i sam skup)'],
     keyIdea:'Znak ⊂ povezuje DVA SKUPA (svaki element prvog nalazi se u drugom), a znak ∈ povezuje ELEMENT i SKUP.',
     formula:'A ⊂ B  ⇔  (x ∈ A ⇒ x ∈ B)   |   A = B  ⇔  A ⊂ B i B ⊂ A',
     keyFacts:['Prazan skup ∅ je podskup svakog skupa (∅ ⊂ A).','Svaki skup je podskup samog sebe (A ⊂ A).','Skup sa n elemenata ima tačno 2ⁿ podskupova (za 2 elementa → 4, za 3 elementa → 8).'],
@@ -603,7 +603,7 @@ R({
 
   'unija-presek':{
     summary:'Unija A ∪ B spaja sve elemente oba skupa, dok presek A ∩ B izdvaja samo zajedničke elemente.',
-    goals:['Odredi A ∪ B i A ∩ B za skupove zadate nabrajanjem i svojstvom','Prikaži uniju i presek na Venovom dijagramu','Primenjuj formulu za broj elemenata unije |A ∪ B|'],
+    goals:['Da odrediš A ∪ B i A ∩ B za skupove zadate nabrajanjem i svojstvom','Da prikažeš uniju i presek na Venovom dijagramu','Da primenjuješ formulu za broj elemenata unije |A ∪ B|'],
     keyIdea:'Unija znači „u A ILI u B“ (sve zajedno, bez ponavljanja); presek znači „i u A I u B“ (samo zajednički).',
     formula:'|A ∪ B| = |A| + |B| − |A ∩ B|',
     keyFacts:['Ako je A ∩ B = ∅, skupovi A i B su disjunktni (nemaju zajedničkih elemenata).','Unija i presek su komutativni i asocijativni: A ∪ B = B ∪ A i A ∩ B = B ∩ A.','Ako je A ⊂ B, onda je A ∩ B = A i A ∪ B = B.'],
@@ -636,7 +636,7 @@ R({
 
   'razlika-skupova':{
     summary:'Razlika skupova A ∖ B sadrži elemente koji pripadaju skupu A, ali NE pripadaju skupu B.',
-    goals:['Odredi A ∖ B i B ∖ A i uoči da u opštem slučaju nisu jednaki','Čitaj sva tri područja Venovog dijagrama (A ∖ B, A ∩ B, B ∖ A)','Odredi skupove iz poznatih razlika i preseka'],
+    goals:['Da odrediš A ∖ B i B ∖ A i uočiš da u opštem slučaju nisu jednaki','Da čitaš sva tri područja Venovog dijagrama (A ∖ B, A ∩ B, B ∖ A)','Da odrediš skupove iz poznatih razlika i preseka'],
     keyIdea:'Kod razlike A ∖ B uzimamo prvi skup A i iz njega „izbacujemo“ sve elemente koje deli sa B.',
     formula:'A ∖ B = {x | x ∈ A i x ∉ B}   |   |A ∖ B| = |A| − |A ∩ B|',
     keyFacts:['Razlika skupova NIJE komutativna: uglavnom je A ∖ B ≠ B ∖ A.','Unija A ∪ B sastoji se od tri disjunktna dela: A ∖ B, A ∩ B i B ∖ A.','Ako je A ⊂ B, onda je A ∖ B = ∅.'],
@@ -669,7 +669,7 @@ R({
 
   'primena-skupova':{
     summary:'Venovi dijagrami i formule za broj elemenata skupova rešavaju realne tekstualne zadatke iz škole i svakodnevnog života.',
-    goals:['Prevedi tekstualni zadatak u skupove i Venov dijagram u svesci','Koristi princip uključenja i isključenja za dva skupa','Reši zadatke sa učenicima koji ne pripadaju nijednom od dva skupa'],
+    goals:['Da prevedeš tekstualni zadatak u skupove i Venov dijagram u svesci','Da koristiš princip uključenja i isključenja za dva skupa','Da rešiš zadatke sa učenicima koji ne pripadaju nijednom od dva skupa'],
     keyIdea:'Uvek prvo upiši u sredinu Venovog dijagrama one koji pripadaju OBAMA skupovima, pa oduzimanjem popuni delove „samo A“ i „samo B“.',
     formula:'|A ∪ B| = |A| + |B| − |A ∩ B|   |   Ukupno = |A ∪ B| + (nijedan)',
     keyFacts:['„Bar jedan“ znači unija A ∪ B.','„Oba“ znači presek A ∩ B.','„Samo prvi“ znači razlika A ∖ B, a „nijedan“ stoji izvan oba kruga u pravougaoniku.'],

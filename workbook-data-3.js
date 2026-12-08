@@ -5,7 +5,7 @@ if(!R)return;
 R({
   'osnovni-geometrijski-pojmovi':{
     summary:'Tačka, prava i ravan su osnovni pojmovi geometrije pomoću kojih definišemo polupravu, duž i kolinearne tačke.',
-    goals:['Pravilno crtaj i označavaj tačku, pravu, polupravu i duž','Razlikuj kolinearne i nekolinearne tačke','Reši kombinatorne zadatke o broju pravih i duži određenih tačkama'],
+    goals:['Da pravilno crtaš i označavaš tačku, pravu, polupravu i duž','Da razlikuješ kolinearne i nekolinearne tačke','Da rešiš kombinatorne zadatke o broju pravih i duži određenih tačkama'],
     keyIdea:'Kroz dve različite tačke prolazi tačno jedna prava; duž ima dve krajnje tačke, a poluprava jednu početnu tačku.',
     formula:'Kroz n tačaka na jednoj pravoj dobija se n · (n − 1) : 2 različitih duži',
     keyFacts:['Tačke označavamo velikim štampanim slovima (A, B, M), a prave malim pisanim/kurzivnim (p, q, a).','Tačke koje leže na istoj pravoj nazivaju se kolinearne tačke.','Poluprava [AB) i poluprava [BA) NISU iste — imaju različite početne tačke i suprotne smerove!'],
@@ -38,7 +38,7 @@ R({
 
   'polozaj-pravih':{
     summary:'Dve prave u istoj ravni mogu biti paralelne (nemaju zajedničkih tačaka), mogu se seći (1 zajednička tačka, posebno normalne pod 90°) ili se poklapaju.',
-    goals:['Konstruiši paralelne i normalne prave pomoću dva trougla/lenjira u svesci','Primenjuj osobine paralelnosti i normalnosti (tranzitivnost)','Odredi rastojanje tačke od prave kao dužinu normale'],
+    goals:['Da konstruišeš paralelne i normalne prave pomoću dva trougla/lenjira u svesci','Da primenjuješ osobine paralelnosti i normalnosti (tranzitivnost)','Da odrediš rastojanje tačke od prave kao dužinu normale'],
     keyIdea:'Paralelne prave u ravni nikada se ne seku (p ∥ q); normalne prave se seku pod pravim uglom od 90° (p ⊥ q).',
     formula:'a ∥ b  i  b ∥ c  ⇒  a ∥ c   |   a ⊥ c  i  b ⊥ c  ⇒  a ∥ b   (u istoj ravni)',
     keyFacts:['Kroz tačku van prave prolazi TAČNO JEDNA prava paralelna datoj pravoj (Peti Euklidov postulat).','Kroz svaku tačku ravni prolazi TAČNO JEDNA prava normalna na datu pravu.','Rastojanje tačke A od prave p jeste dužina normale od A do p (najkraća duž od A do prave p).'],
@@ -71,7 +71,7 @@ R({
 
   'duz-i-duzina':{
     summary:'Duž je geometrijska figura (skup tačaka), a dužina duži je nenegativan broj sa jedinicom mere (mm, cm, dm, m).',
-    goals:['Pretvaraj jedinice dužine (mm, cm, dm, m, km) bez greške','Primenjuj aditivnost dužine duži kada je tačka između krajeva','Reši zadatke sa više tačaka na pravoj (dva moguća rasporeda!)'],
+    goals:['Da pretvaraš jedinice dužine (mm, cm, dm, m, km) bez greške','Da primenjuješ aditivnost dužine duži kada je tačka između krajeva','Da rešiš zadatke sa više tačaka na pravoj (dva moguća rasporeda!)'],
     keyIdea:'Ako je tačka M između A i B, važi |AB| = |AM| + |MB|; ako ne znamo redosled tačaka na pravoj, moramo ispitati OBA slučaja!',
     formula:'1 km = 1 000 m  |  1 m = 10 dm = 100 cm = 1 000 mm  |  |AB| = |AM| + |MB|',
     keyFacts:['Duž označavamo sa <span class="segment-symbol">AB</span>, a njenu dužinu sa |AB| ili d(A, B).','Podudarne duži imaju jednake dužine.','U složenijim zadacima tačka C na pravoj AB može biti i IZMEĐU A i B, i IZVAN duži AB!'],
@@ -104,7 +104,7 @@ R({
 
   'kruznica-i-krug':{
     summary:'Kružnica k(O, r) je linija svih tačaka jednako udaljenih od centra O za poluprečnik r, dok krug obuhvata kružnicu i njenu unutrašnjost.',
-    goals:['Razlikuj pojmove kružnica, krug, poluprečnik, prečnik, tetiva i kružni luk','Odredi položaj tačke u odnosu na krug poređenjem |OA| i r','Rešavaj zadatke sa dve kružnice i rastojanjem njihovih centara'],
+    goals:['Da razlikuješ pojmove kružnica, krug, poluprečnik, prečnik, tetiva i kružni luk','Da odrediš položaj tačke u odnosu na krug poređenjem |OA| i r','Da rešavaš zadatke sa dve kružnice i rastojanjem njihovih centara'],
     keyIdea:'Tačka A je unutar kruga ako je |OA| < r, na kružnici ako je |OA| = r, a izvan kruga ako je |OA| > r.',
     formula:'d = 2 · r   |   r = d : 2   |   Najduža tetiva kružnice je njen prečnik d',
     keyFacts:['Svi poluprečnici iste kružnice su međusobno jednaki.','Prečnik je tetiva koja prolazi kroz centar O i deli kružnicu na dve polukružnice.','Dve kružnice sa istim centrom a različitim poluprečnicima nazivaju se koncentrične kružnice.'],
@@ -137,7 +137,7 @@ R({
 
   'prenos-racunanje-duzi':{
     summary:'Šestarom i lenjirom bez podeoka prenosimo duži na polupravu i konstruišemo zbir a + b, razliku a − b i umnožak n · a.',
-    goals:['Prenesi datu duž šestarom na polupravu','Konstruiši zbir a + b, razliku a − b i 2a + b','Proveri geometrijsku konstrukciju računskim putem'],
+    goals:['Da preneseš datu duž šestarom na polupravu','Da konstruišeš zbir a + b, razliku a − b i 2a + b','Da proveriš geometrijsku konstrukciju računskim putem'],
     keyIdea:'Šestar služi za precizno prenošenje dužine: za zbir nadovezujemo u ISTOM smeru, za razliku vraćamo u SUPROTNOM smeru!',
     formula:'a + b  (nadoveži u istom smeru)   |   a − b  (odmeri unazad, za a > b)',
     keyFacts:['Prava geometrijska konstrukcija koristi samo lenjir (za crtanje pravih) i šestar (za prenošenje dužina).','Za konstrukciju 3a − b prvo tri puta nadovežemo a, pa od krajnje tačke vratimo b unazad.','Konstruisane duži uvek jasno označi krajnjim tačkama i podebljaj konačnu traženu duž!'],
@@ -170,7 +170,7 @@ R({
 
   'centralna-simetrija':{
     summary:'Centralna simetrija preslikava svaku tačku A u tačku A′ tako da je centar simetrije O tačno na sredini duži AA′.',
-    goals:['Konstruiši centralnosimetričnu sliku tačke, duži i trougla','Prepoznaj centralnosimetrične figure (krug, kvadrat, pravougaonik, paralelogram)','Primenjuj osobinu da centralna simetrija čuva dužine i uglove'],
+    goals:['Da konstruišeš centralnosimetričnu sliku tačke, duži i trougla','Da prepoznaš centralnosimetrične figure (krug, kvadrat, pravougaonik, paralelogram)','Da primenjuješ osobinu da centralna simetrija čuva dužine i uglove'],
     keyIdea:'Za svaku tačku A povuci polupravu [AO), produži je preko O i šestarom prenesi |OA′| = |OA|!',
     formula:'O je središte duži AA′  ⇒  |AO| = |OA′|  i  |AA′| = 2 · |AO|',
     keyFacts:['Jedina tačka koja se preslikava u samu sebe jeste sam centar simetrije O.','Centralna simetrija je podudarno preslikavanje (slika duži je jednaka i paralelna originalu!).','Trougao NIJE centralnosimetrična figura, ali paralelogram, pravougaonik, kvadrat i krug JESU!'],
@@ -203,7 +203,7 @@ R({
 
   vektori:{
     summary:'Vektor je usmerena duž određena sa tri elementa: pravcem, smerom i dužinom (intenzitetom).',
-    goals:['Razlikuj pravac, smer i intenzitet vektora','Prepoznaj jednake i suprotne vektore na mreži i u figurama','Crtaj jednake i suprotne vektore u svesci na kvadratnoj mreži'],
+    goals:['Da razlikuješ pravac, smer i intenzitet vektora','Da prepoznaš jednake i suprotne vektore na mreži i u figurama','Da crtaš jednake i suprotne vektore u svesci na kvadratnoj mreži'],
     keyIdea:'Dva vektora su jednaka ako imaju isti pravac (leže na istoj ili paralelnim pravama), isti smer i jednaku dužinu.',
     formula:'<span class="vector-symbol">AB</span> = <span class="vector-symbol">CD</span>  ⇔  isti pravac, isti smer i |AB| = |CD|',
     keyFacts:['Pravac je određen pravom na kojoj vektor leži (i svim njoj paralelnim pravama).','Na jednom pravcu postoje tačno DVA suprotna smera (npr. od A ka B i od B ka A).','Vektori <span class="vector-symbol">AB</span> i <span class="vector-symbol">BA</span> su suprotni vektori (isti pravac i dužina, suprotan smer).'],
@@ -236,7 +236,7 @@ R({
 
   translacija:{
     summary:'Translacija (paralelno pomeranje) za zadati vektor pomera svaku tačku figure za isti pravac, smer i dužinu.',
-    goals:['Preslikaj tačku, duž i trougao translacijom za zadati vektor','Uoči da su sve duži koje spajaju originale i slike paralelne i jednake','Primenjuj translaciju na kvadratnoj mreži i u geometrijskim zadacima'],
+    goals:['Da preslikaš tačku, duž i trougao translacijom za zadati vektor','Da uočiš da su sve duži koje spajaju originale i slike paralelne i jednake','Da primenjuješ translaciju na kvadratnoj mreži i u geometrijskim zadacima'],
     keyIdea:'Translacija pomera celu figuru kao klizanjem bez okretanja — oblik, veličina i orijentacija ostaju potpuno isti!',
     formula:'<span class="vector-symbol">AA′</span> = <span class="vector-symbol">BB′</span> = <span class="vector-symbol">CC′</span> = <span class="vector-symbol">v</span>',
     keyFacts:['Translacija je podudarno preslikavanje (čuva dužine, uglove i površinu).','Svaka prava preslikava se u sebi paralelnu pravu (ili samu sebe).','Nijedna tačka ne ostaje nepokretna ako vektor translacije nije nula-vektor!'],
@@ -269,7 +269,7 @@ R({
 
   paralelogram:{
     summary:'Paralelogram je četvorougao sa dva para paralelnih naspramnih stranica — osnovna figura iz koje proističu pravougaonik, romb i kvadrat.',
-    goals:['Primenjuj osobine stranica, uglova i dijagonala paralelograma','Računaj obim i nepoznate stranice i uglove paralelograma','Razlikuj pravougaonik, romb i kvadrat kao posebne vrste paralelograma'],
+    goals:['Da primenjuješ osobine stranica, uglova i dijagonala paralelograma','Da računaš obim i nepoznate stranice i uglove paralelograma','Da razlikuješ pravougaonik, romb i kvadrat kao posebne vrste paralelograma'],
     keyIdea:'U svakom paralelogramu naspramne stranice su jednake i paralelne, naspramni uglovi su jednaki, susedni uglovi daju 180°, a dijagonale se polove!',
     formula:'O = 2 · (a + b)   |   α + β = 180°   |   |AO| = |OC| i |BO| = |OD|',
     keyFacts:['Pravougaonik je paralelogram sa svim pravim uglovima (90°).','Romb je paralelogram sa svim jednakim stranicama (a = b).','Kvadrat je paralelogram koji je istovremeno i pravougaonik i romb!'],
@@ -302,7 +302,7 @@ R({
 
   'ugao-vrste-uglova':{
     summary:'Ugao je deo ravni ograničen dvema polupravama sa zajedničkim temenom; uglove delimo na nulti, oštar, prav, tup, opružen, nekonveksan i pun.',
-    goals:['Pravilno čitaj i zapisuj ugao sa tri slova (teme uvek u sredini!)','Razlikuj sve vrste uglova na osnovu njihove mere','Prepoznaj uporedne i unakrsne uglove na crtežu'],
+    goals:['Da pravilno čitaš i zapisuješ ugao sa tri slova (teme uvek u sredini!)','Da razlikuješ sve vrste uglova na osnovu njihove mere','Da prepoznaš uporedne i unakrsne uglove na crtežu'],
     keyIdea:'Oštar ugao je manji od 90°, prav je tačno 90°, tup je između 90° i 180°, opružen 180°, a pun 360°.',
     formula:'0° < oštar < 90°  |  prav = 90°  |  90° < tup < 180°  |  opružen = 180°  |  pun = 360°',
     keyFacts:['U oznaci ∠AOB srednje slovo O uvek predstavlja TEME ugla!','Veličina ugla NE zavisi od dužine nacrtanih krakova (kraci su beskonačne poluprave).','Unakrsni uglovi su uvek jednaki, a uporedni uglovi daju zbir 180°.'],
@@ -335,7 +335,7 @@ R({
 
   'merenje-crtanje-uglova':{
     summary:'Uglove merimo i crtamo uglomerom u stepenima (°), minutima (′) i sekundama (″), po šezdesetičnom sistemu (1° = 60′, 1′ = 60″).',
-    goals:['Pravilno meri i crtaj oštre i tupe uglove uglomerom u svesci','Pretvaraj stepene u minute i minute u stepene i minute','Prenos uglova vrši i šestarom (podudarni uglovi)'],
+    goals:['Da pravilno meriš i crtaš oštre i tupe uglove uglomerom u svesci','Da pretvaraš stepene u minute i minute u stepene i minute','Da prenos uglova vršiš i šestarom (podudarni uglovi)'],
     keyIdea:'Jedan stepen ima 60 lučnih minuta (1° = 60′), a jedan minut 60 lučnih sekundi (1′ = 60″) — potpuno isto kao sati, minuti i sekunde!',
     formula:'1° = 60′   |   1′ = 60″   |   1° = 3 600″',
     keyFacts:['Na uglomeru postoje DVE skale (spoljašnja i unutrašnja) — uvek kreni od 0° na onoj skali koja leži na prvom kraku!','Pre očitavanja ugla proceni okom da li je oštar (< 90°) ili tup (> 90°) — to odmah sprečava grešku sa skalom!','Svaki minut veći od 59′ pretvaramo u stepene deljenjem sa 60.'],
@@ -368,7 +368,7 @@ R({
 
   'racunanje-uglovima':{
     summary:'Računanje sa uglovima obuhvata sabiranje, oduzimanje, množenje i deljenje u stepenima i minutima, kao i komplementne i suplementne uglove.',
-    goals:['Sabiraj i oduzimaj uglove u stepenima i minutima sa pozajmljivanjem 1° = 60′','Množi i deli uglove prirodnim brojem','Rešavaj jednačine sa komplementnim (90°), suplementnim (180°) i punim uglom (360°)'],
+    goals:['Da sabiraš i oduzimaš uglove u stepenima i minutima sa pozajmljivanjem 1° = 60′','Da množiš i deliš uglove prirodnim brojem','Da rešavaš jednačine sa komplementnim (90°), suplementnim (180°) i punim uglom (360°)'],
     keyIdea:'Kod oduzimanja kada nema dovoljno minuta, pozajmi 1° i pretvori ga u 60′ (npr. 90° = 89° 60′; 180° = 179° 60′)!',
     formula:'Komplement: 90° − α = 89° 60′ − α   |   Suplement: 180° − α = 179° 60′ − α',
     keyFacts:['Komplementni uglovi imaju zbir 90°, a suplementni 180°.','Kod sabiranja, ako minuti pređu 60′, oduzmi 60′ i dodaj +1° stepenima.','Kod deljenja ugla (npr. 45° : 2), neparan ostatak stepena (1°) pretvori u 60′ pa podeli minute!'],
@@ -401,7 +401,7 @@ R({
 
   'mnogougaona-linija-oblast':{
     summary:'Mnogougaona linija nastaje nadovezivanjem duži; zatvorena prosta mnogougaona linija sa svojom unutrašnjošću čini mnogougao čiji je obim zbir svih stranica.',
-    goals:['Razlikuj otvorenu i zatvorenu, prostu i samopresecajuću mnogougaonu liniju','Računaj dužinu mnogougaone linije i obim trougla, pravougaonika i pravilnog mnogougla','Rešavaj obrnute zadatke za stranice iz poznatog obima'],
+    goals:['Da razlikuješ otvorenu i zatvorenu, prostu i samopresecajuću mnogougaonu liniju','Da računaš dužinu mnogougaone linije i obim trougla, pravougaonika i pravilnog mnogougla','Da rešavaš obrnute zadatke za stranice iz poznatog obima'],
     keyIdea:'Dužina mnogougaone linije je zbir dužina svih njenih duži; kod zatvorene proste linije taj zbir nazivamo OBIM mnogougla.',
     formula:'O(pravougaonika) = 2 · (a + b)   |   O(kvadrata) = 4 · a   |   O(pravilnog n-tougla) = n · a',
     keyFacts:['Otvorena linija ima različitu početnu i krajnju tačku; zatvorena se vraća u početnu tačku.','Svaki trougao ima 3 stranice i 3 temena; četvorougao 4; petougao 5...','U pravougaoniku je zbir dve susedne stranice jednak polovini obima (a + b = O : 2).'],
@@ -434,7 +434,7 @@ R({
 
   'polozaj-prave-i-kruznice':{
     summary:'Međusobni položaj prave i kružnice potpuno je određen poređenjem rastojanja centra O od prave d(O, p) i poluprečnika r.',
-    goals:['Razlikuj spoljašnju pravu (0 preseka), tangentu (1 presek) i sečicu (2 preseka)','Primenjuj osobinu da je tangenta normalna na poluprečnik u dodirnoj tački','Konstruiši tangentu u datoj tački kružnice u svesci'],
+    goals:['Da razlikuješ spoljašnju pravu (0 preseka), tangentu (1 presek) i sečicu (2 preseka)','Da primenjuješ osobinu da je tangenta normalna na poluprečnik u dodirnoj tački','Da konstruišeš tangentu u datoj tački kružnice u svesci'],
     keyIdea:'Uporedi d(O, p) i r: ako je d > r nema preseka; ako je d = r prava je tangenta; ako je d < r prava je sečica!',
     formula:'d > r ⇒ 0 tačaka   |   d = r ⇒ 1 tačka (tangenta, t ⊥ OT)   |   d < r ⇒ 2 tačke (sečica)',
     keyFacts:['Tangenta ima TAČNO JEDNU zajedničku tačku sa kružnicom (dodirna tačka T).','Poluprečnik OT povučen do dodirne tačke uvek je NORMALAN na tangentu (∠OTp = 90°).','Deo sečice unutar kruga je tetiva kružnice.'],
@@ -467,7 +467,7 @@ R({
 
   'osna-simetrija':{
     summary:'Osna simetrija preslikava svaku tačku A preko ose simetrije s u tačku A′ tako da je osa s normalna na duž AA′ i prolazi kroz njeno središte.',
-    goals:['Konstruiši osnosimetričnu sliku tačke, duži i mnogougla','Odredi broj osa simetrije za osnovne geometrijske figure','Primenjuj osobinu da osna simetrija čuva dužine i mere uglova'],
+    goals:['Da konstruišeš osnosimetričnu sliku tačke, duži i mnogougla','Da odrediš broj osa simetrije za osnovne geometrijske figure','Da primenjuješ osobinu da osna simetrija čuva dužine i mere uglova'],
     keyIdea:'Zamisli presavijanje lista sveske tačno duž prave s — svaka tačka A poklapa se sa svojom slikom A′!',
     formula:'s ⊥ AA′  i  |AM| = |MA′|  ⇒  |AA′| = 2 · d(A, s)',
     keyFacts:['Tačke koje leže NA osi simetrije s preslikavaju se u same sebe (nepokretne tačke).','Broj osa simetrije: kvadrat (4), pravougaonik (2), romb (2), jednakostranični trougao (3), jednakokraki trougao (1), krug (beskonačno mnogo!).','Osna simetrija čuva dužine i uglove, ali menja orijentaciju (kao odraz u ogledalu).'],
@@ -504,7 +504,7 @@ R({
 
   'simetrala-duzi':{
     summary:'Simetrala duži je prava koja prolazi kroz središte duži i normalna je na tu duž — a svaka njena tačka je jednako udaljena od krajeva duži.',
-    goals:['Konstruiši simetralu duži samo šestarom i lenjirom (bez merenja!)','Koristi svojstvo |PA| = |PB| za svaku tačku P na simetrali duži AB','Podeli duž na 2, 4 ili 8 jednakih delova konstrukcijom simetrala'],
+    goals:['Da konstruišeš simetralu duži samo šestarom i lenjirom (bez merenja!)','Da koristiš svojstvo |PA| = |PB| za svaku tačku P na simetrali duži AB','Da podeliš duž na 2, 4 ili 8 jednakih delova konstrukcijom simetrala'],
     keyIdea:'Simetrala duži AB je skup SVIH tačaka u ravni koje su podjednako udaljene od tačaka A i B!',
     formula:'P ∈ s(AB)  ⇔  |PA| = |PB|   |   M = s(AB) ∩ AB ⇒ |AM| = |MB| = |AB| : 2',
     keyFacts:['Otvor šestara pri konstrukciji simetrale MORA biti veći od polovine duži AB!','Simetrala duži je ujedno i osa simetrije te duži.','U trouglu, presek simetrala stranica je centar opisane kružnice (jednako udaljen od sva tri temena!).'],
@@ -537,7 +537,7 @@ R({
 
   'simetrala-ugla':{
     summary:'Simetrala ugla je poluprava iz temena ugla koja ga deli na dva jednaka ugla — i omogućava konstrukciju uglova od 90°, 45°, 60°, 30°, 15° samo šestarom!',
-    goals:['Konstruiši simetralu datog ugla samo šestarom i lenjirom','Konstruiši karakteristične uglove (60°, 30°, 90°, 45°, 75°, 120°) bez uglomera','Rešavaj zadatke sa simetralama susednih i suplementnih uglova'],
+    goals:['Da konstruišeš simetralu datog ugla samo šestarom i lenjirom','Da konstruišeš karakteristične uglove (60°, 30°, 90°, 45°, 75°, 120°) bez uglomera','Da rešavaš zadatke sa simetralama susednih i suplementnih uglova'],
     keyIdea:'Svaka tačka na simetrali ugla podjednako je udaljena od oba kraka ugla, a ugao se deli tačno na pola (α : 2).',
     formula:'∠AOS = ∠SOB = ∠AOB : 2   |   Ugao između simetrala uporednih uglova uvek je 90°!',
     keyFacts:['Konstrukcija ugla od 60°: luk iz temena O preseče krak u A, pa istim otvorom iz A preseče prvi luk u B → ∠AOB = 60°!','Polovljenjem 60° dobijamo 30°, pa 15°; polovljenjem 90° dobijamo 45°, pa 22° 30′!','Ugao od 75° dobijamo kao 60° + 15° ili 45° + 30°!'],
@@ -570,7 +570,7 @@ R({
 
   'mesovito-geometrija':{
     summary:'Mešovito vežbanje objedinjuje prave, duži, uglove, kružnice, simetrije i konstrukcije u složenije problemske zadatke pred završni test.',
-    goals:['Poveži više geometrijskih svojstava u istom zadatku','Izaberi odgovarajući pribor (lenjir, trougao, uglomer, šestar) za konstrukcije','Samostalno proveravaj tačnost rezultata skicom i računom'],
+    goals:['Da povežeš više geometrijskih svojstava u istom zadatku','Da izabereš odgovarajući pribor (lenjir, trougao, uglomer, šestar) za konstrukcije','Da samostalno proveravaš tačnost rezultata skicom i računom'],
     keyIdea:'Svaki složen geometrijski zadatak postaje lak čim nacrtaš urednu skicu, zapišeš šta je dato i označiš jednake duži i uglove!',
     formula:'Skica  →  Dato / Traži se  →  Svojstvo (90°, 180°, 360°, r, simetrala)  →  Račun i provera',
     keyFacts:['Kod zadataka sa uglovima proveri da li zbir daje 90° (komplement), 180° (suplement/prava) ili 360° (pun ugao).','Kod kružnice i prave uvek poredi d(O, p) sa poluprečnikom r (ne prečnikom!).','Središte duži, simetrala ugla, osna i centralna simetrija uvek stvaraju podudarne delove.'],
@@ -604,7 +604,7 @@ R({
   /* ==================== PRIPREME ZA 1., 2., 3. I 4. PISMENI ZADATAK ==================== */
   'priprema-prvi-pismeni':{
     summary:'Kompletna priprema za prvi pismeni zadatak: prirodni brojevi, deljenje sa ostatkom, jednačine/nejednačine, skupovi i osnovni geometrijski pojmovi.',
-    goals:['Uvežbaj svih 5 tipova zadataka koji redovno dolaze na prvom pismenom','Uradi simulaciju celog pismenog zadatka u svesci za 45 minuta','Proveri svako rešenje i prepoznaj oblasti koje treba još malo ponoviti'],
+    goals:['Da uvežbaš svih 5 tipova zadataka koji redovno dolaze na prvom pismenom','Da uradiš simulaciju celog pismenog zadatka u svesci za 45 minuta','Da proveriš svako rešenje i prepoznaš oblasti koje treba još malo ponoviti'],
     keyIdea:'Na prvom pismenom najvažniji su uredan postupak, tačan redosled operacija, pravilne skupovne oznake i skice u geometriji.',
     formula:'a = b·q + r (0 ≤ r < b)  |  |A ∪ B| = |A| + |B| − |A ∩ B|  |  |AB| = |AM| + |MB|',
     keyFacts:['Prvo reši lakše zadatke da dobiješ sigurnost i vreme za teže.','Kod jednačina OBAVEZNO uradi proveru zamenom!','Kod tekstualnih zadataka sa skupovima nacrtaj Venov dijagram.'],
@@ -637,7 +637,7 @@ R({
 
   'priprema-drugi-pismeni':{
     summary:'Kompletna priprema za drugi pismeni zadatak: deljivost, prosti brojevi, NZD, NZS, centralna simetrija, vektori, translacija, paralelogram i uvod u razlomke.',
-    goals:['Kombinuj pravila deljivosti sa NZD i NZS tekstualnim zadacima','Primeni osobine centralne simetrije, translacije i paralelograma','Tačno proširuj, skraćuj i upoređuj razlomke'],
+    goals:['Da kombinuješ pravila deljivosti sa NZD i NZS tekstualnim zadacima','Da primeniš osobine centralne simetrije, translacije i paralelograma','Da tačno proširuješ, skraćuješ i upoređuješ razlomke'],
     keyIdea:'Drugi pismeni spaja teoriju brojeva (deljivost, NZD, NZS), geometrijske transformacije i osnove razlomaka.',
     formula:'NZD(a, b) · NZS(a, b) = a · b   |   a/b = (a·k)/(b·k)   |   O(paralelograma) = 2·(a + b)',
     keyFacts:['U tekstualnim zadacima: „najviše jednakih paketa“ → NZD; „kada će se opet sresti“ → NZS.','Kombinovana deljivost: 12 → 3 i 4; 15 → 3 i 5; 18 → 2 i 9; 45 → 5 i 9.','Kod razlomaka uvek skrati konačan rezultat do neskrativog oblika!'],
@@ -670,7 +670,7 @@ R({
 
   'priprema-treci-pismeni':{
     summary:'Kompletna priprema za treći pismeni zadatak: sve četiri operacije sa razlomcima i decimalnim brojevima, jednačine, brojevni izrazi i tekstualni problemi.',
-    goals:['Rešavaj složene brojevne izraze sa razlomcima i decimalnim brojevima','Rešavaj jednačine sa razlomcima i decimalnim brojevima','Primeni razlomke i decimalne brojeve u realnim tekstualnim zadacima'],
+    goals:['Da rešavaš složene brojevne izraze sa razlomcima i decimalnim brojevima','Da rešavaš jednačine sa razlomcima i decimalnim brojevima','Da primeniš razlomke i decimalne brojeve u realnim tekstualnim zadacima'],
     keyIdea:'Na trećem pismenom pobeđuje urednost: pravi izbor zapisa (razlomci vs decimalni), skraćivanje pre množenja i precizno vođenje decimalnog zareza!',
     formula:'Zagrade → Množenje/Deljenje → Sabiranje/Oduzimanje   |   a/b : c/d = a/b · d/c',
     keyFacts:['Ako se javlja 1/3, 1/6, 1/7 ili 1/9 — radi u razlomcima!','Pri deljenju decimalnih brojeva uvek oslobodi delilac decimala.','Kod oduzimanja mešovitih brojeva proveri pozajmljivanje 1 celog.'],
@@ -703,7 +703,7 @@ R({
 
   'priprema-cetvrti-pismeni':{
     summary:'Kompletna priprema za četvrti (završni) pismeni zadatak: uglovi, računanje u stepenima i minutima, kružnica i prava, osna simetrija, simetrale i završno ponavljanje 5. razreda.',
-    goals:['Rešavaj zadatke sa uglovima (stepeni/minuti, komplement, suplement, simetrale)','Primeni svojstva kružnice, tangente, osne simetrije i simetrale duži','Poveži geometriju sa razlomcima i decimalnim brojevima u završnim zadacima'],
+    goals:['Da rešavaš zadatke sa uglovima (stepeni/minuti, komplement, suplement, simetrale)','Da primeniš svojstva kružnice, tangente, osne simetrije i simetrale duži','Da povežeš geometriju sa razlomcima i decimalnim brojevima u završnim zadacima'],
     keyIdea:'Četvrti pismeni kruniše ceo 5. razred: precizne konstrukcije i skice u geometriji + siguran račun sa uglovima i brojevima.',
     formula:'1° = 60′  |  90° = 89° 60′  |  180° = 179° 60′  |  d = r (tangenta)  |  |PA| = |PB|',
     keyFacts:['Na pismeni obavezno ponesi naoštrenu olovku, lenjir, dva trougla, šestar i uglomer!','Kod svakog geometrijskog zadatka prvo nacrtaj skicu, makar bila i slobodnom rukom.','Kod računanja sa uglovima proveri da minuti u rezultatu budu manji od 60′.'],

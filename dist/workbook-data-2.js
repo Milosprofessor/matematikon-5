@@ -5,7 +5,7 @@ if(!R)return;
 R({
   'pojam-razlomka':{
     summary:'Razlomak opisuje jednake delove celine, kao i količnik dva prirodna broja zapisan pomoću razlomačke crte.',
-    goals:['Razlikuj brojilac, imenilac i značenje razlomačke crte','Zapiši količnik kao razlomak i deo celine kao razlomak','Izračunaj razlomak od date veličine (cm, kg, din, sati) u svesci'],
+    goals:['Da razlikuješ brojilac, imenilac i značenje razlomačke crte','Da zapišeš količnik kao razlomak i deo celine kao razlomak','Da izračunaš razlomak od date veličine (cm, kg, din, sati) u svesci'],
     keyIdea:'Imenilac pokazuje na koliko JEDNAKIH delova je podeljena celina, a brojilac koliko smo tih delova uzeli.',
     formula:'a : b = a/b   (b ≠ 0)   |   a/b od M = (M : b) · a',
     keyFacts:['Imenilac nikada ne sme biti 0 (ne možemo deliti nulom).','Kada je brojilac jednak imeniocu (n/n), razlomak je jednak 1 celom.','Razlomačka crta ima potpuno isto značenje kao znak deljenja (:).'],
@@ -38,7 +38,7 @@ R({
 
   'vrste-razlomaka':{
     summary:'Razlomke delimo na prave (manje od 1), prividne (jednake celom broju) i neprave (veće ili jednake 1), koje zapisujemo i kao mešovite brojeve.',
-    goals:['Prepoznaj pravi, nepravi i prividan razlomak','Pretvori nepravi razlomak u mešoviti broj deljenjem sa ostatkom','Pretvori mešoviti broj u nepravi razlomak'],
+    goals:['Da prepoznaš pravi, nepravi i prividan razlomak','Da pretvoriš nepravi razlomak u mešoviti broj deljenjem sa ostatkom','Da pretvoriš mešoviti broj u nepravi razlomak'],
     keyIdea:'Pravi razlomak ima brojilac manji od imenioca (< 1); nepravi ima brojilac veći ili jednak imeniocu (≥ 1).',
     formula:'c a/b = (c · b + a)/b   |   23/5 = 4 3/5  (jer je 23 = 5 · 4 + 3)',
     keyFacts:['Ako je brojilac deljiv imeniocem, razlomak je prividan i predstavlja ceo broj (npr. 12/4 = 3).','Mešoviti broj se sastoji od celog dela i PRAVOG razlomka.','Razlomak n/n = 1 spada u neprave (i prividne) razlomke.'],
@@ -71,7 +71,7 @@ R({
 
   'brojevna-poluprava':{
     summary:'Svakom razlomku i decimalnom broju odgovara tačno jedna tačka na brojevnoj polupravoj.',
-    goals:['Izaberi pogodnu jediničnu duž (npr. broj kvadratića = imenilac)','Prikaži prave razlomke, neprave razlomke i mešovite brojeve na polupravoj','Očitaj tačnu koordinatu tačke sa date brojevne poluprave'],
+    goals:['Da izabereš pogodnu jediničnu duž (npr. broj kvadratića = imenilac)','Da prikažeš prave razlomke, neprave razlomke i mešovite brojeve na polupravoj','Da očitaš tačnu koordinatu tačke sa date brojevne poluprave'],
     keyIdea:'Jediničnu duž od 0 do 1 delimo na onoliko jednakih delova koliki je imenilac, a od nule pravimo onoliko koraka koliki je brojilac.',
     formula:'a/b na polupravoj: podela jedinice na b delova → a koraka desno od 0',
     keyFacts:['Jednaki razlomci (npr. 1/2, 2/4, 3/6) odgovaraju POTPUNO ISTOJ tački na brojevnoj polupravoj.','Broj desno na polupravoj uvek je veći od broja levo.','Kada crtaš više razlomaka različitih imenilaca, za jediničnu duž uzmi njihov NZS kvadratića u svesci!'],
@@ -104,7 +104,7 @@ R({
 
   'prosirivanje-skracivanje':{
     summary:'Osnovno svojstvo razlomka kaže da se vrednost razlomka ne menja ako i brojilac i imenilac pomnožimo ili podelimo istim nenultim brojem.',
-    goals:['Proširi razlomak do zadatog imenioca ili brojioca','Skrati razlomak do neskrativog oblika deljenjem sa NZD','Reši jednačine sa jednakim razlomcima (npr. 3/5 = x/35)'],
+    goals:['Da proširiš razlomak do zadatog imenioca ili brojioca','Da skratiš razlomak do neskrativog oblika deljenjem sa NZD','Da rešiš jednačine sa jednakim razlomcima (npr. 3/5 = x/35)'],
     keyIdea:'Proširivanje „sitni“ podelu celine, a skraćivanje je „ukrupnjava“ — ali obojeni deo celine ostaje potpuno isti!',
     formula:'a/b = (a · k)/(b · k)   |   a/b = (a : d)/(b : d)   (k ≠ 0, d ≠ 0)',
     keyFacts:['Razlomak je neskrativ kada su mu brojilac i imenilac uzajamno prosti (NZD = 1).','Da bi razlomak odmah skratio do kraja, podeli i brojilac i imenilac njihovim NZD-om.','Svi razlomci dobijeni proširivanjem ili skraćivanjem predstavljaju isti racionalan broj.'],
@@ -137,7 +137,7 @@ R({
 
   'uporedjivanje-razlomaka':{
     summary:'Razlomke upoređujemo svođenjem na zajednički imenilac, poređenjem sa 1/2 ili 1, ili preko zajedničkog brojioca.',
-    goals:['Uporedi razlomke sa istim imeniocem ili istim brojiocem bez računanja','Uporedi proizvoljne razlomke svođenjem na NZS imenilaca','Poređaj niz razlomaka i mešovitih brojeva rastuće ili opadajuće'],
+    goals:['Da uporediš razlomke sa istim imeniocem ili istim brojiocem bez računanja','Da uporediš proizvoljne razlomke svođenjem na NZS imenilaca','Da poređaš niz razlomaka i mešovitih brojeva rastuće ili opadajuće'],
     keyIdea:'Kod istog imenioca veći je razlomak sa većim brojiocem; kod istog brojioca veći je onaj sa MANJIM imeniocem.',
     formula:'a/c < b/c ⇔ a < b   |   a/b > a/d ⇔ b < d   |   a/b < c/d ⇔ a·d < b·c',
     keyFacts:['Pravi razlomak (< 1) uvek je manji od svakog nepravog razlomka (≥ 1).','Unakrsno množenje (a·d prema b·c) daje brzu proveru za svaka dva razlomka.','Između svaka dva različita razlomka postoji beskonačno mnogo drugih razlomaka!'],
@@ -170,7 +170,7 @@ R({
 
   'decimalni-zapis':{
     summary:'Decimalni brojevi su zapis dekadnih razlomaka (sa imeniocima 10, 100, 1 000...) pomoću decimalnog zareza i mesnih vrednosti.',
-    goals:['Pretvori dekadne i obične razlomke (sa imeniocima 2, 4, 5, 8, 20, 25...) u decimalan broj','Pretvori decimalan broj u neskrativ razlomak ili mešoviti broj','Uporedi decimalne brojeve cifru po cifru'],
+    goals:['Da pretvoriš dekadne i obične razlomke (sa imeniocima 2, 4, 5, 8, 20, 25...) u decimalan broj','Da pretvoriš decimalan broj u neskrativ razlomak ili mešoviti broj','Da uporediš decimalne brojeve cifru po cifru'],
     keyIdea:'Iza decimalnog zareza stoje redom desetinke (1/10), stotinke (1/100), hiljaditinke (1/1000)...; nule na samom kraju ne menjaju vrednost.',
     formula:'1/2 = 0,5  |  1/4 = 0,25  |  3/4 = 0,75  |  1/5 = 0,2  |  1/8 = 0,125',
     keyFacts:['Broj decimalnih mesta jednak je broju nula u dekadnom imeniocu (7/100 = 0,07 — 2 nule, 2 decimale!).','3,4 = 3,40 = 3,400 — dopisivanje nula na kraj pomaže pri upoređivanju.','Razlomak se može zapisati kao konačan decimalan broj ako neskrativ imenilac sadrži samo proste činioce 2 i 5.'],
@@ -203,7 +203,7 @@ R({
 
   'zaokruzivanje-decimalnih':{
     summary:'Zaokruživanje decimalnih brojeva daje približnu vrednost na zadatu mesnu vrednost (cele, desetinke, stotinke).',
-    goals:['Zaokruži decimalan broj na najbliži ceo broj, jednu ili dve decimale','Pravilno obradi prelaz devetke (npr. 4,96 → 5,0)','Odredi opseg brojeva koji se zaokružuju na zadati broj'],
+    goals:['Da zaokružiš decimalan broj na najbliži ceo broj, jednu ili dve decimale','Da pravilno obradiš prelaz devetke (npr. 4,96 → 5,0)','Da odrediš opseg brojeva koji se zaokružuju na zadati broj'],
     keyIdea:'Podvuci cifru na mestu zaokruživanja i pogledaj PRVU cifru desno od nje: za 0–4 ostaje ista, za 5–9 povećava se za 1.',
     formula:'cifra desno ∈ {0,1,2,3,4} ⇒ ostaje   |   cifra desno ∈ {5,6,7,8,9} ⇒ +1',
     keyFacts:['Zaokruženu vrednost zapisujemo znakom približno jednako (≈).','Sve cifre desno od mesta zaokruživanja se odbacuju (kod decimala).','Ako na mestu zaokruživanja stoji 9 i treba +1, devetka postaje 0, a cifra levo od nje raste za 1!'],
@@ -236,7 +236,7 @@ R({
 
   'sabiranje-razlomaka':{
     summary:'Razlomke sabiramo tako što ih dovedemo na zajednički imenilac, saberemo brojioce i rezultat skratimo ili zapišemo kao mešoviti broj.',
-    goals:['Sabiraj razlomke sa jednakim i različitim imeniocima','Sabiraj mešovite brojeve (uključujući prelaz preko celog)','Primenjuj sabiranje razlomaka u jednačinama i tekstualnim zadacima'],
+    goals:['Da sabiraš razlomke sa jednakim i različitim imeniocima','Da sabiraš mešovite brojeve (uključujući prelaz preko celog)','Da primenjuješ sabiranje razlomaka u jednačinama i tekstualnim zadacima'],
     keyIdea:'Ne možemo sabirati različite delove celine dok ih ne pretvorimo u iste delove (NZS imenilaca)!',
     formula:'a/c + b/c = (a + b)/c   |   a/b + c/d → NZS(b, d) → saberi brojioce → skrati',
     keyFacts:['Uvek na kraju proveri da li se rezultat može skratiti i da li je nepravi razlomak (pretvori u mešoviti!).','Kod sabiranja mešovitih brojeva možeš sabrati posebno cele delove, a posebno razlomke.','Važe komutativnost i asocijativnost: grupiši prvo razlomke sa istim imeniocem!'],
@@ -269,7 +269,7 @@ R({
 
   'oduzimanje-razlomaka':{
     summary:'Razlomke oduzimamo svođenjem na zajednički imenilac, a kod mešovitih brojeva po potrebi pozajmljujemo 1 celo.',
-    goals:['Oduzimaj razlomke sa jednakim i različitim imeniocima','Oduzmi razlomak od celog broja (npr. 5 − 2/7)','Oduzimaj mešovite brojeve kada je prvi razlomak manji od drugog (pozajmljivanje 1 celog)'],
+    goals:['Da oduzimaš razlomke sa jednakim i različitim imeniocima','Da oduzmeš razlomak od celog broja (npr. 5 − 2/7)','Da oduzimaš mešovite brojeve kada je prvi razlomak manji od drugog (pozajmljivanje 1 celog)'],
     keyIdea:'Kada u mešovitom broju ne možeš da oduzmeš razlomke, pozajmi 1 celo iz celog dela i dodaj ga razlomku (npr. 4 1/5 = 3 6/5).',
     formula:'a/c − b/c = (a − b)/c   |   n − a/b = (n − 1) (b − a)/b',
     keyFacts:['Kod oduzimanja redosled je strogo važan (a − b ≠ b − a).','Ako si nesiguran oko pozajmljivanja, uvek možeš oba mešovita broja pretvoriti u neprave razlomke!','Provera oduzimanja vrši se sabiranjem razlike i umanjioca.'],
@@ -302,7 +302,7 @@ R({
 
   'mnozenje-razlomaka':{
     summary:'Razlomke množimo tako što množimo brojilac sa brojiocem i imenilac sa imeniocem — uz obavezno unakrsno skraćivanje PRE množenja!',
-    goals:['Množi razlomke prirodnim brojem i drugim razlomkom','Množi mešovite brojeve pretvaranjem u neprave razlomke','Primeni skraćivanje pre množenja i zakon distributivnosti'],
+    goals:['Da množiš razlomke prirodnim brojem i drugim razlomkom','Da množiš mešovite brojeve pretvaranjem u neprave razlomke','Da primeniš skraćivanje pre množenja i zakon distributivnosti'],
     keyIdea:'Pre nego što pomnožiš, skrati bilo koji brojilac sa bilo kojim imeniocem — računanje postaje 10 puta lakše!',
     formula:'a/b · c/d = (a · c)/(b · d)   |   a/b · n = (a · n)/b',
     keyFacts:['Mešoviti brojevi se PRE množenja obavezno pretvaraju u neprave razlomke!','Prirodan broj n posmatramo kao razlomak n/1.','Proizvod dva broja koja su recipročna (npr. 3/4 · 4/3) uvek iznosi 1.'],
@@ -335,7 +335,7 @@ R({
 
   'deljenje-razlomaka':{
     summary:'Deljenje razlomkom svodimo na množenje njegovim recipročnim razlomkom (zamena brojioca i imenioca drugog razlomka).',
-    goals:['Odredi recipročan broj za razlomak, prirodan i mešovit broj','Deli razlomke, prirodne i mešovite brojeve','Reši jednačine i tekstualne probleme sa deljenjem razlomaka'],
+    goals:['Da odrediš recipročan broj za razlomak, prirodan i mešovit broj','Da deliš razlomke, prirodne i mešovite brojeve','Da rešiš jednačine i tekstualne probleme sa deljenjem razlomaka'],
     keyIdea:'Prvi razlomak se PREPISUJE, znak deljenja postaje MNOŽENJE, a drugi razlomak se OBRĆE (recipročni razlomak)!',
     formula:'a/b : c/d = a/b · d/c   (c ≠ 0)',
     keyFacts:['Recipročan broj za a/b je b/a; za prirodan broj n je 1/n; nula NEMA recipročan broj!','Skraćivanje se vrši TEK POŠTO deljenje pretvoriš u množenje!','Deljenjem brojem manjim od 1 (npr. : 1/2) rezultat postaje VEĆI od deljenika!'],
@@ -368,7 +368,7 @@ R({
 
   'sabiranje-decimalnih':{
     summary:'Decimalne brojeve sabiramo potpisivanjem zareza tačno ispod zareza, uz dopisivanje nula za jednak broj decimala.',
-    goals:['Pravilno potpisuj i sabiraj decimalne brojeve sa različitim brojem decimala','Koristi grupisanje pogodnih sabiraka za brzo računanje','Rešavaj tekstualne zadatke sa cenama, dužinama i masama'],
+    goals:['Da pravilno potpisuješ i sabiraš decimalne brojeve sa različitim brojem decimala','Da koristiš grupisanje pogodnih sabiraka za brzo računanje','Da rešavaš tekstualne zadatke sa cenama, dužinama i masama'],
     keyIdea:'Decimalni zarez je „sidro“: jedinice ispod jedinica, desetinke ispod desetinki, stotinke ispod stotinki.',
     formula:'3,75 + 2,6 = 3,75 + 2,60 = 6,35',
     keyFacts:['Prirodan broj ima „nevidljivi“ zarez na kraju (npr. 7 = 7,00).','Komutativnost i asocijativnost važe i za decimalne brojeve — grupiši brojeve koji daju cele brojeve (npr. 2,35 + 1,65 = 4)!','Uvek uradi brzu procenu celih delova da otkriješ grešku u mestu zareza.'],
@@ -401,7 +401,7 @@ R({
 
   'oduzimanje-decimalnih':{
     summary:'Decimalne brojeve oduzimamo potpisivanjem zareza ispod zareza i obaveznim dopunjavanjem nula u umanjeniku!',
-    goals:['Oduzimaj decimalne brojeve sa različitim brojem decimala','Tačno oduzimaj decimalan broj od celog broja (npr. 10 − 3,64)','Rešavaj jednačine i tekstualne probleme sa kusurima i razlikama'],
+    goals:['Da oduzimaš decimalne brojeve sa različitim brojem decimala','Da tačno oduzimaš decimalan broj od celog broja (npr. 10 − 3,64)','Da rešavaš jednačine i tekstualne probleme sa kusurima i razlikama'],
     keyIdea:'Nikada ne spuštaj cifre umanjioca „prazno“ — uvek dopiši nule iza zareza u umanjeniku i pozajmljuj uredno!',
     formula:'10 − 3,64 = 10,00 − 3,64 = 6,36',
     keyFacts:['Oduzimanje uvek možeš za 5 sekundi proveriti sabiranjem: razlika + umanjilac = umanjenik.','Kod celog broja obavezno stavi zarez i onoliko nula koliko ima decimala umanjilac.','Pazi kod pozajmljivanja preko više nula (10,00 → 9,9 i 10 stotinki).'],
@@ -434,7 +434,7 @@ R({
 
   'mnozenje-decimalnih':{
     summary:'Decimalne brojeve množimo kao prirodne (bez zareza), a u proizvodu odvajamo zarezom zbir broja decimala oba činioca.',
-    goals:['Brzo množi dekadnim jedinicama (10, 100, 1 000) pomeranjem zareza udesno','Množi decimalan broj prirodnim i drugim decimalnim brojem','Primenjuj zakon distributivnosti i rešavaj zadatke sa površinom i cenama'],
+    goals:['Da brzo množiš dekadnim jedinicama (10, 100, 1 000) pomeranjem zareza udesno','Da množiš decimalan broj prirodnim i drugim decimalnim brojem','Da primenjuješ zakon distributivnosti i rešavaš zadatke sa površinom i cenama'],
     keyIdea:'Pomnoži bez zareza, prebroj UKUPAN broj decimala oba činioca, i toliko mesta odvoj zdesna u proizvodu!',
     formula:'1,25 · 0,4  →  125 · 4 = 500  →  (2 + 1 = 3 decimale)  →  0,500 = 0,5',
     keyFacts:['Množenje sa 10, 100, 1 000 pomera zarez udesno za 1, 2, 3 mesta.','Množenje sa 0,1, 0,01, 0,001 pomera zarez ULEVO za 1, 2, 3 mesta!','Nule na kraju proizvoda brišemo TEK POŠTO odvojimo sve decimale (kod 500 prvo 0,500 pa 0,5)!'],
@@ -467,7 +467,7 @@ R({
 
   'deljenje-decimalnih':{
     summary:'Deljenje decimalnim brojem uvek svodimo na deljenje PRIRODNIM brojem pomeranjem zareza udesno u oba broja za isti broj mesta.',
-    goals:['Brzo deli dekadnim jedinicama (10, 100, 1 000) pomeranjem zareza ulevo','Deli decimalan broj prirodnim brojem','Deli decimalnim brojem oslobađanjem delioca od decimala'],
+    goals:['Da brzo deliš dekadnim jedinicama (10, 100, 1 000) pomeranjem zareza ulevo','Da deliš decimalan broj prirodnim brojem','Da deliš decimalnim brojem oslobađanjem delioca od decimala'],
     keyIdea:'Ako pomnožimo i deljenik i delilac sa 10, 100 ili 1 000, količnik se NE MENJA, a delilac postaje prirodan broj!',
     formula:'4,32 : 1,2 = (4,32 · 10) : (1,2 · 10) = 43,2 : 12 = 3,6',
     keyFacts:['Deljenje sa 10, 100, 1 000 pomera zarez ULEVO za 1, 2, 3 mesta.','U pisanom deljenju, čim pređeš preko decimalnog zareza u deljeniku, odmah stavljaš zarez u količnik!','Deljenje brojem manjim od 1 (npr. : 0,5 = · 2) daje rezultat VEĆI od deljenika!'],
@@ -500,7 +500,7 @@ R({
 
   'izrazi-razlomci-decimalni':{
     summary:'U mešovitim brojevnim izrazima kombinujemo razlomke, decimalne brojeve, zagrade i sve četiri računske operacije.',
-    goals:['Izaberi najpovoljniji zapis (sve u razlomke ili sve u decimalne brojeve)','Strogo poštuj redosled računskih operacija i zagrada','Reši višestepene izraze i jednačine u svesci bez greške'],
+    goals:['Da izabereš najpovoljniji zapis (sve u razlomke ili sve u decimalne brojeve)','Da strogo poštuješ redosled računskih operacija i zagrada','Da rešiš višestepene izraze i jednačine u svesci bez greške'],
     keyIdea:'Ako se u izrazu javljaju trećine, šestine, sedmine ili devetine (koje nemaju konačan decimalan zapis), obavezno prebaci SVE u razlomke!',
     formula:'Zagrade ( ) → [ ]  ⇒  Množenje i deljenje  ⇒  Sabiranje i oduzimanje',
     keyFacts:['Ako svi razlomci imaju imenioce 2, 4, 5, 8, 10, 20, 25..., često je brže raditi u decimalnom zapisu.','Ako postoji makar jedan razlomak poput 1/3, 2/7 ili 5/6 — radi u razlomcima!','Zapisuj svaki korak u novom redu ispod znaka = da lako pronađeš i sprečiš grešku.'],
