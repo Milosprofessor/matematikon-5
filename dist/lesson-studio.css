@@ -138,14 +138,40 @@
   border-color: #4b24be;
 }
 
-/* PowerPoint 16:9 prozor */
+/* PowerPoint 16:9 prozor — Palete oblasti i SVG promenljive */
 .ppt-window {
+  --ppt-accent: #5b32d6;
+  --ppt-accent-2: #8b5cf6;
+  --ppt-soft: #f4f0ff;
+  --ppt-svg-bg: #f3efff;
+  --ppt-svg-card: #ffffff;
+  --ppt-svg-ink: #17142e;
+  --ppt-svg-muted: #5d567a;
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid #d6d0e6;
   background: #ffffff;
   box-shadow: 0 22px 54px rgba(23, 20, 46, 0.12);
   outline-offset: 4px;
+}
+
+.ppt-window[data-area="prirodni"] { --ppt-accent: #4f46e5; --ppt-accent-2: #0ea5e9; }
+.ppt-window[data-area="deljivost"] { --ppt-accent: #6d28d9; --ppt-accent-2: #10b981; }
+.ppt-window[data-area="skupovi"] { --ppt-accent: #7c3aed; --ppt-accent-2: #ec4899; }
+.ppt-window[data-area="razlomci"] { --ppt-accent: #5b32d6; --ppt-accent-2: #f59e0b; }
+.ppt-window[data-area="geometrija"] { --ppt-accent: #2563eb; --ppt-accent-2: #14b8a6; }
+.ppt-window[data-area="testovi"] { --ppt-accent: #6d28d9; --ppt-accent-2: #eab308; }
+
+.ppt-progress-strip {
+  height: 4px;
+  background: rgba(91, 50, 214, 0.16);
+}
+
+.ppt-progress-strip i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ppt-accent), var(--ppt-accent-2), #d7ff64);
+  transition: width 0.25s ease;
 }
 
 .ppt-chrome {
@@ -222,14 +248,27 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  padding: 28px 34px 26px;
-  border-radius: 16px;
-  background: #ffffff;
+  gap: 14px;
+  padding: 24px 30px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 96% 6%, rgba(124, 77, 255, 0.08), transparent 36%),
+    radial-gradient(circle at 4% 96%, rgba(215, 255, 100, 0.18), transparent 34%),
+    #ffffff;
   border: 1px solid #dfd9ee;
-  box-shadow: 0 12px 30px rgba(23, 20, 46, 0.08);
+  box-shadow: 0 12px 32px rgba(23, 20, 46, 0.09);
   overflow-y: auto;
   color: #17142e;
+  animation: pptSlideIn 0.22s ease;
+}
+
+@keyframes pptSlideIn {
+  from { opacity: 0.72; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppt-slide { animation: none; }
 }
 
 .ppt-slide::before {
@@ -238,9 +277,401 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 5px;
-  border-radius: 16px 16px 0 0;
-  background: linear-gradient(90deg, #5b32d6 0%, #8659f5 62%, #d7ff64 100%);
+  height: 6px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, var(--ppt-accent) 0%, var(--ppt-accent-2) 64%, #d7ff64 100%);
+}
+
+/* Dvokolonski raspored slajdova bez praznog prostora */
+.ppt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(245px, 0.95fr);
+  gap: 20px;
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.ppt-grid-hero {
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+}
+
+.ppt-grid-steps {
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 1fr);
+}
+
+.ppt-col-main {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ppt-area-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(91, 50, 214, 0.12), rgba(14, 165, 233, 0.1));
+  border: 1px solid rgba(91, 50, 214, 0.22);
+  color: var(--ppt-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.ppt-title-xl {
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  line-height: 1.16;
+}
+
+.ppt-goals-wrap {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ppt-goal-cards {
+  display: grid;
+  gap: 8px;
+}
+
+.ppt-goal-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: #f7f5fe;
+  border: 1px solid #e4ddf7;
+}
+
+.ppt-goal-card span {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--ppt-accent), var(--ppt-accent-2));
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ppt-goal-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #211b40;
+}
+
+/* Desni vizuelni panel sa SVG ilustracijom */
+.ppt-visual-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f6f3ff 0%, #eef7ff 100%);
+  border: 1px solid #dfd7f5;
+  min-width: 0;
+}
+
+.ppt-visual-card.warn-card {
+  background: linear-gradient(160deg, #fffaf0 0%, #fef3d4 100%);
+  border-color: #f0d379;
+}
+
+.ppt-visual-card.summary-card {
+  background: linear-gradient(160deg, #effcf5 0%, #f1edff 100%);
+  border-color: #c2ebd2;
+}
+
+.ppt-svg {
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  display: block;
+  border-radius: 14px;
+}
+
+.ppt-visual-card.compact .ppt-svg,
+.ppt-visual-card.mini-example .ppt-svg {
+  max-height: 185px;
+}
+
+.ppt-visual-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(91, 50, 214, 0.14);
+}
+
+.ppt-visual-caption strong {
+  font-size: 0.88rem;
+  color: #221948;
+}
+
+.ppt-visual-caption span {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #554f72;
+}
+
+/* Slajd 2: Teorija — Ključna ideja i činjenice */
+.ppt-formula-hero {
+  background: linear-gradient(135deg, #f2edff 0%, #edf6ff 100%);
+  border: 1.5px solid #cbbaf8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ppt-idea-box {
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: #fffbeb;
+  border: 1px solid #f5d87e;
+  color: #4f3905;
+}
+
+.ppt-idea-box strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.84rem;
+}
+
+.ppt-idea-box p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.ppt-fact-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.ppt-fact-cards li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: #f7f5fe;
+  border: 1px solid #e6e0f7;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #231e40;
+}
+
+.ppt-fact-cards li i {
+  flex-shrink: 0;
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #e5faed;
+  color: #15803d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+/* Slajd 3: Postupak — Korak po korak kartice */
+.ppt-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.ppt-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: #f7f5fe;
+  border: 1px solid #e1daf6;
+  border-left: 5px solid var(--ppt-accent);
+}
+
+.ppt-step-card:nth-child(2) { border-left-color: var(--ppt-accent-2); }
+.ppt-step-card:nth-child(3) { border-left-color: #10b981; }
+
+.ppt-step-num {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ppt-accent);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ppt-step-card:nth-child(2) .ppt-step-num { background: var(--ppt-accent-2); }
+.ppt-step-card:nth-child(3) .ppt-step-num { background: #10b981; }
+
+.ppt-step-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #221d3e;
+}
+
+/* Slajd 4 i 5: Vođeni primeri */
+.ppt-example-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 16px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f3eeff 0%, #eef6ff 100%);
+  border: 1px solid #d7c9fa;
+}
+
+.ppt-example-banner.is-adv {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fff7ed 100%);
+  border-color: #f3c4dc;
+}
+
+.ppt-example-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(23, 20, 46, 0.08);
+  font-size: 1.25rem;
+}
+
+.ppt-example-banner .ppt-slide-title {
+  font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+  margin-bottom: 4px;
+}
+
+.ppt-example-banner .ppt-slide-lead {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.ppt-example-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ppt-ex-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #faf9fe;
+  border: 1px solid #e7e2f5;
+}
+
+.ppt-ex-step > span {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--ppt-accent);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.ppt-ex-step p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #211b3e;
+}
+
+/* Slajd 6: Sažetak i motivacija */
+.ppt-golden-box {
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #f3cd69;
+  color: #533b05;
+}
+
+.ppt-golden-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.86rem;
+}
+
+.ppt-golden-box p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+}
+
+.ppt-next-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+
+.ppt-next-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: #f6f4fd;
+  border: 1px solid #e0d9f5;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+a.ppt-next-tile:hover {
+  border-color: var(--ppt-accent);
+  transform: translateY(-1px);
+}
+
+.ppt-next-tile > span {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.ppt-next-tile b {
+  display: block;
+  font-size: 0.88rem;
+  color: #1d163c;
+  margin-bottom: 2px;
+}
+
+.ppt-next-tile small {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #5c5678;
 }
 
 .ppt-slide-head {
@@ -431,17 +862,30 @@
 }
 
 .ppt-dot {
-  width: 34px;
-  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
   border-radius: 10px;
   border: 1px solid #d7d1e8;
   background: #ffffff;
   color: #3a3357;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ppt-dot b {
+  font-size: 0.84rem;
+}
+
+.ppt-dot span {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.86;
 }
 
 .ppt-dot:hover {
@@ -953,9 +1397,17 @@ html[data-theme="dark"] .ppt-action-btn.primary:hover {
 }
 
 html[data-theme="dark"] .ppt-window {
+  --ppt-svg-bg: #13182e;
+  --ppt-svg-card: #1f2644;
+  --ppt-svg-ink: #f1f4ff;
+  --ppt-svg-muted: #aeb9dc;
   background: #151a2e;
   border-color: rgba(186, 198, 240, 0.2);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .ppt-progress-strip {
+  background: rgba(186, 198, 240, 0.12);
 }
 
 html[data-theme="dark"] .ppt-chrome {
@@ -971,10 +1423,100 @@ html[data-theme="dark"] .ppt-stage {
 }
 
 html[data-theme="dark"] .ppt-slide {
-  background: #1a2038;
+  background:
+    radial-gradient(circle at 96% 6%, rgba(124, 77, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 4% 96%, rgba(20, 184, 166, 0.12), transparent 36%),
+    #1a2038;
   border-color: rgba(186, 198, 240, 0.22);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
   color: #eef1ff;
+}
+
+html[data-theme="dark"] .ppt-area-chip {
+  background: rgba(124, 77, 255, 0.22);
+  border-color: rgba(167, 139, 250, 0.4);
+  color: #e3d6ff;
+}
+
+html[data-theme="dark"] .ppt-goal-card,
+html[data-theme="dark"] .ppt-fact-cards li,
+html[data-theme="dark"] .ppt-step-card,
+html[data-theme="dark"] .ppt-ex-step,
+html[data-theme="dark"] .ppt-next-tile {
+  background: #222947;
+  border-color: rgba(186, 198, 240, 0.2);
+  color: #e8ecff;
+}
+
+html[data-theme="dark"] .ppt-goal-card p,
+html[data-theme="dark"] .ppt-step-card p,
+html[data-theme="dark"] .ppt-ex-step p,
+html[data-theme="dark"] .ppt-next-tile b {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .ppt-next-tile small {
+  color: #b4bfdf;
+}
+
+html[data-theme="dark"] .ppt-fact-cards li i {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+}
+
+html[data-theme="dark"] .ppt-visual-card {
+  background: linear-gradient(160deg, #1f2542 0%, #172138 100%);
+  border-color: rgba(186, 198, 240, 0.2);
+}
+
+html[data-theme="dark"] .ppt-visual-card.warn-card {
+  background: linear-gradient(160deg, #272217 0%, #1f1b2e 100%);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+html[data-theme="dark"] .ppt-visual-card.summary-card {
+  background: linear-gradient(160deg, #16282a 0%, #1e2140 100%);
+  border-color: rgba(74, 222, 128, 0.32);
+}
+
+html[data-theme="dark"] .ppt-visual-caption {
+  background: rgba(17, 21, 40, 0.78);
+  border-color: rgba(186, 198, 240, 0.16);
+}
+
+html[data-theme="dark"] .ppt-visual-caption strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ppt-visual-caption span {
+  color: #b7c2e2;
+}
+
+html[data-theme="dark"] .ppt-formula-hero {
+  background: linear-gradient(135deg, #26204b 0%, #1e284c 100%);
+  border-color: rgba(177, 151, 255, 0.48);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .ppt-idea-box,
+html[data-theme="dark"] .ppt-golden-box {
+  background: #2b2414;
+  border-color: #b8942d;
+  color: #fef08a;
+}
+
+html[data-theme="dark"] .ppt-example-banner {
+  background: linear-gradient(135deg, #25204a 0%, #1c2747 100%);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+html[data-theme="dark"] .ppt-example-banner.is-adv {
+  background: linear-gradient(135deg, #351d39 0%, #2d221b 100%);
+  border-color: rgba(244, 114, 182, 0.4);
+}
+
+html[data-theme="dark"] .ppt-example-icon {
+  background: #171c31;
 }
 
 html[data-theme="dark"] .ppt-slide-kicker {
@@ -1258,11 +1800,34 @@ html[data-theme="dark"] .nb-final-ans {
 /* ==========================================================================
    RESPONZIVNOST (Tablet i Mobilni 390px) — Bez prelivanja i sečenja teksta
    ========================================================================== */
+@media (max-width: 960px) {
+  .ppt-dot {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .ppt-dot span {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .ppt-stage {
     aspect-ratio: auto;
     min-height: 360px;
     padding: 18px;
+  }
+
+  .ppt-grid,
+  .ppt-grid-hero,
+  .ppt-grid-steps,
+  .ppt-next-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .ppt-svg {
+    max-height: 185px;
   }
 
   .worked-grid {

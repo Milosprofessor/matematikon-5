@@ -352,20 +352,384 @@ function levelInfo(lvl){
   return map[lvl]||map.medium;
 }
 
-function renderSlideHtml(slide,idx,total){
-  return `
+function pickVisualKey(id,area){
+  if(/podskup|skupovi/.test(id))return 'venn-subset';
+  if(/unija|presek|razlika|primena-skupova/.test(id))return 'venn-ops';
+  if(/pojam-razlomka|vrste-razlomaka|prosirivanje|uporedjivanje/.test(id))return 'fraction-pie';
+  if(/brojevna-poluprava|decimaln/.test(id))return 'number-line';
+  if(/razlom/.test(id)||area==='razlomci')return 'fraction-ops';
+  if(/ugao|uglov|simetrala-ugla/.test(id))return 'angles-geometry';
+  if(/kruznic/.test(id))return 'circle-lines';
+  if(/simetrij|simetrala-duzi/.test(id))return 'symmetry-compass';
+  if(/paralelogram|vektor|translacij/.test(id))return 'parallelogram-vectors';
+  if(area==='geometrija')return 'segments-lines';
+  if(area==='deljivost')return 'divisibility-tree';
+  if(area==='prirodni')return 'natural-balance';
+  if(area==='testovi')return 'exam-trophy';
+  return 'natural-balance';
+}
+
+function slideVisualSvg(kind){
+  const svgs={
+    'venn-subset':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <ellipse cx="166" cy="110" rx="116" ry="74" fill="rgba(124,77,255,0.16)" stroke="#7c4dff" stroke-width="3"/>
+      <ellipse cx="132" cy="118" rx="64" ry="44" fill="rgba(236,72,153,0.2)" stroke="#ec4899" stroke-width="3"/>
+      <text x="242" y="64" fill="#7c4dff" font-size="22" font-weight="800">B</text>
+      <text x="86" y="96" fill="#ec4899" font-size="20" font-weight="800">A</text>
+      <circle cx="116" cy="122" r="5" fill="#ec4899"/><text x="126" y="127" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">2</text>
+      <circle cx="152" cy="116" r="5" fill="#ec4899"/><text x="162" y="121" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">4</text>
+      <circle cx="136" cy="144" r="5" fill="#ec4899"/><text x="146" y="149" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">6</text>
+      <circle cx="222" cy="108" r="5" fill="#7c4dff"/><text x="232" y="113" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">1</text>
+      <circle cx="230" cy="142" r="5" fill="#7c4dff"/><text x="240" y="147" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">3</text>
+      <rect x="108" y="16" width="104" height="28" rx="14" fill="#5b32d6"/>
+      <text x="160" y="35" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">A ⊂ B</text>
+    </svg>`,
+    'venn-ops':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <circle cx="122" cy="112" r="64" fill="rgba(124,77,255,0.22)" stroke="#7c4dff" stroke-width="3"/>
+      <circle cx="198" cy="112" r="64" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="3"/>
+      <text x="72" y="64" fill="#7c4dff" font-size="22" font-weight="800">A</text>
+      <text x="236" y="64" fill="#14b8a6" font-size="22" font-weight="800">B</text>
+      <text x="160" y="106" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">A ∩ B</text>
+      <text x="160" y="128" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="13" font-weight="700">3, 5</text>
+      <text x="95" y="118" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="700">1, 2</text>
+      <text x="225" y="118" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="700">7, 9</text>
+      <rect x="82" y="16" width="156" height="28" rx="14" fill="#5b32d6"/>
+      <text x="160" y="35" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A ∪ B · A ∩ B · A ∖ B</text>
+    </svg>`,
+    'fraction-pie':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <circle cx="96" cy="108" r="62" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="3"/>
+      <path d="M96,108 L96,46 A62,62 0 1,1 34,108 Z" fill="rgba(124,77,255,0.72)"/>
+      <line x1="96" y1="46" x2="96" y2="170" stroke="var(--ppt-svg-card)" stroke-width="3"/>
+      <line x1="34" y1="108" x2="158" y2="108" stroke="var(--ppt-svg-card)" stroke-width="3"/>
+      <rect x="184" y="54" width="108" height="32" rx="10" fill="var(--ppt-svg-card)" stroke="#f59e0b" stroke-width="2.5"/>
+      <rect x="184" y="54" width="81" height="32" rx="10" fill="rgba(245,158,11,0.78)"/>
+      <line x1="211" y1="54" x2="211" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="238" y1="54" x2="238" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="265" y1="54" x2="265" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <text x="238" y="128" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="26" font-weight="800">3</text>
+      <line x1="218" y1="136" x2="258" y2="136" stroke="#7c4dff" stroke-width="4" stroke-linecap="round"/>
+      <text x="238" y="164" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="26" font-weight="800">4</text>
+      <circle cx="272" cy="40" r="6" fill="#d7ff64"/>
+    </svg>`,
+    'fraction-ops':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <rect x="28" y="42" width="110" height="34" rx="10" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
+      <rect x="28" y="42" width="55" height="34" rx="10" fill="#7c4dff"/>
+      <line x1="83" y1="42" x2="83" y2="76" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <text x="160" y="67" text-anchor="middle" fill="#f59e0b" font-size="26" font-weight="800">+</text>
+      <rect x="182" y="42" width="110" height="34" rx="10" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="182" y="42" width="36" height="34" rx="10" fill="#10b981"/>
+      <line x1="218" y1="42" x2="218" y2="76" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="255" y1="42" x2="255" y2="76" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <text x="160" y="112" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="14" font-weight="800">↓  ${tx('NZS','НЗС')}(2, 3) = 6  ↓</text>
+      <rect x="34" y="130" width="252" height="40" rx="12" fill="var(--ppt-svg-card)" stroke="#5b32d6" stroke-width="2.5"/>
+      <rect x="34" y="130" width="126" height="40" rx="10" fill="rgba(124,77,255,0.82)"/>
+      <rect x="160" y="130" width="84" height="40" fill="rgba(16,185,129,0.82)"/>
+      <line x1="76" y1="130" x2="76" y2="170" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="118" y1="130" x2="118" y2="170" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="160" y1="130" x2="160" y2="170" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="202" y1="130" x2="202" y2="170" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="244" y1="130" x2="244" y2="170" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+    </svg>`,
+    'number-line':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <line x1="32" y1="126" x2="286" y2="126" stroke="#7c4dff" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="292,126 278,118 278,134" fill="#7c4dff"/>
+      <line x1="46" y1="114" x2="46" y2="138" stroke="var(--ppt-svg-ink)" stroke-width="3"/>
+      <line x1="102" y1="119" x2="102" y2="133" stroke="var(--ppt-svg-muted)" stroke-width="2"/>
+      <line x1="158" y1="114" x2="158" y2="138" stroke="var(--ppt-svg-ink)" stroke-width="3"/>
+      <line x1="214" y1="119" x2="214" y2="133" stroke="var(--ppt-svg-muted)" stroke-width="2"/>
+      <line x1="270" y1="114" x2="270" y2="138" stroke="var(--ppt-svg-ink)" stroke-width="3"/>
+      <path d="M46,110 Q74,64 102,110" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="5 4"/>
+      <path d="M102,110 Q130,64 158,110" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 4"/>
+      <circle cx="102" cy="126" r="7" fill="#10b981"/>
+      <circle cx="214" cy="126" r="7" fill="#ec4899"/>
+      <text x="46" y="162" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">0</text>
+      <text x="102" y="162" text-anchor="middle" fill="#10b981" font-size="15" font-weight="800">0,5</text>
+      <text x="158" y="162" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">1</text>
+      <text x="214" y="162" text-anchor="middle" fill="#ec4899" font-size="15" font-weight="800">1,5</text>
+      <text x="270" y="162" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">2</text>
+      <rect x="88" y="24" width="144" height="30" rx="15" fill="#5b32d6"/>
+      <text x="160" y="44" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">0 · 0,5 · 1 · 1,5 · 2</text>
+    </svg>`,
+    'angles-geometry':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <path d="M68,162 L262,162 A194,194 0 0,0 226,48 Z" fill="rgba(37,99,235,0.12)"/>
+      <line x1="68" y1="162" x2="266" y2="162" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+      <line x1="68" y1="162" x2="224" y2="44" stroke="#7c4dff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="68" y1="162" x2="256" y2="100" stroke="#14b8a6" stroke-width="3" stroke-dasharray="7 5"/>
+      <path d="M136,162 A68,68 0 0,0 122,121" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      <circle cx="68" cy="162" r="7" fill="#ec4899"/>
+      <text x="48" y="176" fill="var(--ppt-svg-ink)" font-size="18" font-weight="800">O</text>
+      <text x="268" y="156" fill="#2563eb" font-size="17" font-weight="800">A</text>
+      <text x="230" y="46" fill="#7c4dff" font-size="17" font-weight="800">B</text>
+      <text x="150" y="142" fill="#f59e0b" font-size="20" font-weight="800">α</text>
+      <text x="258" y="96" fill="#14b8a6" font-size="15" font-weight="800">s</text>
+    </svg>`,
+    'circle-lines':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <circle cx="136" cy="108" r="64" fill="rgba(20,184,166,0.14)" stroke="#14b8a6" stroke-width="3.5"/>
+      <line x1="136" y1="108" x2="200" y2="108" stroke="#7c4dff" stroke-width="3.5"/>
+      <line x1="200" y1="26" x2="200" y2="190" stroke="#ec4899" stroke-width="3.5"/>
+      <rect x="186" y="94" width="14" height="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <line x1="48" y1="62" x2="240" y2="176" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <circle cx="136" cy="108" r="6" fill="#7c4dff"/>
+      <circle cx="200" cy="108" r="6" fill="#ec4899"/>
+      <text x="120" y="102" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">O</text>
+      <text x="164" y="98" fill="#7c4dff" font-size="16" font-weight="800">r</text>
+      <text x="210" y="104" fill="#ec4899" font-size="17" font-weight="800">T</text>
+      <text x="210" y="42" fill="#ec4899" font-size="16" font-weight="800">t</text>
+      <text x="242" y="172" fill="#2563eb" font-size="15" font-weight="800">p</text>
+    </svg>`,
+    'symmetry-compass':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <line x1="160" y1="22" x2="160" y2="188" stroke="#ec4899" stroke-width="3.5" stroke-dasharray="8 6"/>
+      <polygon points="54,154 128,154 96,58" fill="rgba(124,77,255,0.24)" stroke="#7c4dff" stroke-width="3"/>
+      <polygon points="266,154 192,154 224,58" fill="rgba(20,184,166,0.24)" stroke="#14b8a6" stroke-width="3"/>
+      <line x1="96" y1="58" x2="224" y2="58" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="96" cy="58" r="5" fill="#7c4dff"/><circle cx="224" cy="58" r="5" fill="#14b8a6"/>
+      <text x="80" y="54" fill="#7c4dff" font-size="16" font-weight="800">A</text>
+      <text x="232" y="54" fill="#14b8a6" font-size="16" font-weight="800">A′</text>
+      <text x="168" y="38" fill="#ec4899" font-size="17" font-weight="800">s</text>
+      <text x="42" y="174" fill="var(--ppt-svg-ink)" font-size="15" font-weight="800">B</text>
+      <text x="266" y="174" fill="var(--ppt-svg-ink)" font-size="15" font-weight="800">B′</text>
+    </svg>`,
+    'parallelogram-vectors':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <polygon points="56,156 218,156 266,58 104,58" fill="rgba(124,77,255,0.16)" stroke="#7c4dff" stroke-width="3.5"/>
+      <line x1="56" y1="156" x2="266" y2="58" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <line x1="104" y1="58" x2="218" y2="156" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <circle cx="161" cy="107" r="6" fill="#ec4899"/>
+      <text x="42" y="172" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">A</text>
+      <text x="222" y="174" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">B</text>
+      <text x="272" y="60" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">C</text>
+      <text x="86" y="54" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">D</text>
+      <text x="170" y="102" fill="#ec4899" font-size="16" font-weight="800">O</text>
+      <text x="132" y="178" fill="#7c4dff" font-size="15" font-weight="800">a</text>
+    </svg>`,
+    'segments-lines':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <line x1="34" y1="68" x2="286" y2="68" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+      <line x1="34" y1="126" x2="286" y2="126" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>
+      <line x1="184" y1="26" x2="184" y2="182" stroke="#ec4899" stroke-width="3.5" stroke-dasharray="7 5"/>
+      <rect x="184" y="68" width="14" height="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+      <circle cx="88" cy="126" r="6" fill="#7c4dff"/><circle cx="240" cy="126" r="6" fill="#7c4dff"/>
+      <circle cx="164" cy="126" r="6" fill="#f59e0b"/>
+      <text x="42" y="56" fill="#2563eb" font-size="16" font-weight="800">p ∥ q</text>
+      <text x="194" y="42" fill="#ec4899" font-size="16" font-weight="800">r ⊥ p</text>
+      <text x="82" y="154" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">A</text>
+      <text x="158" y="154" fill="#f59e0b" font-size="16" font-weight="800">M</text>
+      <text x="234" y="154" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">B</text>
+    </svg>`,
+    'divisibility-tree':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <line x1="160" y1="46" x2="104" y2="104" stroke="var(--ppt-svg-muted)" stroke-width="3"/>
+      <line x1="160" y1="46" x2="216" y2="104" stroke="var(--ppt-svg-muted)" stroke-width="3"/>
+      <line x1="104" y1="104" x2="66" y2="162" stroke="var(--ppt-svg-muted)" stroke-width="3"/>
+      <line x1="104" y1="104" x2="140" y2="162" stroke="var(--ppt-svg-muted)" stroke-width="3"/>
+      <line x1="216" y1="104" x2="180" y2="162" stroke="var(--ppt-svg-muted)" stroke-width="3"/>
+      <line x1="216" y1="104" x2="254" y2="162" stroke="var(--ppt-svg-muted)" stroke-width="3"/>
+      <circle cx="160" cy="46" r="22" fill="#5b32d6"/><text x="160" y="52" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">36</text>
+      <circle cx="104" cy="104" r="19" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="3"/><text x="104" y="110" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">6</text>
+      <circle cx="216" cy="104" r="19" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="3"/><text x="216" y="110" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">6</text>
+      <circle cx="66" cy="162" r="18" fill="#10b981"/><text x="66" y="168" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">2</text>
+      <circle cx="140" cy="162" r="18" fill="#f59e0b"/><text x="140" y="168" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">3</text>
+      <circle cx="180" cy="162" r="18" fill="#10b981"/><text x="180" y="168" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">2</text>
+      <circle cx="254" cy="162" r="18" fill="#f59e0b"/><text x="254" y="168" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">3</text>
+    </svg>`,
+    'natural-balance':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <polygon points="160,92 134,174 186,174" fill="#5b32d6"/>
+      <rect x="108" y="172" width="104" height="12" rx="6" fill="#4620ba"/>
+      <line x1="56" y1="92" x2="264" y2="92" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="160" cy="92" r="8" fill="#d7ff64" stroke="#5b32d6" stroke-width="3"/>
+      <rect x="34" y="42" width="94" height="44" rx="12" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="3"/>
+      <text x="81" y="70" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="19" font-weight="800">x + 5</text>
+      <rect x="192" y="42" width="94" height="44" rx="12" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="3"/>
+      <text x="239" y="70" text-anchor="middle" fill="#10b981" font-size="20" font-weight="800">12</text>
+      <text x="160" y="34" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="14" font-weight="800">x = 7 ✓</text>
+    </svg>`,
+    'exam-trophy':`<svg viewBox="0 0 320 210" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="194" rx="20" fill="var(--ppt-svg-bg)"/>
+      <path d="M116,44 H204 V96 C204,126 184,144 160,144 C136,144 116,126 116,96 Z" fill="#f59e0b"/>
+      <path d="M116,58 H90 C84,58 84,98 116,102" fill="none" stroke="#f59e0b" stroke-width="7"/>
+      <path d="M204,58 H230 C236,58 236,98 204,102" fill="none" stroke="#f59e0b" stroke-width="7"/>
+      <rect x="148" y="142" width="24" height="24" fill="#d97706"/>
+      <rect x="116" y="164" width="88" height="16" rx="8" fill="#5b32d6"/>
+      <polygon points="160,64 167,82 186,82 171,93 176,111 160,100 144,111 149,93 134,82 153,82" fill="#fff"/>
+      <circle cx="72" cy="44" r="6" fill="#7c4dff"/><circle cx="250" cy="48" r="7" fill="#10b981"/><circle cx="256" cy="144" r="5" fill="#ec4899"/>
+    </svg>`,
+    'pitfall-shield':`<svg viewBox="0 0 320 180" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="164" rx="20" fill="var(--ppt-svg-bg)"/>
+      <path d="M160,26 L224,52 V98 C224,132 196,154 160,164 C124,154 96,132 96,98 V52 Z" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="4"/>
+      <text x="160" y="114" text-anchor="middle" fill="#f59e0b" font-size="56" font-weight="800">!</text>
+      <circle cx="62" cy="54" r="8" fill="rgba(124,77,255,0.45)"/>
+      <circle cx="258" cy="122" r="10" fill="rgba(236,72,153,0.4)"/>
+    </svg>`,
+    'summary-rocket':`<svg viewBox="0 0 320 190" class="ppt-svg" role="img" aria-hidden="true">
+      <rect x="8" y="8" width="304" height="174" rx="20" fill="var(--ppt-svg-bg)"/>
+      <circle cx="64" cy="48" r="5" fill="#f59e0b"/><circle cx="258" cy="42" r="6" fill="#d7ff64"/><circle cx="242" cy="146" r="5" fill="#ec4899"/><circle cx="76" cy="142" r="6" fill="#14b8a6"/>
+      <rect x="92" y="34" width="136" height="122" rx="16" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="3"/>
+      <rect x="92" y="34" width="22" height="122" rx="8" fill="#5b32d6"/>
+      <line x1="128" y1="64" x2="206" y2="64" stroke="#7c4dff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="128" y1="88" x2="196" y2="88" stroke="var(--ppt-svg-muted)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="128" y1="110" x2="188" y2="110" stroke="var(--ppt-svg-muted)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="206" cy="134" r="22" fill="#10b981"/>
+      <path d="M196,134 L203,141 L217,127" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`
+  };
+  return svgs[kind]||svgs['natural-balance'];
+}
+
+function renderSlideHtml(slide,idx,total,ctx){
+  const visualKey=pickVisualKey(ctx.id,ctx.area);
+  const head=`
     <div class="ppt-slide-head">
       <span class="ppt-slide-kicker">${formatMath(slide.kicker)}</span>
       <span class="ppt-slide-badge">${slide.badge} · ${idx+1}/${total}</span>
     </div>
+  `;
+
+  /* Slajd 1: UVOD — 2 kolone (naslov + ciljevi kartice | ilustracija oblasti + motivacija) */
+  if(idx===0){
+    return `
+      ${head}
+      <div class="ppt-grid ppt-grid-hero">
+        <div class="ppt-col-main">
+          <div class="ppt-area-chip">✨ ${formatMath(slide.subtitle||'')}</div>
+          <h3 class="ppt-slide-title ppt-title-xl">${formatMath(slide.title)}</h3>
+          ${slide.lead?`<p class="ppt-slide-lead">${formatMath(slide.lead)}</p>`:''}
+          ${slide.bullets&&slide.bullets.length?`
+            <div class="ppt-goals-wrap">
+              <p class="ppt-slide-list-head">🎯 ${formatMath(slide.bulletsHeading||'')}</p>
+              <div class="ppt-goal-cards">
+                ${slide.bullets.map((b,i)=>`<div class="ppt-goal-card"><span>0${i+1}</span><p>${formatMath(b)}</p></div>`).join('')}
+              </div>
+            </div>
+          `:''}
+        </div>
+        <aside class="ppt-visual-card">
+          ${slideVisualSvg(visualKey)}
+          <div class="ppt-visual-caption">
+            <strong>🚀 ${tx('Spreman za novu lekciju?','Спреман за нову лекцију?')}</strong>
+            <span>${tx('Kreni korak po korak — sve postaje jasno uz primere i svesku!','Крени корак по корак — све постаје јасно уз примере и свеску!')}</span>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  /* Slajd 2: TEORIJA — Hero formula gore + 2 kolone (Ključna ideja & osobine | Matematički dijagram) */
+  if(idx===1){
+    return `
+      ${head}
+      <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
+      ${slide.formula?`<div class="ppt-slide-formula ppt-formula-hero">${formatMath(slide.formula,true)}</div>`:''}
+      <div class="ppt-grid ppt-grid-theory">
+        <div class="ppt-col-main">
+          ${slide.lead?`<div class="ppt-idea-box"><strong>💡 ${tx('Ključna ideja','Кључна идеја')}</strong><p>${formatMath(slide.lead)}</p></div>`:''}
+          ${slide.bullets&&slide.bullets.length?`
+            <p class="ppt-slide-list-head">⭐ ${formatMath(slide.bulletsHeading||'')}</p>
+            <ul class="ppt-fact-cards">${slide.bullets.map(b=>`<li><i>✓</i><span>${formatMath(b)}</span></li>`).join('')}</ul>
+          `:''}
+        </div>
+        <aside class="ppt-visual-card compact">
+          ${slideVisualSvg(visualKey)}
+          <div class="ppt-visual-caption">
+            <strong>📐 ${tx('Vizuelni podsetnik','Визуелни подсетник')}</strong>
+            <span>${tx('Slika i formula zajedno najlakše ostaju u pamćenju.','Слика и формула заједно најлакше остају у памћењу.')}</span>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  /* Slajd 3: POSTUPAK — Levo koraci u karticama, desno Detektiv za greške sa ilustracijom */
+  if(idx===2){
+    return `
+      ${head}
+      <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
+      <div class="ppt-grid ppt-grid-steps">
+        <div class="ppt-col-main">
+          <div class="ppt-stepper">
+            ${(slide.bullets||[]).map((b,i)=>`
+              <div class="ppt-step-card">
+                <div class="ppt-step-num">${tx('Korak','Корак')} ${i+1}</div>
+                <p>${formatMath(b)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <aside class="ppt-visual-card warn-card">
+          ${slideVisualSvg('pitfall-shield')}
+          ${slide.note?`<div class="ppt-slide-note"><strong>⚠️ ${formatMath(slide.noteHeading||tx('Pazi na zamku:','Пази на замку:'))}</strong><p>${formatMath(slide.note)}</p></div>`:''}
+        </aside>
+      </div>
+    `;
+  }
+
+  /* Slajd 4 i 5: VOĐENI PRIMERI — Kartica postavke + numerisani koraci + desni podsetnik i odgovor */
+  if(idx===3||idx===4){
+    const isAdv=idx===4;
+    return `
+      ${head}
+      <div class="ppt-example-banner ${isAdv?'is-adv':''}">
+        <span class="ppt-example-icon">${isAdv?'🚀':'✍️'}</span>
+        <div>
+          <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
+          ${slide.lead?`<p class="ppt-slide-lead">${formatMath(slide.lead)}</p>`:''}
+        </div>
+      </div>
+      <div class="ppt-grid ppt-grid-example">
+        <div class="ppt-col-main">
+          <div class="ppt-example-steps">
+            ${(slide.bullets||[]).map((b,i)=>`
+              <div class="ppt-ex-step">
+                <span>${i+1}</span>
+                <p>${formatMath(b)}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${slide.answer?`<div class="ppt-slide-answer"><strong>✅ ${tx('Odgovor:','Одговор:')}</strong> <span>${formatMath(slide.answer)}</span></div>`:''}
+        </div>
+        <aside class="ppt-visual-card mini-example">
+          ${slideVisualSvg(visualKey)}
+          <div class="ppt-visual-caption">
+            <strong>📓 ${isAdv?tx('Izazov za šampione!','Изазов за шампионе!'):tx('Uredan zapis u svesci','Уредан запис у свесци')}</strong>
+            <span>${isAdv?tx('Ovakve složenije zadatke često viđaš na pismenom!','Овакве сложеније задатке често виђаш на писменом!'):tx('Zapiši svaki korak redom ispod prethodnog.','Запиши сваки корак редом испод претходног.')}</span>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  /* Slajd 6: SAŽETAK I MOTIVACIJA — Zlatno pravilo + formula + motivaciona kartica sa napretkom u svesci */
+  return `
+    ${head}
     <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
-    ${slide.subtitle?`<p class="ppt-slide-sub">${formatMath(slide.subtitle)}</p>`:''}
-    ${slide.lead?`<p class="ppt-slide-lead">${formatMath(slide.lead)}</p>`:''}
-    ${slide.formula?`<div class="ppt-slide-formula">${formatMath(slide.formula,true)}</div>`:''}
-    ${slide.bulletsHeading?`<p class="ppt-slide-list-head">${formatMath(slide.bulletsHeading)}</p>`:''}
-    ${slide.bullets&&slide.bullets.length?`<ol class="ppt-slide-list">${slide.bullets.map(b=>`<li>${formatMath(b)}</li>`).join('')}</ol>`:''}
-    ${slide.answer?`<div class="ppt-slide-answer"><strong>${tx('Odgovor:','Одговор:')}</strong> <span>${formatMath(slide.answer)}</span></div>`:''}
-    ${slide.note?`<div class="ppt-slide-note"><strong>⚠️ ${formatMath(slide.noteHeading||tx('Pazi:','Пази:'))}</strong><p>${formatMath(slide.note)}</p></div>`:''}
+    <div class="ppt-grid ppt-grid-summary">
+      <div class="ppt-col-main">
+        ${slide.formula?`<div class="ppt-slide-formula">${formatMath(slide.formula,true)}</div>`:''}
+        <div class="ppt-golden-box">
+          <strong>⭐ ${tx('Zlatno pravilo za pamćenje','Златно правило за памћење')}</strong>
+          <p>${formatMath((slide.bullets&&slide.bullets[0])||'')}</p>
+        </div>
+        <div class="ppt-next-tiles">
+          <a href="#lekcija-sveska" class="ppt-next-tile"><span>📓</span><div><b>${tx('Otvori svesku','Отвори свеску')}</b><small>${tx('Čeka te 6 zadataka po nivoima ispod','Чека те 6 задатака по нивоима испод')}</small></div></a>
+          <div class="ppt-next-tile"><span>💡</span><div><b>${tx('Samostalnost prvo','Самосталност прво')}</b><small>${tx('Koristi Pomoć, a rešenje samo za proveru','Користи Помоћ, а решење само за проверу')}</small></div></div>
+        </div>
+      </div>
+      <aside class="ppt-visual-card summary-card">
+        ${slideVisualSvg('summary-rocket')}
+        <div class="ppt-visual-caption">
+          <strong>🏆 ${tx('Odličan posao!','Одличан посао!')}</strong>
+          <span>${tx(`Urađeno u svesci: ${ctx.doneCount}/${ctx.totalTasks} zadataka`,`Урађено у свесци: ${ctx.doneCount}/${ctx.totalTasks} задатака`)}</span>
+        </div>
+      </aside>
+    </div>
   `;
 }
 
@@ -421,21 +785,22 @@ function render(){
           </div>
         </div>
 
-        <div class="ppt-window" tabindex="0" aria-label="${tx('Prozor prezentacije — koristi strelice levo i desno za slajdove','Прозор презентације — користи стрелице лево и десно за слајдове')}">
+        <div class="ppt-window" data-area="${activeEntry.area||'prirodni'}" tabindex="0" aria-label="${tx('Prozor prezentacije — koristi strelice levo i desno za slajdove','Прозор презентације — користи стрелице лево и десно за слајдове')}">
           <div class="ppt-chrome">
             <div class="ppt-chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <span class="ppt-chrome-title">${lessonTitle} — MatematikON 5.pptx</span>
             <span class="ppt-chrome-counter">${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}</span>
           </div>
+          <div class="ppt-progress-strip" aria-hidden="true"><i style="width:${Math.round((currentSlide+1)/slides.length*100)}%"></i></div>
           <div class="ppt-stage">
-            <article class="ppt-slide" data-slide-index="${currentSlide}">
-              ${renderSlideHtml(slides[currentSlide],currentSlide,slides.length)}
+            <article class="ppt-slide ppt-slide-type-${currentSlide}" data-slide-index="${currentSlide}">
+              ${renderSlideHtml(slides[currentSlide],currentSlide,slides.length,{id,area:activeEntry.area||'prirodni',doneCount,totalTasks:tasks.length})}
             </article>
           </div>
           <div class="ppt-controls">
             <button type="button" class="ppt-nav-btn" data-ppt-prev ${currentSlide===0?'disabled':''}>← ${tx('Prethodni','Претходни')}</button>
             <div class="ppt-dots" role="tablist" aria-label="${tx('Izbor slajda','Избор слајда')}">
-              ${slides.map((sl,i)=>`<button type="button" role="tab" aria-selected="${i===currentSlide}" class="ppt-dot ${i===currentSlide?'active':''}" data-ppt-goto="${i}" title="${stripHtml(sl.title)}">${i+1}</button>`).join('')}
+              ${slides.map((sl,i)=>`<button type="button" role="tab" aria-selected="${i===currentSlide}" class="ppt-dot ${i===currentSlide?'active':''}" data-ppt-goto="${i}" title="${stripHtml(sl.title)}"><b>${i+1}</b><span>${sl.badge}</span></button>`).join('')}
             </div>
             <button type="button" class="ppt-nav-btn primary" data-ppt-next ${currentSlide===slides.length-1?'disabled':''}>${tx('Sledeći','Следећи')} →</button>
           </div>
