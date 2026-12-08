@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
-"""Potpuna QA verifikacija za MatematikON 5 (sintaksa, matematika, parser, casovi, SEO/PWA, sync)."""
+"""Potpuna QA verifikacija za MatematikON 5 (sintaksa, matematika, parser, PPT/sveska, SEO/PWA, sync)."""
+import base64
+import io
 from pathlib import Path
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "cas.html", "pametno-vezbanje.html"]
+HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html"]
+REMOVED_CLASSROOM_FILES = [
+    "cas.html",
+    "classroom.js",
+    "classroom.css",
+    "classroom-lessons.js",
+    "term-classroom-lessons.js",
+    "challenge-classroom.js",
+    "textbook-classroom.js",
+    "term2-classroom-lessons.js",
+]
 ASSET_EXTS = {".html", ".js", ".css", ".svg", ".webmanifest"}
 
 errors: list[str] = []
@@ -32,6 +46,10 @@ def check_js_syntax() -> None:
 
 
 def check_dist_sync() -> None:
+    for removed in REMOVED_CLASSROOM_FILES:
+        if (ROOT / removed).exists() or (DIST / removed).exists():
+            fail(f"Uklonjeni fajl moda za cas i dalje postoji: {removed}")
+
     root_assets = {p.name: p for p in ROOT.iterdir() if p.is_file() and p.suffix in ASSET_EXTS}
     dist_assets = {p.name: p for p in DIST.iterdir() if p.is_file()}
     missing_in_dist = set(root_assets) - set(dist_assets)
@@ -54,8 +72,8 @@ def check_html_and_css_standards() -> None:
     for name in HTML_PAGES:
         txt = (ROOT / name).read_text(encoding="utf-8")
         for needle, label in [
-            ('smart-notation.css', "smart-notation.css"),
-            ('theme-a11y.css', "theme-a11y.css"),
+            ("smart-notation.css", "smart-notation.css"),
+            ("theme-a11y.css", "theme-a11y.css"),
             ('rel="icon"', "favicon"),
             ('rel="manifest"', "PWA manifest"),
             ('name="description"', "meta description"),
@@ -67,11 +85,28 @@ def check_html_and_css_standards() -> None:
         ]:
             if needle not in txt:
                 fail(f"{name}: nedostaje {label}")
+        if "cas.html" in txt or "classroom.css" in txt:
+            fail(f"{name}: sadrzi zastarelu referencu na cas.html ili classroom.css")
+
     for name in ["oblast.html", "pametno-vezbanje.html"]:
         if "smart-practice-levels-complete.js" not in (ROOT / name).read_text(encoding="utf-8"):
             fail(f"{name}: nedostaje smart-practice-levels-complete.js")
-    if "term2-classroom-lessons.js" not in (ROOT / "cas.html").read_text(encoding="utf-8"):
-        fail("cas.html: nedostaje term2-classroom-lessons.js")
+
+    lekcija_html = (ROOT / "lekcija.html").read_text(encoding="utf-8")
+    for req in [
+        "lesson-studio.css",
+        "workbook-helpers.js",
+        "workbook-data-1.js",
+        "workbook-data-2.js",
+        "workbook-data-3.js",
+        "lesson-studio.js",
+    ]:
+        if req not in lekcija_html:
+            fail(f"lekcija.html: nedostaje {req}")
+
+    sept_js = (ROOT / "september-lessons.js").read_text(encoding="utf-8")
+    if "classroom-launch" in sept_js or "cas.html" in sept_js:
+        fail("september-lessons.js: i dalje sadrzi dugme za pokretanje casa")
 
     a11y_css = (ROOT / "theme-a11y.css").read_text(encoding="utf-8")
     for token in [
@@ -83,10 +118,23 @@ def check_html_and_css_standards() -> None:
         'html[data-theme="dark"] .next',
         'html[data-theme="dark"] .menu-toggle',
         'html[data-theme="dark"] .smart-practice-page',
-        'html[data-theme="dark"] #classroom-root',
     ]:
         if token not in a11y_css:
             fail(f"theme-a11y.css: nedostaje vizuelna/kontrastna zastita {token}")
+
+    studio_css = (ROOT / "lesson-studio.css").read_text(encoding="utf-8")
+    for token in [
+        ".ppt-window",
+        ".ppt-window:fullscreen",
+        ".worked-card",
+        ".nb-task-card",
+        'html[data-theme="dark"] .ppt-window',
+        'html[data-theme="dark"] .ppt-slide',
+        'html[data-theme="dark"] .worked-card',
+        'html[data-theme="dark"] .nb-task-card',
+    ]:
+        if token not in studio_css:
+            fail(f"lesson-studio.css: nedostaje stil/kontrast {token}")
 
     notation_css = (ROOT / "smart-notation.css").read_text(encoding="utf-8")
     for token in [
@@ -100,23 +148,26 @@ def check_html_and_css_standards() -> None:
             fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke ({token})")
     if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file():
         fail("Nedostaje favicon.svg ili manifest.webmanifest")
-    ok("HTML, SEO/Open Graph, PWA, tipografija razlomaka i A11y/Dark CSS standardi provereni")
+    ok("HTML, SEO/Open Graph, PWA, tipografija razlomaka, Lesson Studio i A11y/Dark CSS standardi provereni")
 
 
-def check_math_and_classroom_runtime() -> None:
+def check_math_and_studio_runtime() -> None:
     node_script = r"""
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = process.argv[1];
+let currentScript = 'cyrl';
 const sandbox = {
   window: {}, document: {
-    documentElement: { lang: 'sr-Cyrl', setAttribute(){}, getAttribute(){return 'sr-Cyrl';} },
+    documentElement: { lang: 'sr-Cyrl', setAttribute(){}, getAttribute(){return currentScript==='latn'?'sr-Latn':'sr-Cyrl';} },
     body: { dataset: {}, classList: { add(){}, remove(){}, toggle(){}, contains(){return false;} } },
     querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
     addEventListener: () => {}, createElement: () => ({ style: {}, classList: { add(){} }, setAttribute(){}, appendChild(){} })
   },
+  getSiteScript: () => currentScript,
   localStorage: { getItem: () => null, setItem: () => {} },
   location: { search: '', pathname: '/', href: 'http://localhost/', replace(){} },
-  URLSearchParams, console, Math, Date, Set, Map, Array, Object, Number, String, RegExp, JSON,
+  URLSearchParams, TextEncoder, Uint8Array, Uint32Array, DataView, ArrayBuffer,
+  console, Math, Date, Set, Map, Array, Object, Number, String, RegExp, JSON,
   parseInt, parseFloat, isNaN, isFinite, encodeURIComponent, decodeURIComponent,
 };
 sandbox.window = sandbox; sandbox.self = sandbox; sandbox.globalThis = sandbox;
@@ -174,31 +225,145 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load classroom plans and route catalog
-for (const f of ['classroom-lessons.js','term-classroom-lessons.js','challenge-classroom.js','textbook-classroom.js','term2-classroom-lessons.js','route-loader.js']) {
+// Load Lesson Studio + Workbooks + route catalog
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','lesson-studio.js','route-loader.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
-const plans = sandbox.MatematikONClassroomPlans || {};
+const workbooks = sandbox.MatematikONWorkbooks || {};
+const studio = sandbox.MatematikONLessonStudio;
 const entries = sandbox.MatematikONCatalog?.allEntries || [];
 const nonTests = entries.filter(e => e.item[3] !== 'test');
+let totalExamples = 0, totalNotebookTasks = 0, totalSlides = 0;
+
+function checkPair(pair, label) {
+  if (!Array.isArray(pair) || pair.length !== 2 || !String(pair[0]).trim() || !String(pair[1]).trim()) {
+    errs.push(`Nepotpun dvojezični par: ${label}`);
+  } else {
+    const plain0 = String(pair[0]).replace(/<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>/gi, '');
+    const plain1 = String(pair[1]).replace(/<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>/gi, '');
+    if (!/[А-Яа-яЂђЈјЉљЊњЋћЏџ]/.test(plain1) && /[A-Za-zČčĆćŽžŠšĐđ]{4,}/.test(plain0)) {
+      errs.push(`Nedostaje ćirilica u: ${label}`);
+    }
+    if (/\b(?:SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|ISTI|KROZ|PRVI|PRVU)\b/.test(plain1)) {
+      errs.push(`Neprevedena latinična reč velikim slovima u ćirilici: ${label}`);
+    }
+    if (/[а-яА-Я]\s*\/\s*[a-zA-Z]|[a-zA-Z]\s*\/\s*[а-яА-Я]/.test(plain1)) {
+      errs.push(`Pomešana ćirilica i latinica u razlomku: ${label}`);
+    }
+  }
+}
+
 for (const e of nonTests) {
   const id = e.item[0];
-  if (!plans[id]) errs.push(`Nedostaje plan casa za ${id}`);
-  else if (!Array.isArray(plans[id].stages) || plans[id].stages.length < 4) errs.push(`Nepotpun plan casa za ${id}`);
+  const wb = workbooks[id];
+  if (!wb) {
+    errs.push(`Nedostaje radna sveska/prezentacija za ${id}`);
+    continue;
+  }
+  const raw = JSON.stringify(wb);
+  if (/\bNaN\b|\bundefined\b|\bInfinity\b/.test(raw)) errs.push(`NaN/undefined u workbook ${id}`);
+  if (raw.includes('${')) errs.push(`Neinterpolirani template u workbook ${id}`);
+
+  checkPair(wb.summary, `${id}.summary`);
+  checkPair(wb.formula, `${id}.formula`);
+  checkPair(wb.keyIdea, `${id}.keyIdea`);
+  checkPair(wb.pitfall, `${id}.pitfall`);
+  checkPair(wb.remember, `${id}.remember`);
+  if (!Array.isArray(wb.goals) || wb.goals.length < 2) errs.push(`${id}: premalo ciljeva`);
+  if (!Array.isArray(wb.keyFacts) || wb.keyFacts.length < 2) errs.push(`${id}: premalo činjenica`);
+  if (!Array.isArray(wb.strategy) || wb.strategy.length < 2) errs.push(`${id}: premalo koraka postupka`);
+
+  if (!Array.isArray(wb.examples) || wb.examples.length !== 2) {
+    errs.push(`${id}: očekivano 2 rešena primera, nađeno ${wb.examples?.length}`);
+  } else {
+    wb.examples.forEach((ex, i) => {
+      totalExamples++;
+      checkPair(ex.title, `${id}.ex[${i}].title`);
+      checkPair(ex.statement, `${id}.ex[${i}].statement`);
+      checkPair(ex.answer, `${id}.ex[${i}].answer`);
+      if (!Array.isArray(ex.steps) || ex.steps.length < 2) errs.push(`${id}.ex[${i}]: premalo koraka`);
+    });
+  }
+
+  if (!Array.isArray(wb.tasks) || wb.tasks.length !== 6) {
+    errs.push(`${id}: očekivano 6 zadataka za svesku, nađeno ${wb.tasks?.length}`);
+  } else {
+    const lvCounts = { basic: 0, medium: 0, advanced: 0 };
+    wb.tasks.forEach((t, i) => {
+      totalNotebookTasks++;
+      if (lvCounts[t.level] === undefined) errs.push(`${id}.task[${i}]: nepoznat nivo ${t.level}`);
+      else lvCounts[t.level]++;
+      checkPair(t.prompt, `${id}.task[${i}].prompt`);
+      checkPair(t.hint, `${id}.task[${i}].hint`);
+      checkPair(t.answer, `${id}.task[${i}].answer`);
+      if (!Array.isArray(t.steps) || t.steps.length < 1) errs.push(`${id}.task[${i}]: nedostaju koraci rešenja`);
+      else t.steps.forEach((st, si) => checkPair(st, `${id}.task[${i}].steps[${si}]`));
+    });
+    if (lvCounts.basic !== 2 || lvCounts.medium !== 2 || lvCounts.advanced !== 2) {
+      errs.push(`${id}: raspodela nivoa zadataka mora biti 2/2/2, nađeno ${JSON.stringify(lvCounts)}`);
+    }
+  }
+
+  const slides = studio.buildSlidesData(wb, e.item[2][1], 'Matematika 5');
+  if (!Array.isArray(slides) || slides.length !== 6) errs.push(`${id}: očekivano 6 slajdova`);
+  else totalSlides += slides.length;
 }
+
+// Generate sample PPTX binaries in Cyrillic and Latin
+const sampleWb = workbooks['oduzimanje-razlomaka'];
+currentScript = 'cyrl';
+const pptCyrl = Buffer.from(studio.buildPptxBytes(sampleWb, 'Одузимање разломака', 'Разломци')).toString('base64');
+currentScript = 'latn';
+const pptLatn = Buffer.from(studio.buildPptxBytes(sampleWb, 'Oduzimanje razlomaka', 'Razlomci')).toString('base64');
 
 if (errs.length) {
   console.error(errs.join('\n'));
   process.exit(1);
 }
-console.log(`RUNTIME OK: ${totalTopics} tema (sva 3 nivoa), ${totalVariants} varijanti, ${pnCases.length} parseNumber testova, ${Object.keys(plans).length} planova casova`);
+console.log(JSON.stringify({
+  summary: `RUNTIME OK: ${totalTopics} tema (sva 3 nivoa), ${totalVariants} varijanti, ${pnCases.length} parseNumber testova, ${nonTests.length} lekcija sa ${totalSlides} PPT slajdova, ${totalExamples} rešenih primera i ${totalNotebookTasks} zadataka za svesku`,
+  pptCyrl,
+  pptLatn,
+}));
 """
     res = subprocess.run(["node", "-e", node_script, str(ROOT)], capture_output=True, text=True)
     if res.returncode != 0:
         for line in (res.stderr or res.stdout).strip().splitlines():
             fail(line)
-    else:
-        ok(res.stdout.strip())
+        return
+
+    import json
+    payload = json.loads(res.stdout.strip())
+    ok(payload["summary"])
+
+    # Validate generated PPTX archives (ZIP structure + every XML well-formed + 6 slides)
+    for label, b64 in [("cyrl", payload["pptCyrl"]), ("latn", payload["pptLatn"])]:
+        raw = base64.b64decode(b64)
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+                bad = zf.testzip()
+                if bad is not None:
+                    fail(f"Neispravan ZIP CRC u PPTX ({label}): {bad}")
+                    continue
+                names = set(zf.namelist())
+                required = {
+                    "[Content_Types].xml",
+                    "_rels/.rels",
+                    "ppt/presentation.xml",
+                    "ppt/_rels/presentation.xml.rels",
+                    "ppt/slideMasters/slideMaster1.xml",
+                    "ppt/slideLayouts/slideLayout1.xml",
+                    "ppt/theme/theme1.xml",
+                } | {f"ppt/slides/slide{i}.xml" for i in range(1, 7)}
+                missing = required - names
+                if missing:
+                    fail(f"PPTX ({label}) nedostaju delovi: {sorted(missing)}")
+                for name in names:
+                    ET.fromstring(zf.read(name))
+        except Exception as exc:
+            fail(f"PPTX ({label}) validacija pala: {exc}")
+    if not errors:
+        ok("PPTX export (.pptx OOXML ZIP + svih 6 XML slajdova za Ćir i Lat) 100% validan")
 
 
 def check_build_pages() -> None:
@@ -214,7 +379,7 @@ def main() -> None:
     check_js_syntax()
     check_dist_sync()
     check_html_and_css_standards()
-    check_math_and_classroom_runtime()
+    check_math_and_studio_runtime()
     check_build_pages()
     if errors:
         print(f"\nUKUPNO GRESAKA: {len(errors)}")

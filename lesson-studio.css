@@ -1,0 +1,1341 @@
+/* MatematikON 5 — Lesson Studio (PowerPoint Prezentacija + Rad u svesci)
+   Podržava Svetlu i Tamnu temu, 1280px desktop i 390px mobilni prikaz, bez horizontalnog prelivanja. */
+
+/* Brza navigacija kroz delove lekcije */
+.lesson-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px auto 6px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(23, 20, 46, 0.04);
+}
+
+.lesson-jump-bar .jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f5f3fb;
+  border: 1px solid #e1dcf2;
+  color: #261e47;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.lesson-jump-bar .jump-pill:hover {
+  background: #eae4ff;
+  border-color: #b7a4f7;
+  color: #3f1fb3;
+  transform: translateY(-1px);
+}
+
+.lesson-jump-bar .jump-pill small {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #5b32d6;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+/* Zajednički omotač sekcija studija */
+.studio-section {
+  padding: 54px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ppt-section {
+  background: linear-gradient(180deg, #f6f4fc 0%, #fbfaf7 100%);
+}
+
+.workbook-section {
+  background: #fbfaf7;
+}
+
+.studio-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.studio-head h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.studio-intro {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.studio-subheading {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+/* PowerPoint akciona dugmad */
+.ppt-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ppt-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid #d5cee8;
+  background: #ffffff;
+  color: #211a3e;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.ppt-action-btn:hover {
+  background: #f2eefc;
+  border-color: #9e86ef;
+  transform: translateY(-1px);
+}
+
+.ppt-action-btn.primary {
+  background: #5b32d6;
+  border-color: #5b32d6;
+  color: #ffffff;
+}
+
+.ppt-action-btn.primary:hover {
+  background: #4b24be;
+  border-color: #4b24be;
+}
+
+/* PowerPoint 16:9 prozor */
+.ppt-window {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #d6d0e6;
+  background: #ffffff;
+  box-shadow: 0 22px 54px rgba(23, 20, 46, 0.12);
+  outline-offset: 4px;
+}
+
+.ppt-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #1e183b;
+  color: #f3f1ff;
+}
+
+.ppt-chrome-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.ppt-chrome-dots i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.ppt-chrome-dots i:nth-child(1) { background: #ff5f56; }
+.ppt-chrome-dots i:nth-child(2) { background: #ffbd2e; }
+.ppt-chrome-dots i:nth-child(3) { background: #27c93f; }
+
+.ppt-chrome-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e4defc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ppt-chrome-counter {
+  flex-shrink: 0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(215, 255, 100, 0.16);
+  border: 1px solid rgba(215, 255, 100, 0.42);
+  color: #e5ff99;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ppt-stage {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  padding: 26px 30px;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(91, 50, 214, 0.1), transparent 44%),
+    radial-gradient(circle at 88% 85%, rgba(215, 255, 100, 0.2), transparent 42%),
+    #eeebf7;
+}
+
+.ppt-slide {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 28px 34px 26px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #dfd9ee;
+  box-shadow: 0 12px 30px rgba(23, 20, 46, 0.08);
+  overflow-y: auto;
+  color: #17142e;
+}
+
+.ppt-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, #5b32d6 0%, #8659f5 62%, #d7ff64 100%);
+}
+
+.ppt-slide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ppt-slide-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b32d6;
+}
+
+.ppt-slide-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #eee9ff;
+  color: #4620ba;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ppt-slide-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.25vw, 1.85rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #17142e;
+}
+
+.ppt-slide-sub {
+  margin: -6px 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #645d7e;
+}
+
+.ppt-slide-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #252042;
+}
+
+.ppt-slide-formula {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #f4f0ff;
+  border: 1px solid #d7c9fb;
+  color: #271563;
+  font-size: clamp(1.02rem, 1.5vw, 1.24rem);
+  font-weight: 800;
+  text-align: center;
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+}
+
+.ppt-slide-list-head {
+  margin: 4px 0 -4px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #4824b8;
+}
+
+.ppt-slide-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #221d3d;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.ppt-slide-list li::marker {
+  color: #5b32d6;
+  font-weight: 800;
+}
+
+.ppt-slide-answer {
+  margin-top: auto;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #edfbf2;
+  border: 1px solid #a8e3bd;
+  color: #14522d;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.ppt-slide-note {
+  margin-top: auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff9e6;
+  border: 1px solid #f0d379;
+  color: #5e4406;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.ppt-slide-note p {
+  margin: 4px 0 0;
+}
+
+/* Kontrole slajdova */
+.ppt-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #f9f8fc;
+  border-top: 1px solid #e3def0;
+}
+
+.ppt-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  border: 1px solid #d4cee6;
+  background: #ffffff;
+  color: #1f193c;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #f0ebff;
+  border-color: #9e86ef;
+}
+
+.ppt-nav-btn.primary {
+  background: #5b32d6;
+  border-color: #5b32d6;
+  color: #ffffff;
+}
+
+.ppt-nav-btn.primary:hover:not(:disabled) {
+  background: #4921bd;
+  border-color: #4921bd;
+}
+
+.ppt-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ppt-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.ppt-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #d7d1e8;
+  background: #ffffff;
+  color: #3a3357;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ppt-dot:hover {
+  background: #efeaff;
+  border-color: #9b82ef;
+}
+
+.ppt-dot.active {
+  background: #5b32d6;
+  border-color: #5b32d6;
+  color: #ffffff;
+}
+
+/* Pun ekran (Fullscreen projekcija) */
+.ppt-window:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: none;
+  background: #101326;
+}
+
+.ppt-window:fullscreen .ppt-stage {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+  padding: 28px 48px;
+  background: radial-gradient(circle at 20% 20%, rgba(111, 70, 232, 0.25), transparent 45%), #141831;
+}
+
+.ppt-window:fullscreen .ppt-slide {
+  max-width: 1120px;
+  margin: auto;
+  padding: 38px 46px;
+  font-size: 1.12rem;
+}
+
+/* Sekcija: Rad u svesci */
+.notebook-progress-card {
+  min-width: 240px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(23, 20, 46, 0.05);
+}
+
+.notebook-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.notebook-progress-top strong {
+  color: #5b32d6;
+  font-size: 1.04rem;
+}
+
+.notebook-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #ece8f6;
+  overflow: hidden;
+}
+
+.notebook-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b32d6, #22c55e);
+  transition: width 0.25s ease;
+}
+
+/* Detaljno rešeni primeri */
+.worked-examples-block {
+  margin-bottom: 40px;
+}
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.worked-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 5px solid #5b32d6;
+  box-shadow: 0 10px 28px rgba(23, 20, 46, 0.05);
+  min-width: 0;
+}
+
+.worked-card.complex {
+  border-left-color: #d9468f;
+}
+
+.worked-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.worked-num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #5b32d6;
+}
+
+.worked-card.complex .worked-num {
+  color: #c22575;
+}
+
+.worked-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1ecff;
+  color: #4620ba;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.worked-card.complex .worked-tag {
+  background: #fdebf4;
+  color: #a61d63;
+}
+
+.worked-card h4 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.worked-statement {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7f5fc;
+  border: 1px solid #e6e0f5;
+  color: #1f1a3c;
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.worked-steps strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.worked-steps ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #241f40;
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.worked-steps li::marker {
+  color: #5b32d6;
+  font-weight: 800;
+}
+
+.worked-answer {
+  margin: auto 0 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #edfbf2;
+  border: 1px solid #b1e6c4;
+  color: #14522d;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Zadaci za samostalan rad u svesci */
+.tasks-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tasks-toolbar .studio-subheading {
+  margin: 0;
+}
+
+.level-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #d7d1e8;
+  background: #ffffff;
+  color: #2c254b;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-chip:hover {
+  background: #f2edff;
+  border-color: #a48bf2;
+}
+
+.filter-chip.active {
+  background: #5b32d6;
+  border-color: #5b32d6;
+  color: #ffffff;
+}
+
+.notebook-task-list {
+  display: grid;
+  gap: 16px;
+}
+
+.nb-task-card {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 5px solid #5b32d6;
+  box-shadow: 0 8px 24px rgba(23, 20, 46, 0.04);
+  min-width: 0;
+}
+
+.nb-task-card.basic { border-left-color: #16a34a; }
+.nb-task-card.medium { border-left-color: #d97706; }
+.nb-task-card.advanced { border-left-color: #dc2626; }
+
+.nb-task-card.is-done {
+  border-color: #9adab1;
+  background: #f9fefb;
+}
+
+.nb-task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nb-task-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nb-task-num {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.nb-level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.nb-level-badge.basic { background: #e8faee; color: #166534; }
+.nb-level-badge.medium { background: #fef5e0; color: #92400e; }
+.nb-level-badge.advanced { background: #feecec; color: #991b1b; }
+
+.nb-done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #ddd8ec;
+  background: #faf9fd;
+  color: #363052;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nb-done-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #16a34a;
+  cursor: pointer;
+}
+
+.nb-task-card.is-done .nb-done-toggle {
+  background: #e8faee;
+  border-color: #8fd7a8;
+  color: #14532d;
+}
+
+.nb-task-prompt {
+  margin: 14px 0 16px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.nb-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 11px;
+  border: 1px solid #d6d0e8;
+  background: #f8f6fe;
+  color: #2c2257;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nb-btn:hover {
+  background: #ece5ff;
+  border-color: #9e86ef;
+}
+
+.nb-btn.sol-btn {
+  background: #ffffff;
+  border-color: #c6baf0;
+  color: #4620ba;
+}
+
+.nb-btn.sol-btn:hover {
+  background: #f1ecff;
+}
+
+.nb-panel {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.nb-panel[hidden] {
+  display: none !important;
+}
+
+.nb-hint-panel {
+  background: #fff9e6;
+  border: 1px solid #eed074;
+  color: #5c4308;
+}
+
+.nb-hint-panel p {
+  margin: 6px 0 0;
+}
+
+.nb-sol-panel {
+  background: #f4f1fe;
+  border: 1px solid #d6c8fb;
+  color: #211b40;
+}
+
+.nb-sol-panel ol {
+  margin: 8px 0 10px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nb-sol-panel li::marker {
+  color: #5b32d6;
+  font-weight: 800;
+}
+
+.nb-final-ans {
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #e8faee;
+  border: 1px solid #a8e2bc;
+  color: #14532d;
+}
+
+/* Matematička tipografija unutar Studija (razlomci u osi sa =, +, −, ·, :) */
+.ppt-slide-formula .math-fraction {
+  font-size: 0.9em;
+  top: 0.08em;
+}
+
+.worked-card .math-fraction,
+.nb-task-card .math-fraction,
+.ppt-slide .math-fraction {
+  font-size: 0.88em;
+  top: 0.08em;
+}
+
+.worked-statement:has(.math-fraction),
+.worked-answer:has(.math-fraction),
+.nb-task-prompt:has(.math-fraction),
+.nb-final-ans:has(.math-fraction),
+.ppt-slide-lead:has(.math-fraction),
+.ppt-slide-answer:has(.math-fraction) {
+  line-height: 2.15;
+}
+
+/* ==========================================================================
+   TAMNA TEMA (html[data-theme="dark"]) — Visok kontrast svih komponenti
+   ========================================================================== */
+html[data-theme="dark"] .lesson-jump-bar {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .lesson-jump-bar .jump-pill {
+  background: #202744;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #e9ecff;
+}
+
+html[data-theme="dark"] .lesson-jump-bar .jump-pill:hover {
+  background: #2c355c;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lesson-jump-bar .jump-pill small {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ppt-section {
+  background: linear-gradient(180deg, #121629 0%, #0f1221 100%);
+}
+
+html[data-theme="dark"] .workbook-section {
+  background: #0f1221;
+}
+
+html[data-theme="dark"] .studio-head h2,
+html[data-theme="dark"] .studio-subheading {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .studio-intro {
+  color: #b7c1df;
+}
+
+html[data-theme="dark"] .ppt-action-btn {
+  background: #1f2642;
+  border-color: rgba(186, 198, 240, 0.25);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .ppt-action-btn:hover {
+  background: #2b355c;
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .ppt-action-btn.primary {
+  background: #6f46e8;
+  border-color: #8b67f7;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ppt-action-btn.primary:hover {
+  background: #7e57f2;
+}
+
+html[data-theme="dark"] .ppt-window {
+  background: #151a2e;
+  border-color: rgba(186, 198, 240, 0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .ppt-chrome {
+  background: #0d1020;
+  border-bottom: 1px solid rgba(186, 198, 240, 0.14);
+}
+
+html[data-theme="dark"] .ppt-stage {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(124, 77, 255, 0.22), transparent 45%),
+    radial-gradient(circle at 86% 84%, rgba(215, 255, 100, 0.1), transparent 42%),
+    #111528;
+}
+
+html[data-theme="dark"] .ppt-slide {
+  background: #1a2038;
+  border-color: rgba(186, 198, 240, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .ppt-slide-kicker {
+  color: #c5b0ff;
+}
+
+html[data-theme="dark"] .ppt-slide-badge {
+  background: rgba(124, 77, 255, 0.26);
+  color: #e1d5ff;
+}
+
+html[data-theme="dark"] .ppt-slide-title {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ppt-slide-sub {
+  color: #aeb9db;
+}
+
+html[data-theme="dark"] .ppt-slide-lead,
+html[data-theme="dark"] .ppt-slide-list {
+  color: #dde3fa;
+}
+
+html[data-theme="dark"] .ppt-slide-list-head {
+  color: #d0bfff;
+}
+
+html[data-theme="dark"] .ppt-slide-list li::marker {
+  color: #b79eff;
+}
+
+html[data-theme="dark"] .ppt-slide-formula {
+  background: #241f46;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #f4f0ff;
+}
+
+html[data-theme="dark"] .ppt-slide-answer {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .ppt-slide-note {
+  background: #2c2512;
+  border-color: #b8942d;
+  color: #fef08a;
+}
+
+html[data-theme="dark"] .ppt-controls {
+  background: #13182b;
+  border-top-color: rgba(186, 198, 240, 0.16);
+}
+
+html[data-theme="dark"] .ppt-nav-btn {
+  background: #202744;
+  border-color: rgba(186, 198, 240, 0.24);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .ppt-nav-btn:hover:not(:disabled) {
+  background: #2c355c;
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .ppt-nav-btn.primary {
+  background: #6f46e8;
+  border-color: #8b67f7;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ppt-nav-btn.primary:hover:not(:disabled) {
+  background: #7e57f2;
+}
+
+html[data-theme="dark"] .ppt-nav-btn:disabled {
+  opacity: 0.42;
+}
+
+html[data-theme="dark"] .ppt-dot {
+  background: #1f2642;
+  border-color: rgba(186, 198, 240, 0.24);
+  color: #cfd7f2;
+}
+
+html[data-theme="dark"] .ppt-dot:hover {
+  background: #2c355c;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ppt-dot.active {
+  background: #7c4dff;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .notebook-progress-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+}
+
+html[data-theme="dark"] .notebook-progress-top {
+  color: #b7c1df;
+}
+
+html[data-theme="dark"] .notebook-progress-top strong {
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .notebook-track {
+  background: #252d4f;
+}
+
+html[data-theme="dark"] .worked-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  border-left-color: #8b67f7;
+}
+
+html[data-theme="dark"] .worked-card.complex {
+  border-left-color: #f472b6;
+}
+
+html[data-theme="dark"] .worked-num {
+  color: #c5b0ff;
+}
+
+html[data-theme="dark"] .worked-card.complex .worked-num {
+  color: #f9a8d4;
+}
+
+html[data-theme="dark"] .worked-tag {
+  background: rgba(124, 77, 255, 0.25);
+  color: #e3d8ff;
+}
+
+html[data-theme="dark"] .worked-card.complex .worked-tag {
+  background: rgba(244, 114, 182, 0.2);
+  color: #fbcfe8;
+}
+
+html[data-theme="dark"] .worked-card h4 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .worked-statement {
+  background: #1f2642;
+  border-color: rgba(186, 198, 240, 0.18);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .worked-steps strong {
+  color: #b7c1df;
+}
+
+html[data-theme="dark"] .worked-steps ol {
+  color: #dce2f8;
+}
+
+html[data-theme="dark"] .worked-steps li::marker {
+  color: #b79eff;
+}
+
+html[data-theme="dark"] .worked-answer {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .filter-chip {
+  background: #1b223d;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #dce2f8;
+}
+
+html[data-theme="dark"] .filter-chip:hover {
+  background: #283157;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .filter-chip.active {
+  background: #7c4dff;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nb-task-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+}
+
+html[data-theme="dark"] .nb-task-card.basic { border-left-color: #4ade80; }
+html[data-theme="dark"] .nb-task-card.medium { border-left-color: #fbbf24; }
+html[data-theme="dark"] .nb-task-card.advanced { border-left-color: #f87171; }
+
+html[data-theme="dark"] .nb-task-card.is-done {
+  background: #152424;
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+html[data-theme="dark"] .nb-task-num,
+html[data-theme="dark"] .nb-task-prompt {
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .nb-level-badge.basic {
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .nb-level-badge.medium {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+
+html[data-theme="dark"] .nb-level-badge.advanced {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+
+html[data-theme="dark"] .nb-done-toggle {
+  background: #202744;
+  border-color: rgba(186, 198, 240, 0.24);
+  color: #dce2f8;
+}
+
+html[data-theme="dark"] .nb-task-card.is-done .nb-done-toggle {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .nb-btn {
+  background: #222a4a;
+  border-color: rgba(186, 198, 240, 0.26);
+  color: #ece6ff;
+}
+
+html[data-theme="dark"] .nb-btn:hover {
+  background: #2e3862;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nb-btn.sol-btn {
+  background: #27214d;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #dfd3ff;
+}
+
+html[data-theme="dark"] .nb-btn.sol-btn:hover {
+  background: #352b69;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nb-hint-panel {
+  background: #2c2512;
+  border-color: #b8942d;
+  color: #fef08a;
+}
+
+html[data-theme="dark"] .nb-sol-panel {
+  background: #1f1b3c;
+  border-color: rgba(177, 151, 255, 0.42);
+  color: #ece6ff;
+}
+
+html[data-theme="dark"] .nb-sol-panel li::marker {
+  color: #c4b0ff;
+}
+
+html[data-theme="dark"] .nb-final-ans {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+/* ==========================================================================
+   RESPONZIVNOST (Tablet i Mobilni 390px) — Bez prelivanja i sečenja teksta
+   ========================================================================== */
+@media (max-width: 860px) {
+  .ppt-stage {
+    aspect-ratio: auto;
+    min-height: 360px;
+    padding: 18px;
+  }
+
+  .worked-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notebook-progress-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .studio-section {
+    padding: 38px 0;
+  }
+
+  .lesson-jump-bar {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .lesson-jump-bar .jump-pill {
+    font-size: 0.82rem;
+    padding: 7px 11px;
+  }
+
+  .ppt-top-actions {
+    width: 100%;
+  }
+
+  .ppt-action-btn {
+    flex: 1 1 150px;
+    font-size: 0.86rem;
+    padding: 9px 12px;
+  }
+
+  .ppt-chrome {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .ppt-chrome-dots {
+    display: none;
+  }
+
+  .ppt-chrome-title {
+    text-align: left;
+    font-size: 0.82rem;
+  }
+
+  .ppt-stage {
+    aspect-ratio: auto;
+    min-height: 320px;
+    padding: 14px;
+  }
+
+  .ppt-slide {
+    padding: 20px 16px 18px;
+    gap: 11px;
+  }
+
+  .ppt-slide-formula {
+    padding: 11px 12px;
+    font-size: 0.98rem;
+  }
+
+  .ppt-controls {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .ppt-dots {
+    order: -1;
+    width: 100%;
+  }
+
+  .ppt-nav-btn {
+    flex: 1 1 130px;
+    font-size: 0.86rem;
+    padding: 9px 10px;
+  }
+
+  .worked-card,
+  .nb-task-card {
+    padding: 16px;
+  }
+
+  .nb-task-actions .nb-btn {
+    flex: 1 1 150px;
+    font-size: 0.84rem;
+  }
+}

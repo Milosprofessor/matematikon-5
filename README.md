@@ -19,8 +19,10 @@
   - Siguran parser brojevnih odgovora podržava decimalni zarez/tačku, razlomke (`1/2`), mešovite brojeve (`1 1/2`), razmake hiljada i uobičajene jedinice mere (`cm`, `°`).
 - **Vežbanje, testovi i pismeni zadaci:**
   - Inicijalni test, pripreme za **sva 4 pismena zadatka** (1., 2., 3. i 4. pismeni) i završni testovi oblasti sa čuvanjem napretka u `localStorage`.
-- **Školski časovi (`cas.html`):**
-  - Strukturisani 45-minutni planovi časa (6 faza: uvod, novo gradivo, vođeni primeri, rad na tabli, samostalni rad i izlazna kartica) dostupni direktno iz svake lekcije i pripreme za pismeni zadatak.
+- **PowerPoint prezentacija lekcije i Rad u svesci (`lesson-studio.js`):**
+  - Svaka od **59 lekcija i priprema za pismene zadatke** sadrži ugrađeni **16:9 PowerPoint prozor** (6 slajdova po lekciji, listanje tastaturom, režim punog ekrana i direktno preuzimanje prave `.pptx` prezentacije na ćirilici ili latinici).
+  - Ispod prezentacije nalazi se sekcija **Rad u svesci** sa ukupno **118 detaljno rešenih primera** (standardni i složeniji) i **354 samostalna zadatka za svesku** u 3 nivoa težine (Osnovni, Srednji, Složeniji), sa odvojenim nagoveštajem, kompletnim postupkom korak-po-korak i praćenjem napretka u `localStorage` (`matematikon-notebook-v1`).
+  - Prethodna verzija sa modulom za rad na času sačuvana je kao Git grana `backup/v1-with-classroom` i oznaka `v1.0-with-classroom`.
 - **Pristupačnost i PWA:**
   - Tastaturni `:focus-visible`, `prefers-reduced-motion`, Tamna i Svetla tema, Open Graph deljenje, SVG favicon i `manifest.webmanifest`.
 
