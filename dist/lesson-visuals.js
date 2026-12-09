@@ -239,12 +239,12 @@ function getSvg(key){
       <text x="160" y="154" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">4 · 24 = 8 · 12 = 96 ✓</text>
     `);
     case 'skupovi':return svgBox(`
-      <ellipse cx="144" cy="112" rx="92" ry="64" fill="rgba(124,77,255,0.18)" stroke="#7c4dff" stroke-width="3.5"/>
-      <text x="64" y="64" fill="#7c4dff" font-size="22" font-weight="800">A</text>
-      <circle cx="110" cy="108" r="18" fill="#5b32d6"/><text x="110" y="114" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">5</text>
-      <circle cx="154" cy="90" r="18" fill="#5b32d6"/><text x="154" y="96" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">7</text>
-      <circle cx="176" cy="134" r="18" fill="#5b32d6"/><text x="176" y="140" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">9</text>
-      <circle cx="272" cy="106" r="18" fill="var(--ppt-svg-card)" stroke="#ec4899" stroke-width="3"/><text x="272" y="112" text-anchor="middle" fill="#ec4899" font-size="16" font-weight="800">4</text>
+      <ellipse cx="144" cy="116" rx="92" ry="64" fill="rgba(124,77,255,0.18)" stroke="#7c4dff" stroke-width="3.5"/>
+      <text x="60" y="68" fill="#7c4dff" font-size="22" font-weight="800">A</text>
+      <circle cx="102" cy="106" r="4.8" fill="#7c4dff"/><text x="113" y="112" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">5</text>
+      <circle cx="152" cy="92" r="4.8" fill="#7c4dff"/><text x="163" y="98" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">7</text>
+      <circle cx="144" cy="144" r="4.8" fill="#7c4dff"/><text x="155" y="150" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">9</text>
+      <circle cx="264" cy="112" r="4.8" fill="#ec4899"/><text x="275" y="118" fill="#ec4899" font-size="17" font-weight="800">4</text>
       <text x="160" y="30" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="14" font-weight="800">5 ∈ A   ·   4 ∉ A</text>
     `);
     case 'podskup':return svgBox(`
@@ -261,12 +261,15 @@ function getSvg(key){
     case 'unija-presek':return svgBox(`
       <circle cx="122" cy="114" r="62" fill="rgba(124,77,255,0.22)" stroke="#7c4dff" stroke-width="3"/>
       <circle cx="198" cy="114" r="62" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="3"/>
-      <text x="72" y="66" fill="#7c4dff" font-size="22" font-weight="800">A</text>
-      <text x="236" y="66" fill="#14b8a6" font-size="22" font-weight="800">B</text>
-      <text x="160" y="110" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">A ∩ B</text>
-      <text x="160" y="132" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="13" font-weight="700">3, 5</text>
-      <text x="95" y="120" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="700">1, 2</text>
-      <text x="225" y="120" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="700">7, 9</text>
+      <text x="72" y="64" fill="#7c4dff" font-size="22" font-weight="800">A</text>
+      <text x="236" y="64" fill="#14b8a6" font-size="22" font-weight="800">B</text>
+      <circle cx="84" cy="96" r="4.2" fill="#7c4dff"/><text x="94" y="102" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">1</text>
+      <circle cx="94" cy="138" r="4.2" fill="#7c4dff"/><text x="104" y="144" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">2</text>
+      <circle cx="150" cy="98" r="4.2" fill="#f59e0b"/><text x="160" y="104" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">3</text>
+      <circle cx="152" cy="136" r="4.2" fill="#f59e0b"/><text x="162" y="142" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">5</text>
+      <circle cx="212" cy="96" r="4.2" fill="#14b8a6"/><text x="222" y="102" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">7</text>
+      <circle cx="218" cy="138" r="4.2" fill="#14b8a6"/><text x="228" y="144" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">9</text>
+      <text x="160" y="196" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="800">A ∩ B = {3, 5}</text>
       <rect x="92" y="16" width="136" height="28" rx="14" fill="#5b32d6"/><text x="160" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">A ∪ B  ·  A ∩ B</text>
     `);
     case 'razlika-skupova':return svgBox(`

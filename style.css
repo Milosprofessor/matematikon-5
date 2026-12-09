@@ -992,7 +992,9 @@ footer{border-top:1px solid var(--line);padding:38px 0;display:flex;align-items:
 .venn-card circle{stroke-width:4}
 .venn-card .venn-a{fill:#8168d780;stroke:#a893f2}
 .venn-card .venn-b{fill:#b6dc5b75;stroke:#c9ef71}
+.venn-card .venn-dot{fill:#ffffff;stroke:none}
 .venn-card text{fill:white;font-size:20px;font-weight:800;text-anchor:middle}
+.venn-card text.venn-el{text-anchor:start}
 .venn-card p{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .venn-card p b{padding:9px 12px;border-radius:10px;background:#244957;color:white;font-size:14px}
 .count-formula{margin:28px 0;padding:26px;border-radius:18px;background:#324c66;text-align:center}

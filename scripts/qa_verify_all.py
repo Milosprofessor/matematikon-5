@@ -216,6 +216,12 @@ for (const [id, cfg] of Object.entries(sandbox.MatematikONPracticeAreas)) {
       if (/\bNaN\b|\bundefined\b|\bInfinity\b/.test(s)) errs.push(`NaN/undefined u ${id}/${tpl.id}:${idx}`);
       if (s.includes('${')) errs.push(`Neinterpolirani template literal u ${id}/${tpl.id}:${idx}`);
       if (/\/\s*0(?![0-9])/.test(s)) errs.push(`Deljenje nulom u tekstu ${id}/${tpl.id}:${idx}`);
+      if (q.diagram && q.diagram.includes('smart-venn')) {
+        const vennTexts = (q.diagram.match(/<text[^>]*>([^<]+)<\/text>/g) || []).map(t => t.replace(/<[^>]+>/g, ''));
+        if (vennTexts.some(t => /^\d+\s*,\s*\d+/.test(t.trim())) || !q.diagram.includes('venn-dot')) {
+          errs.push(`Venov dijagram u ${id}/${tpl.id}:${idx} koristi zareze umesto zasebnih tačkica za elemente`);
+        }
+      }
       if (q.choices) {
         const vals = q.choices.map(c => String(c.value));
         if (new Set(vals).size !== vals.length) errs.push(`Duple opcije u ${id}/${tpl.id}:${idx}`);
@@ -330,6 +336,9 @@ for (const e of nonTests) {
     const svgTexts = (visuals.forLesson(id).match(/<text[^>]*>([^<]+)<\/text>/g) || []).map(t => t.replace(/<[^>]+>/g, ''));
     if (svgTexts.some(t => /\d+\/\d+|[a-zαβ]\/[a-z2]/i.test(t))) {
       errs.push(`${id}: SVG ilustracija i dalje sadrži kosi razlomak (/) umesto vertikalnog`);
+    }
+    if (['skupovi', 'podskup', 'unija-presek'].includes(id) && svgTexts.some(t => /^\d+\s*,\s*\d+/.test(t.trim()))) {
+      errs.push(`${id}: Venov dijagram u SVG ilustraciji koristi zareze umesto zasebnih tačkica`);
     }
   }
   if (!Array.isArray(wb.keyFacts) || wb.keyFacts.length < 2) errs.push(`${id}: premalo činjenica`);

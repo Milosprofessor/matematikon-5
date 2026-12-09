@@ -737,6 +737,11 @@ html[data-theme="dark"] .practice-diagram .strip-frame {
   fill: #13172c;
 }
 
+html[data-theme="dark"] .practice-diagram .smart-venn circle.venn-dot {
+  fill: #ede9fe;
+  stroke: none;
+}
+
 html[data-theme="dark"] .practice-diagram .strip-empty,
 html[data-theme="dark"] .practice-diagram .strip-frame {
   stroke: #a78bfa;
