@@ -60,6 +60,7 @@ function toCyrl(text){
       const prevWord=prev2+prev;
       const next=orig[i+1]||'';
       const nextWord=next+(orig[i+2]||'');
+      const nextFull=nextWord+(orig[i+3]||'');
       const isGeomContext=/[|∠\[∥⊥]\s*$/.test(prev)||/^\s*[|\]\)∥⊥]/.test(next);
       const isSerbianPrep=/^[iuoasUIASOk]$/.test(tok);
       const isSingleMath=/^[A-Za-z][′'₁₂₃]?$/.test(tok)&&!/^[iu]$/.test(tok);
@@ -72,10 +73,10 @@ function toCyrl(text){
         const hasMathLabel=canFollowLabel&&(/\b(?:tačk[aeiu]|prav[aeiu]|poluprav[aeiu]|duž[ie]?|ugl[aoau]|ugao|skup[au]?|centar|centr[au]|tačaka|kružnic[aeu]|slik[aeu]|vektor[au]?|stranic[aeu]|teme(?:na|nu)?|broj[aeu]?|cifr[aeu]|delilac|ostatak|količnik|poluprečnik|prečnik|os[aeiu]|simetral[aeiu]|izraz[au]?|promenljiv[aeu]|rec[ie])\s*$/i.test(prevWord)||/\b(?:os[aeiu]\s+simetrij[aeu])\s*$/i.test(prev4));
         const isSentenceStart=prev===''||/[.!?]\s+$/.test(prev);
         const isPointPred=/^\s+(?:je|su|leži|pripada|ima|i)\b/i.test(nextWord);
-        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+[a-zčćžšđ]{2,}/.test(nextWord)&&!isPointPred);
+        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred);
         if(hasMathNext||hasMathPrev||hasBracketPrev||hasMathLabel||isUpperPoint){
-          /* Reč na početku rečenice (npr. "U odeljenju", "A za deljivost", "A koliko") -> ćirilica */
-          if(/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+[a-zčćžšđ]{2,}/.test(nextWord)&&!isPointPred&&!hasMathLabel&&!hasMathPrev){
+          /* Reč na početku rečenice (npr. "U odeljenju", "U a)", "A za deljivost", "A koliko") -> ćirilica */
+          if(/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred&&!hasMathLabel&&!hasMathPrev){
             tokens[i]=CHAR_MAP[tok];
           }else{
             tokens[i]=tok;

@@ -790,6 +790,16 @@ function renderWrittenExam(id,exam,container){
     const tiers=[
       {n:1,range:'0–39'},{n:2,range:'40–54'},{n:3,range:'55–69'},{n:4,range:'70–84'},{n:5,range:'85–100'}
     ];
+    const allGraded=s.graded===tasks.length&&tasks.length>0;
+    const pillCls=allGraded?s.grade.cls:(s.graded?'in-progress':'pending');
+    const pillHtml=allGraded
+      ?`${tx('Ocena','Оцена')}: <b>${s.grade.label}</b>`
+      :(s.graded?`${tx('Ocenjivanje u toku','Оцењивање у току')} (${s.graded}/${tasks.length})`:tx('Čeka tvoju ocenu','Чека твоју оцену'));
+    const msgText=allGraded
+      ?s.grade.msg
+      :(s.graded
+        ?tx(`Do sada osvojeno ${s.earned} poena (${s.graded}/${tasks.length} zadataka). Oceni sve zadatke da dobiješ konačnu školsku ocenu 1–5.`,`До сада освојено ${s.earned} поена (${s.graded}/${tasks.length} задатака). Оцени све задатке да добијеш коначну школску оцену 1–5.`)
+        :tx('Reši svih 6 zadataka u svesci za 45 minuta bez gledanja rešenja, pa zatim otvori postupak i oceni svaki zadatak.','Реши свих 6 задатака у свесци за 45 минута без гледања решења, па затим отвори поступак и оцени сваки задатак.'));
     return `
       <div class="exam-score-top">
         <div>
@@ -799,14 +809,14 @@ function renderWrittenExam(id,exam,container){
             <span class="exam-graded-count">(${tx('ocenjeno','оцењено')} ${s.graded}/${tasks.length})</span>
           </div>
         </div>
-        <div class="exam-grade-pill ${s.graded?s.grade.cls:'pending'}">
-          ${s.graded?`${tx('Ocena','Оцена')}: <b>${s.grade.label}</b>`:tx('Čeka tvoju ocenu','Чека твоју оцену')}
+        <div class="exam-grade-pill ${pillCls}">
+          ${pillHtml}
         </div>
       </div>
       <div class="notebook-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i></div>
-      <p class="exam-score-msg">${s.graded?s.grade.msg:tx('Reši svih 6 zadataka u svesci za 45 minuta bez gledanja rešenja, pa zatim otvori postupak i oceni svaki zadatak.','Реши свих 6 задатака у свесци за 45 минута без гледања решења, па затим отвори поступак и оцени сваки задатак.')}</p>
+      <p class="exam-score-msg">${msgText}</p>
       <div class="exam-grade-scale" aria-label="${tx('Skala ocenjivanja','Скала оцењивања')}">
-        ${tiers.map(tr=>`<span class="${s.graded&&s.grade.num===tr.n?'active':''}">${tr.range} <b>${tr.n}</b></span>`).join('')}
+        ${tiers.map(tr=>`<span class="${allGraded&&s.grade.num===tr.n?'active':''}">${tr.range} <b>${tr.n}</b></span>`).join('')}
         ${s.graded?`<button type="button" class="exam-reset-btn" data-exam-reset>↺ ${tx('Poništi bodove','Поништи бодове')}</button>`:''}
       </div>
     `;

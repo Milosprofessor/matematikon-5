@@ -136,6 +136,7 @@ def check_html_and_css_standards() -> None:
         ".exam-studio-section",
         ".exam-timer-box",
         ".exam-score-panel",
+        ".exam-grade-pill.in-progress",
         'html[data-theme="dark"] .exam-studio-section',
         'html[data-theme="dark"] .exam-score-panel',
         "@media print",
@@ -289,8 +290,8 @@ function checkPair(pair, label) {
     if (/(?:праву|праве|оса|осе|осу|кружница|кружнице|кружницу|слике|симетралу|симетрале)\s+[аск][₁₂′']?(?=[\s.,;:?!\(\)\[\]]|$)/i.test(plain1)) {
       errs.push(`Matematička oznaka (a/s/k) pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
     }
-    if (/(?:^|[.!?]\s+)A\s+(?:за|колико|ако|шта|како|где|онда)\b/.test(plain1)) {
-      errs.push(`Latinično A na početku ćirilične rečenice u: ${label}`);
+    if (/(?:^|[.!?]\s+)(?:A\s+(?:за|колико|ако|шта|како|где|онда)\b|U\s+[a-d]\))/i.test(plain1)) {
+      errs.push(`Latinično slovo (A/U) na početku ćirilične rečenice u: ${label} -> ${plain1}`);
     }
     if (/\b(?:КЛ|КП|МП|НП|МК|НБ|АН|БН|ДЕ|БО|ЦЕ|ФЕ|ОТ|ТА|ТБ|ОС|ОД|ПА|ДА|ДО|ПО|СА|АБЦДЕ|АБЦДЕФ)\b/.test(plain1) && !/ТАЧНО|ОСН/.test(plain1)) {
       errs.push(`Geometrijska oznaka pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
