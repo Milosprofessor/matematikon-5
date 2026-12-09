@@ -88,7 +88,7 @@ R({
       {
         title:'Rastojanje između dve tačke na polupravoj',
         statement:'Na brojevnoj polupravoj tačka M ima koordinatu 3/8, a tačka N koordinatu 1 5/8. Koliko je rastojanje između M i N i koja tačka je tačno na polovini između njih?',
-        steps:['Napišimo 1 5/8 = 13/8.','Rastojanje: 13/8 − 3/8 = 10/8 = 1 2/8 = 1 1/4.','Središte je na polovini rastojanja od M: 3/8 + 5/8 = 8/8 = 1.'],
+        steps:['Pretvorimo mešoviti broj u nepravi: 1 5/8 = (1 · 8 + 5)/8 = 13/8.','Rastojanje: 13/8 − 3/8 = 10/8 = 1 2/8, pa skratimo sa 2: 1 ~2^1/~8_4 = 1 1/4.','Polovina rastojanja je 10/8 : 2 = 5/8, pa je središte na: 3/8 + 5/8 = 8/8 = 1.'],
         answer:'Rastojanje je 1 1/4 (tj. 10/8), a središte je tačka S(1).'
       }
     ],
@@ -115,21 +115,21 @@ R({
       {
         title:'Skraćivanje do neskrativog oblika',
         statement:'Skrati razlomke 42/60 i 72/108 do neskrativog oblika.',
-        steps:['NZD(42, 60) = 6 ⇒ 42/60 = (42:6)/(60:6) = 7/10 (7 i 10 su uzajamno prosti).','NZD(72, 108) = 36 ⇒ 72/108 = (72:36)/(108:36) = 2/3.'],
+        steps:['Za 42/60: NZD(42, 60) = 6, pa delimo i gore i dole sa 6: ~42^7/~60_10 = 7/10.','Za 72/108 možemo postepeno (prvo sa 12, pa sa 3): ~72^6/~108_9 = ~~6^2/~~9_3 = 2/3.','Ili odmah sa NZD(72, 108) = 36: ~72^2/~108_3 = 2/3 (oba razlomka su neskrativa).'],
         answer:'42/60 = 7/10;  72/108 = 2/3.'
       },
       {
         title:'Svođenje više razlomaka na najmanji zajednički imenilac',
         statement:'Svedi razlomke 3/4, 5/6 i 7/9 na najmanji zajednički imenilac.',
-        steps:['Nađemo NZS(4, 6, 9) = 36.','Proširujemo: 3/4 sa 9 → 27/36;  5/6 sa 6 → 30/36;  7/9 sa 4 → 28/36.'],
+        steps:['Odredimo najmanji zajednički imenilac: NZS(4, 6, 9) = 36.','Nađemo brojeve proširivanja: 36 : 4 = 9;  36 : 6 = 6;  36 : 9 = 4.','Proširimo svaki razlomak: (3 · 9)/(4 · 9) = 27/36;  (5 · 6)/(6 · 6) = 30/36;  (7 · 4)/(9 · 4) = 28/36.'],
         answer:'27/36, 30/36 i 28/36.'
       }
     ],
     tasks:[
-      {level:'basic',prompt:'Proširi razlomke: a) 2/5 do imenioca 20;  b) 4/7 do imenioca 28;  c) 3/8 do imenioca 40.',hint:'Podeli traženi imenilac starim imeniocem pa tim brojem pomnoži brojilac.',steps:['a) ·4 → 8/20.','b) ·4 → 16/28.','c) ·5 → 15/40.'],answer:'a) 8/20;  b) 16/28;  c) 15/40.'},
-      {level:'basic',prompt:'Skrati do neskrativog oblika: a) 12/18;  b) 25/40;  c) 18/27.',hint:'Podeli i brojilac i imenilac njihovim NZD-om.',steps:['a) :6 → 2/3.','b) :5 → 5/8.','c) :9 → 2/3.'],answer:'a) 2/3;  b) 5/8;  c) 2/3.'},
+      {level:'basic',prompt:'Proširi razlomke: a) 2/5 do imenioca 20;  b) 4/7 do imenioca 28;  c) 3/8 do imenioca 40.',hint:'Podeli traženi imenilac starim imeniocem pa tim brojem pomnoži brojilac.',steps:['a) ·4 → (2 · 4)/(5 · 4) = 8/20.','b) ·4 → (4 · 4)/(7 · 4) = 16/28.','c) ·5 → (3 · 5)/(8 · 5) = 15/40.'],answer:'a) 8/20;  b) 16/28;  c) 15/40.'},
+      {level:'basic',prompt:'Skrati do neskrativog oblika: a) 12/18;  b) 25/40;  c) 18/27.',hint:'Podeli i brojilac i imenilac njihovim NZD-om.',steps:['a) Sa 6: ~12^2/~18_3 = 2/3.','b) Sa 5: ~25^5/~40_8 = 5/8.','c) Sa 9: ~18^2/~27_3 = 2/3.'],answer:'a) 2/3;  b) 5/8;  c) 2/3.'},
       {level:'medium',prompt:'Odredi nepoznati prirodan broj x u jednakostima: a) 5/6 = x/42;  b) 36/48 = 3/x;  c) (x + 2)/15 = 4/5.',hint:'U c) prvo proširi 4/5 do imenioca 15!',steps:['a) 42 : 6 = 7 ⇒ x = 5 · 7 = 35.','b) 36 : 3 = 12 ⇒ x = 48 : 12 = 4.','c) 4/5 = 12/15 ⇒ x + 2 = 12 ⇒ x = 10.'],answer:'a) x = 35;  b) x = 4;  c) x = 10.'},
-      {level:'medium',prompt:'Skrati razlomak (15 · 14)/(21 · 25) PRE nego što pomnožiš brojeve!',hint:'Skrati 15 i 25 sa 5, a 14 i 21 sa 7.',steps:['15:5 = 3, 25:5 = 5;  14:7 = 2, 21:7 = 3.','Dobijamo (3 · 2)/(3 · 5), pa skratimo još 3 sa 3 ⇒ 2/5.'],answer:'2/5.'},
+      {level:'medium',prompt:'Skrati razlomak (15 · 14)/(21 · 25) PRE nego što pomnožiš brojeve!',hint:'Skrati 15 i 25 sa 5, a 14 i 21 sa 7.',steps:['Skratimo 15 i 25 sa 5, a 14 i 21 sa 7: (~15^3 · ~~14^2)/(~~21_3 · ~25_5) = (3 · 2)/(3 · 5).','Zatim skratimo 3 i 3 sa 3: (~3^1 · 2)/(~3_1 · 5) = 2/5.'],answer:'2/5.'},
       {level:'advanced',prompt:'Odredi sve neskrative razlomke sa imeniocem 12 koji su veći od 1/3, a manji od 5/6.',hint:'Zapiši 1/3 = 4/12 i 5/6 = 10/12, pa od razlomaka između njih zadrži samo neskrative.',steps:['Razlomci između 4/12 i 10/12 su: 5/12, 6/12, 7/12, 8/12, 9/12.','6/12, 8/12 i 9/12 mogu da se skrate; neskrativi su samo 5/12 i 7/12.'],answer:'5/12 i 7/12.'},
       {level:'advanced',prompt:'Zbir brojioca i imenioca jednog razlomka jednakog 3/5 iznosi 64. Odredi taj razlomak.',hint:'Ako je razlomak 3k/5k, onda je zbir 3k + 5k = 8k = 64.',steps:['8 · k = 64 ⇒ k = 8.','Brojilac: 3 · 8 = 24; imenilac: 5 · 8 = 40 ⇒ razlomak je 24/40.'],answer:'24/40.'}
     ]
@@ -148,13 +148,13 @@ R({
       {
         title:'Ređanje četiri razlomka po veličini',
         statement:'Poređaj od najmanjeg ka najvećem razlomke: 2/3, 5/6, 3/4 i 7/12.',
-        steps:['NZS(3, 6, 4, 12) = 12.','Proširujemo: 2/3 = 8/12;  5/6 = 10/12;  3/4 = 9/12;  7/12 = 7/12.','Poredimo brojioce: 7 < 8 < 9 < 10.','Dakle: 7/12 < 2/3 < 3/4 < 5/6.'],
+        steps:['Odredimo zajednički imenilac: NZS(3, 6, 4, 12) = 12.','Proširujemo svaki razlomak: (2 · 4)/(3 · 4) = 8/12;  (5 · 2)/(6 · 2) = 10/12;  (3 · 3)/(4 · 3) = 9/12;  7/12 ostaje.','Uporedimo brojioce: 7 < 8 < 9 < 10.','Vratimo prvobitne razlomke: 7/12 < 2/3 < 3/4 < 5/6.'],
         answer:'7/12 < 2/3 < 3/4 < 5/6.'
       },
       {
         title:'Pronalaženje razlomka između dva bliska razlomka',
         statement:'Pronađi dva različita razlomka koji su veći od 3/5, a manji od 4/5.',
-        steps:['Proširimo oba razlomka brojem 3: 3/5 = 9/15 i 4/5 = 12/15.','Između 9/15 i 12/15 jasno stoje 10/15 (= 2/3) i 11/15!'],
+        steps:['Između 3 i 4 nema prirodnog broja, pa proširimo oba razlomka brojem 3: (3 · 3)/(5 · 3) = 9/15 i (4 · 3)/(5 · 3) = 12/15.','Između 9/15 i 12/15 jasno se nalaze 10/15 i 11/15.','Razlomak 10/15 možemo skratiti sa 5: ~10^2/~15_3 = 2/3, pa su rešenja 2/3 i 11/15.'],
         answer:'Npr. 10/15 (= 2/3) i 11/15 (ili proširivanjem sa 4: 13/20, 14/20, 15/20).'
       }
     ],
@@ -181,13 +181,13 @@ R({
       {
         title:'Pretvaranje razlomaka u decimalne brojeve i obrnuto',
         statement:'Zapiši 7/25 i 3/8 kao decimalne brojeve, a 0,35 i 2,125 kao neskrative razlomke/mešovite brojeve.',
-        steps:['7/25 proširimo sa 4 → 28/100 = 0,28.','3/8 proširimo sa 125 → 375/1000 = 0,375.','0,35 = 35/100 = 7/20 (skratimo sa 5).','2,125 = 2 125/1000 = 2 1/8 (skratimo sa 125).'],
+        steps:['7/25 proširimo sa 4 do stotinki: (7 · 4)/(25 · 4) = 28/100 = 0,28.','3/8 proširimo sa 125 do hiljaditinki: (3 · 125)/(8 · 125) = 375/1000 = 0,375.','0,35 = 35/100, skratimo sa 5: ~35^7/~100_20 = 7/20.','2,125 = 2 125/1000, skratimo sa 125: 2 ~125^1/~1000_8 = 2 1/8.'],
         answer:'7/25 = 0,28;  3/8 = 0,375;  0,35 = 7/20;  2,125 = 2 1/8.'
       },
       {
         title:'Upoređivanje mešovitog niza razlomaka i decimalnih brojeva',
         statement:'Poređaj rastuće: 0,68, 3/4, 0,7, 13/20, 0,705.',
-        steps:['Pretvorimo sve u decimalne sa 3 decimale: 0,680;  3/4 = 0,750;  0,700;  13/20 = 65/100 = 0,650;  0,705.','Poređamo: 0,650 < 0,680 < 0,700 < 0,705 < 0,750.'],
+        steps:['Pretvorimo razlomke u decimalne: 3/4 = (3 · 25)/(4 · 25) = 75/100 = 0,75;  13/20 = (13 · 5)/(20 · 5) = 65/100 = 0,65.','Izjednačimo sve na 3 decimale: 0,680;  0,750;  0,700;  0,650;  0,705.','Poređamo cifru po cifru: 0,650 < 0,680 < 0,700 < 0,705 < 0,750.'],
         answer:'13/20 < 0,68 < 0,7 < 0,705 < 3/4.'
       }
     ],
@@ -247,13 +247,13 @@ R({
       {
         title:'Sabiranje mešovitih brojeva sa prelazom preko celog',
         statement:'Izračunaj u svesci: 2 5/6 + 1 3/4.',
-        steps:['NZS(6, 4) = 12 ⇒ 2 10/12 + 1 9/12.','Saberemo cele i razlomke: (2 + 1) + (10 + 9)/12 = 3 + 19/12.','Pretvorimo 19/12 = 1 7/12 ⇒ 3 + 1 7/12 = 4 7/12.'],
+        steps:['Nađemo NZS(6, 4) = 12 i proširimo (prvi sa 2, drugi sa 3): 2 (5 · 2)/(6 · 2) + 1 (3 · 3)/(4 · 3) = 2 10/12 + 1 9/12.','Saberemo posebno cele delove, a posebno brojioce: (2 + 1) + (10 + 9)/12 = 3 + 19/12.','Nepravi razlomak pretvorimo u mešoviti (19 : 12 = 1, ost. 7): 19/12 = 1 7/12.','Dodamo celom delu: 3 + 1 7/12 = 4 7/12.'],
         answer:'4 7/12.'
       },
       {
         title:'Tekstualni problem sa tri razlomka',
         statement:'Za pravljenje torte upotrebljeno je 3/4 kg brašna, 2/5 kg šećera i 1/2 kg oraha. Koliko kilograma ukupno teže ovi sastojci?',
-        steps:['Tražimo zbir 3/4 + 2/5 + 1/2.','NZS(4, 5, 2) = 20 ⇒ 15/20 + 8/20 + 10/20 = 33/20.','Pretvorimo u mešoviti broj: 33/20 = 1 13/20 kg (= 1,65 kg).'],
+        steps:['Tražimo zbir sva tri dela: 3/4 + 2/5 + 1/2, gde je NZS(4, 5, 2) = 20.','Proširujemo (sa 5, sa 4 i sa 10): (3 · 5)/(4 · 5) + (2 · 4)/(5 · 4) + (1 · 10)/(2 · 10) = 15/20 + 8/20 + 10/20.','Saberemo brojioce: (15 + 8 + 10)/20 = 33/20.','Pretvorimo u mešoviti broj (33 : 20 = 1, ost. 13): 33/20 = 1 13/20 kg (= 1,65 kg).'],
         answer:'1 13/20 kg (tj. 1,65 kg).'
       }
     ],
@@ -280,13 +280,13 @@ R({
       {
         title:'Oduzimanje mešovitih brojeva sa pozajmljivanjem',
         statement:'Izračunaj 5 1/4 − 2 5/6 na dva načina (pozajmljivanjem i preko nepravih razlomaka).',
-        steps:['NZS(4, 6) = 12 ⇒ 5 3/12 − 2 10/12.','Pošto je 3 < 10, pozajmljujemo 1 celo: 5 3/12 = 4 15/12.','4 15/12 − 2 10/12 = 2 5/12.'],
+        steps:['NZS(4, 6) = 12, pa proširimo (prvi sa 3, drugi sa 2): 5 (1 · 3)/(4 · 3) − 2 (5 · 2)/(6 · 2) = 5 3/12 − 2 10/12.','Pošto je 3 < 10, pozajmljujemo 1 celo (= 12/12): 5 3/12 = 4 + 12/12 + 3/12 = 4 15/12.','Oduzmemo cele delove i brojioce: (4 − 2) + (15 − 10)/12 = 2 5/12.','Provera preko nepravih: 21/4 − 17/6 = 63/12 − 34/12 = 29/12 = 2 5/12.'],
         answer:'2 5/12.'
       },
       {
         title:'Jednačina sa oduzimanjem razlomaka',
         statement:'Reši jednačinu 4 1/3 − x = 1 5/6.',
-        steps:['Nepoznati umanjilac dobijamo oduzimanjem: x = 4 1/3 − 1 5/6.','Svedemo na šestine: x = 4 2/6 − 1 5/6 = 3 8/6 − 1 5/6 = 2 3/6 = 2 1/2.'],
+        steps:['Nepoznati umanjilac dobijamo oduzimanjem: x = 4 1/3 − 1 5/6.','Svedemo na imenilac 6 (prvi proširimo sa 2): x = 4 (1 · 2)/(3 · 2) − 1 5/6 = 4 2/6 − 1 5/6.','Pozajmimo 1 celo (= 6/6): x = 3 8/6 − 1 5/6 = 2 3/6.','Skratimo razlomak sa 3: x = 2 ~3^1/~6_2 = 2 1/2.'],
         answer:'x = 2 1/2.'
       }
     ],
@@ -313,21 +313,21 @@ R({
       {
         title:'Množenje mešovitih brojeva sa skraćivanjem',
         statement:'Izračunaj: 2 2/5 · 1 7/8.',
-        steps:['Pretvorimo u neprave: 2 2/5 = 12/5;  1 7/8 = 15/8.','Skratimo 12 i 8 sa 4 (ostaju 3 i 2), a 15 i 5 sa 5 (ostaju 3 i 1).','(3 · 3)/(1 · 2) = 9/2 = 4 1/2.'],
+        steps:['Pretvorimo mešovite brojeve u neprave: 2 2/5 = (2 · 5 + 2)/5 = 12/5 i 1 7/8 = (1 · 8 + 7)/8 = 15/8.','Unakrsno skraćujemo (12 i 8 sa 4; 15 i 5 sa 5): ~12^3/~~5_1 · ~~15^3/~8_2.','Pomnožimo preostale brojeve: (3 · 3)/(1 · 2) = 9/2.','Pretvorimo nepravi razlomak u mešoviti (9 : 2 = 4, ost. 1): 9/2 = 4 1/2.'],
         answer:'4 1/2.'
       },
       {
         title:'Površina pravougaonika sa razlomcima',
         statement:'Dužina pravougaonika je 4 1/2 cm, a širina čini 2/3 njegove dužine. Izračunaj širinu i površinu pravougaonika.',
-        steps:['Širina: b = (2/3) · 4 1/2 = (2/3) · (9/2) = 3 cm.','Površina: P = a · b = (9/2) · 3 = 27/2 = 13 1/2 cm² (= 13,5 cm²).'],
+        steps:['Dužinu pretvorimo u nepravi razlomak: a = 4 1/2 = (4 · 2 + 1)/2 = 9/2 cm.','Širina uz unakrsno skraćivanje (2 i 2 sa 2; 9 i 3 sa 3): b = ~2^1/~~3_1 · ~~9^3/~2_1 = (1 · 3)/(1 · 1) = 3 cm.','Površina pravougaonika: P = a · b = 9/2 · 3 = (9 · 3)/2 = 27/2 cm².','Pretvorimo u mešoviti broj (27 : 2 = 13, ost. 1): 27/2 = 13 1/2 cm² (= 13,5 cm²).'],
         answer:'Širina je 3 cm, a površina 13 1/2 cm².'
       }
     ],
     tasks:[
-      {level:'basic',prompt:'Izračunaj uz skraćivanje pre množenja: a) 3/4 · 8/9;  b) 5/12 · 6;  c) 7/10 · 5/14.',hint:'Skrati unakrsno pre nego što pomnožiš.',steps:['a) 1/1 · 2/3 = 2/3.','b) 5/2 · 1 = 5/2 = 2 1/2.','c) 1/2 · 1/2 = 1/4.'],answer:'a) 2/3;  b) 2 1/2;  c) 1/4.'},
-      {level:'basic',prompt:'Izračunaj: a) 3/5 od 25;  b) 4/7 od 21/16.',hint:'Reč „od“ u matematici znači množenje!',steps:['a) (3/5) · 25 = 15.','b) (4/7) · (21/16) = 3/4.'],answer:'a) 15;  b) 3/4.'},
-      {level:'medium',prompt:'Izračunaj: a) 1 3/5 · 2 1/2;  b) 3 1/3 · 1 4/5.',hint:'Pretvori sve mešovite brojeve u neprave razlomke.',steps:['a) 8/5 · 5/2 = 4.','b) 10/3 · 9/5 = 2 · 3 = 6.'],answer:'a) 4;  b) 6.'},
-      {level:'medium',prompt:'Izračunaj proizvod tri razlomka: (4/9) · (15/16) · (6/5).',hint:'Skrati sve zajedničke činioce gore i dole odjednom!',steps:['4 i 16 → 1 i 4; 15 i 5 → 3 i 1; 6 i 9 → 2 i 3; zatim 3 i 3 → 1; 2 i 4 → 1 i 2.','Ostaje 1/2.'],answer:'1/2.'},
+      {level:'basic',prompt:'Izračunaj uz skraćivanje pre množenja: a) 3/4 · 8/9;  b) 5/12 · 6;  c) 7/10 · 5/14.',hint:'Skrati unakrsno pre nego što pomnožiš.',steps:['a) ~3^1/~~4_1 · ~~8^2/~9_3 = (1 · 2)/(1 · 3) = 2/3.','b) 5/~12_2 · ~6^1 = 5/2 = 2 1/2.','c) ~7^1/~~10_2 · ~~5^1/~14_2 = (1 · 1)/(2 · 2) = 1/4.'],answer:'a) 2/3;  b) 2 1/2;  c) 1/4.'},
+      {level:'basic',prompt:'Izračunaj: a) 3/5 od 25;  b) 4/7 od 21/16.',hint:'Reč „od“ u matematici znači množenje!',steps:['a) 3/~5_1 · ~25^5 = 3 · 5 = 15.','b) ~4^1/~~7_1 · ~~21^3/~16_4 = (1 · 3)/(1 · 4) = 3/4.'],answer:'a) 15;  b) 3/4.'},
+      {level:'medium',prompt:'Izračunaj: a) 1 3/5 · 2 1/2;  b) 3 1/3 · 1 4/5.',hint:'Pretvori sve mešovite brojeve u neprave razlomke.',steps:['a) ~8^4/~~5_1 · ~~5^1/~2_1 = (4 · 1)/(1 · 1) = 4.','b) ~10^2/~~3_1 · ~~9^3/~5_1 = (2 · 3)/(1 · 1) = 6.'],answer:'a) 4;  b) 6.'},
+      {level:'medium',prompt:'Izračunaj proizvod tri razlomka: (4/9) · (15/16) · (6/5).',hint:'Skrati sve zajedničke činioce gore i dole odjednom!',steps:['Prvo skratimo 4 i 16 sa 4, a 15 i 5 sa 5: ~4^1/9 · ~~15^3/~16_4 · 6/~~5_1 = (1 · 3 · 6)/(9 · 4 · 1).','Zatim skratimo 3 i 9 sa 3, pa 6 i 4 sa 2: (~3^1 · ~~6^3)/(~9_3 · ~~4_2) = ~3^1/(~3_1 · 2) = 1/2.'],answer:'1/2.'},
       {level:'advanced',prompt:'Izračunaj na najlakši način primenom zakona distributivnosti: (3/7) · 2 1/4 + (3/7) · 4 3/4.',hint:'Izvuci zajednički činilac 3/7 ispred zagrade!',steps:['(3/7) · (2 1/4 + 4 3/4) = (3/7) · 7 = 3.'],answer:'3.'},
       {level:'advanced',prompt:'Automobil za 1 sat pređe 72 km. Koliko kilometara pređe za 2 3/4 sata, a koliko za 40 minuta?',hint:'40 minuta je 40/60 = 2/3 sata.',steps:['Za 2 3/4 h: 72 · 11/4 = 18 · 11 = 198 km.','Za 40 min (2/3 h): 72 · 2/3 = 24 · 2 = 48 km.'],answer:'Za 2 3/4 h pređe 198 km; za 40 min pređe 48 km.'}
     ]
@@ -346,23 +346,23 @@ R({
       {
         title:'Deljenje mešovitih brojeva',
         statement:'Izračunaj: 3 3/4 : 1 7/8.',
-        steps:['Pretvorimo u neprave: 3 3/4 = 15/4;  1 7/8 = 15/8.','Pretvorimo u množenje recipročnim: (15/4) · (8/15).','Skratimo 15 sa 15 i 8 sa 4 ⇒ rezultat je 2.'],
+        steps:['Pretvorimo mešovite brojeve u neprave: 3 3/4 = (3 · 4 + 3)/4 = 15/4 i 1 7/8 = (1 · 8 + 7)/8 = 15/8.','Deljenje pretvorimo u množenje recipročnim: 15/4 : 15/8 = 15/4 · 8/15.','Unakrsno skraćujemo (15 i 15 sa 15; 8 i 4 sa 4): ~15^1/~~4_1 · ~~8^2/~15_1.','Pomnožimo brojeve koji su ostali: (1 · 2)/(1 · 1) = 2/1 = 2.'],
         answer:'2.'
       },
       {
         title:'Sipanje soka u flaše (deljenje kao merenje)',
         statement:'U posudi ima 9 3/4 litra soka. Koliko flaša zapremine 3/4 litra se može napuniti ovim sokom?',
-        steps:['Delimo ukupnu količinu zapreminom jedne flaše: 9 3/4 : 3/4.','9 3/4 = 39/4 ⇒ (39/4) : (3/4) = (39/4) · (4/3) = 13 flaša.'],
+        steps:['Ukupnu količinu delimo zapreminom jedne flaše: 9 3/4 : 3/4.','Pretvorimo mešoviti broj u nepravi: 9 3/4 = (9 · 4 + 3)/4 = 39/4.','Deljenje pretvorimo u množenje recipročnim i skratimo (39 i 3 sa 3; 4 i 4 sa 4): 39/4 : 3/4 = ~39^13/~~4_1 · ~~4^1/~3_1.','Pomnožimo ostatke: (13 · 1)/(1 · 1) = 13/1 = 13 flaša.'],
         answer:'Može se napuniti 13 flaša.'
       }
     ],
     tasks:[
-      {level:'basic',prompt:'Odredi recipročne brojeve za: a) 4/7;  b) 5;  c) 1/9;  d) 2 1/3.',hint:'Za mešoviti broj ga prvo pretvori u nepravi razlomak, pa obrni.',steps:['a) 7/4 = 1 3/4;  b) 1/5;  c) 9;  d) 2 1/3 = 7/3 ⇒ recipročan je 3/7.'],answer:'a) 7/4;  b) 1/5;  c) 9;  d) 3/7.'},
-      {level:'basic',prompt:'Izračunaj: a) 3/5 : 9/10;  b) 4 : 2/3;  c) 6/7 : 3.',hint:'Prvi prepiši, : pretvori u ·, drugi obrni.',steps:['a) (3/5) · (10/9) = 2/3.','b) 4 · (3/2) = 6.','c) (6/7) · (1/3) = 2/7.'],answer:'a) 2/3;  b) 6;  c) 2/7.'},
-      {level:'medium',prompt:'Izračunaj: a) 2 2/3 : 1 1/3;  b) 4 1/2 : 2 1/4.',hint:'Pretvori mešovite u neprave razlomke pre okretanja.',steps:['a) (8/3) : (4/3) = (8/3) · (3/4) = 2.','b) (9/2) : (9/4) = (9/2) · (4/9) = 2.'],answer:'a) 2;  b) 2.'},
-      {level:'medium',prompt:'Reši jednačinu: (3/5) · x = 9/20.',hint:'Nepoznati činilac dobijamo deljenjem proizvoda poznatim činiocem.',steps:['x = (9/20) : (3/5) = (9/20) · (5/3) = 3/4.'],answer:'x = 3/4.'},
-      {level:'advanced',prompt:'Reši jednačinu: (2 1/4) : x = 1 1/2.',hint:'Nepoznati delilac dobija se deljenjem deljenika količnikom!',steps:['x = (2 1/4) : (1 1/2) = (9/4) : (3/2) = (9/4) · (2/3) = 3/2 = 1 1/2.'],answer:'x = 1 1/2.'},
-      {level:'advanced',prompt:'Pravougaonik ima površinu 11 1/4 cm², a jedna njegova stranica iznosi 3 3/4 cm. Izračunaj drugu stranicu i obim pravougaonika.',hint:'Druga stranica je P : a, a obim je 2 · (a + b).',steps:['b = (11 1/4) : (3 3/4) = (45/4) : (15/4) = 3 cm.','O = 2 · (3 3/4 + 3) = 2 · 6 3/4 = 2 · (27/4) = 27/2 = 13 1/2 cm.'],answer:'Druga stranica je 3 cm, a obim 13 1/2 cm.'}
+      {level:'basic',prompt:'Odredi recipročne brojeve za: a) 4/7;  b) 5;  c) 1/9;  d) 2 1/3.',hint:'Za mešoviti broj ga prvo pretvori u nepravi razlomak, pa obrni.',steps:['a) 7/4 = 1 3/4;  b) 1/5;  c) 9;  d) 2 1/3 = (2 · 3 + 1)/3 = 7/3 ⇒ recipročan je 3/7.'],answer:'a) 7/4;  b) 1/5;  c) 9;  d) 3/7.'},
+      {level:'basic',prompt:'Izračunaj: a) 3/5 : 9/10;  b) 4 : 2/3;  c) 6/7 : 3.',hint:'Prvi prepiši, : pretvori u ·, drugi obrni.',steps:['a) 3/5 · 10/9 = ~3^1/~~5_1 · ~~10^2/~9_3 = (1 · 2)/(1 · 3) = 2/3.','b) ~4^2 · 3/~2_1 = 2 · 3 = 6.','c) ~6^2/7 · 1/~3_1 = 2/7.'],answer:'a) 2/3;  b) 6;  c) 2/7.'},
+      {level:'medium',prompt:'Izračunaj: a) 2 2/3 : 1 1/3;  b) 4 1/2 : 2 1/4.',hint:'Pretvori mešovite u neprave razlomke pre okretanja.',steps:['a) 8/3 : 4/3 = ~8^2/~~3_1 · ~~3^1/~4_1 = (2 · 1)/(1 · 1) = 2.','b) 9/2 : 9/4 = ~9^1/~~2_1 · ~~4^2/~9_1 = (1 · 2)/(1 · 1) = 2.'],answer:'a) 2;  b) 2.'},
+      {level:'medium',prompt:'Reši jednačinu: (3/5) · x = 9/20.',hint:'Nepoznati činilac dobijamo deljenjem proizvoda poznatim činiocem.',steps:['x = 9/20 : 3/5 = ~9^3/~~20_4 · ~~5^1/~3_1 = (3 · 1)/(4 · 1) = 3/4.'],answer:'x = 3/4.'},
+      {level:'advanced',prompt:'Reši jednačinu: (2 1/4) : x = 1 1/2.',hint:'Nepoznati delilac dobija se deljenjem deljenika količnikom!',steps:['x = 2 1/4 : 1 1/2 = 9/4 : 3/2 = ~9^3/~~4_2 · ~~2^1/~3_1 = 3/2 = 1 1/2.'],answer:'x = 1 1/2.'},
+      {level:'advanced',prompt:'Pravougaonik ima površinu 11 1/4 cm², a jedna njegova stranica iznosi 3 3/4 cm. Izračunaj drugu stranicu i obim pravougaonika.',hint:'Druga stranica je P : a, a obim je 2 · (a + b).',steps:['b = 11 1/4 : 3 3/4 = 45/4 : 15/4 = ~45^3/~~4_1 · ~~4^1/~15_1 = 3 cm.','O = 2 · (3 3/4 + 3) = 2 · 6 3/4 = ~2^1 · 27/~4_2 = 27/2 = 13 1/2 cm.'],answer:'Druga stranica je 3 cm, a obim 13 1/2 cm.'}
     ]
   },
 
@@ -385,7 +385,7 @@ R({
       {
         title:'Tekstualni zadatak — kupovina i obim',
         statement:'Učenik je kupio svesku za 145,50 dinara, olovku za 89,75 dinara i lenjir koji je za 34,25 dinara skuplji od olovke. Koliko je ukupno platio?',
-        steps:['Cena lenjira: 89,75 + 34,25 = 124,00 dinara.','Ukupno: 145,50 + 89,75 + 124,00 = 359,25 dinara.'],
+        steps:['Prvo izračunamo cenu lenjira: 89,75 + 34,25 = 124,00 dinara.','Zatim saberemo cene sveske i olovke: 145,50 + 89,75 = 235,25 dinara.','Dodamo cenu lenjira: 235,25 + 124,00 = 359,25 dinara.'],
         answer:'Ukupno je platio 359,25 dinara.'
       }
     ],
@@ -445,7 +445,7 @@ R({
       {
         title:'Množenje dva decimalna broja sa malim proizvodom',
         statement:'Izračunaj u svesci: a) 3,25 · 1,4;  b) 0,08 · 0,15.',
-        steps:['a) 325 · 14 = 4 550; ukupno 2 + 1 = 3 decimale ⇒ 4,550 = 4,55.','b) 8 · 15 = 120; ukupno 2 + 2 = 4 decimale ⇒ dopišemo nulu ispred: 0,0120 = 0,012.'],
+        steps:['a) Množimo bez zareza: 325 · 14 = 325 · 10 + 325 · 4 = 3 250 + 1 300 = 4 550.','a) Odvojimo 2 + 1 = 3 decimale zdesna: 4,550 = 4,55.','b) Množimo bez zareza: 8 · 15 = 120; odvojimo 2 + 2 = 4 decimale (dopišemo nulu ispred): 0,0120 = 0,012.'],
         answer:'a) 4,55;  b) 0,012.'
       },
       {
@@ -478,7 +478,7 @@ R({
       {
         title:'Deljenje dva decimalna broja',
         statement:'Izračunaj u svesci: a) 7,56 : 1,8;  b) 9 : 0,25.',
-        steps:['a) Pomerimo zarez za 1 mesto udesno: 75,6 : 18 = 4,2 (provera: 4,2 · 1,8 = 7,56).','b) Pomerimo zarez za 2 mesta udesno: 900 : 25 = 36.'],
+        steps:['a) Delilac 1,8 ima 1 decimalu, pa množimo oba broja sa 10: 7,56 : 1,8 = 75,6 : 18.','a) Pisano deljenje: 75 : 18 = 4 (ost. 3), spuštamo 6 i stavljamo zarez: 36 : 18 = 2 ⇒ 4,2 (provera: 4,2 · 1,8 = 7,56).','b) Delilac 0,25 ima 2 decimale, pa množimo oba broja sa 100: 9 : 0,25 = 900 : 25 = 36.'],
         answer:'a) 4,2;  b) 36.'
       },
       {
@@ -511,7 +511,7 @@ R({
       {
         title:'Mešoviti izraz sa trećinama (prelazak u razlomke)',
         statement:'Izračunaj: (1 1/3 + 0,5) · 1,2 − 0,7.',
-        steps:['Pošto imamo 1/3, sve pretvaramo u razlomke: 1 1/3 = 4/3; 0,5 = 1/2; 1,2 = 6/5; 0,7 = 7/10.','Zagrada: 4/3 + 1/2 = 8/6 + 3/6 = 11/6.','Množenje: (11/6) · (6/5) = 11/5 = 2,2.','Oduzimanje: 2,2 − 0,7 = 1,5 (= 1 1/2).'],
+        steps:['Zbog 1/3 sve prebacimo u razlomke: 1 1/3 = 4/3;  0,5 = ~5^1/~10_2 = 1/2;  1,2 = ~12^6/~10_5 = 6/5.','Izračunamo zagradu (NZS = 6): 4/3 + 1/2 = (4 · 2)/(3 · 2) + (1 · 3)/(2 · 3) = 8/6 + 3/6 = 11/6.','Množenje sa skraćivanjem (6 i 6 sa 6): 11/~6_1 · ~6^1/5 = 11/5 = 2,2.','Oduzimanje: 2,2 − 0,7 = 1,5 (= 1 1/2).'],
         answer:'1,5 (tj. 1 1/2).'
       },
       {

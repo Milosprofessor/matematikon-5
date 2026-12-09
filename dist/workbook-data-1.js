@@ -451,7 +451,7 @@ R({
       {
         title:'Skraćivanje razlomka sa velikim prostim činiocima',
         statement:'Skrati razlomak 221/299 do neskrativog oblika koristeći Euklidov algoritam.',
-        steps:['299 = 221 · 1 + 78.','221 = 78 · 2 + 65.','78 = 65 · 1 + 13.','65 = 13 · 5 + 0 ⇒ NZD(221, 299) = 13.','Skratimo sa 13: 221 : 13 = 17 i 299 : 13 = 23 ⇒ 17/23.'],
+        steps:['299 = 221 · 1 + 78.','221 = 78 · 2 + 65.','78 = 65 · 1 + 13.','65 = 13 · 5 + 0 ⇒ NZD(221, 299) = 13.','Skratimo brojilac i imenilac sa 13: ~221^17/~299_23 = 17/23.'],
         answer:'17/23.'
       }
     ],
@@ -511,13 +511,13 @@ R({
       {
         title:'Određivanje nepoznatog broja iz NZD i NZS',
         statement:'Za dva prirodna broja je NZD(a, b) = 6, NZS(a, b) = 180, a jedan od brojeva je a = 30. Odredi drugi broj b.',
-        steps:['Primenimo formulu: 6 · 180 = 30 · b.','b = (6 · 180) : 30 = 6 · 6 = 36.','Provera: NZD(30, 36) = 6 i NZS(30, 36) = 180.'],
+        steps:['Primenimo formulu NZD · NZS = a · b: 6 · 180 = 30 · b.','Izrazimo b i skratimo 180 i 30 sa 30: b = (6 · ~180^6)/~30_1 = 6 · 6 = 36.','Provera: NZD(30, 36) = 6 i NZS(30, 36) = 180.'],
         answer:'b = 36.'
       },
       {
         title:'Brzo računanje NZS velikih brojeva pomoću Euklidovog algoritma',
         statement:'Izračunaj NZS(119, 153) bez rastavljanja na proste činioce.',
-        steps:['Euklidovim algoritmom nađemo NZD: 153 = 119·1 + 34; 119 = 34·3 + 17; 34 = 17·2 + 0 ⇒ NZD = 17.','NZS = (119 : 17) · 153 = 7 · 153 = 1 071.'],
+        steps:['Euklidovim algoritmom nađemo NZD: 153 = 119 · 1 + 34; 119 = 34 · 3 + 17; 34 = 17 · 2 + 0 ⇒ NZD = 17.','Zapišemo NZS = (a · b)/NZD i skratimo 119 sa 17: (~119^7 · 153)/~17_1.','Pomnožimo preostale brojeve: 7 · 153 = 1 071.'],
         answer:'NZS(119, 153) = 1 071.'
       }
     ],

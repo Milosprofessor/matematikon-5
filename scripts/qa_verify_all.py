@@ -154,6 +154,9 @@ def check_html_and_css_standards() -> None:
         "vertical-align:middle",
         "p:has(.math-fraction)",
         ".fraction-quotient strong",
+        ".math-cancel",
+        ".math-cancel-old::after",
+        ".math-cancel-new",
     ]:
         if token not in notation_css:
             fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke ({token})")
@@ -287,9 +290,13 @@ function checkPair(pair, label) {
     if (/(?:^|\s)[iu](?=\s|$)|,\s+a\s+\|[A-Z]/.test(plain1)) {
       errs.push(`Latinični veznik/predlog (i/u/a) u ćiriličnoj rečenici: ${label} -> ${plain1}`);
     }
-    const formatted = studio.formatMath(pair[1], label.endsWith('.formula')).replace(/<[^>]+>/g, '');
+    const formattedHtml = studio.formatMath(pair[1], label.endsWith('.formula'));
+    const formatted = formattedHtml.replace(/<[^>]+>/g, '');
     if (/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(?:\([^()]{1,28}\)|\|[A-Z]{2}\||\d{1,4}[a-z]?|[a-zαβγ])\/(?:\([^()]{1,28}\)|\d{1,4}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/.test(formatted)) {
       errs.push(`Neformatiran razlomak sa kosom crtom (/) ostao posle formatMath u: ${label} -> ${formatted}`);
+    }
+    if (/~/.test(formatted)) {
+      errs.push(`Neformatiran token za skraćivanje (~) ostao posle formatMath u: ${label} -> ${formatted}`);
     }
   }
 }
@@ -337,6 +344,7 @@ for (const e of nonTests) {
       checkPair(ex.statement, `${id}.ex[${i}].statement`);
       checkPair(ex.answer, `${id}.ex[${i}].answer`);
       if (!Array.isArray(ex.steps) || ex.steps.length < 2) errs.push(`${id}.ex[${i}]: premalo koraka`);
+      else ex.steps.forEach((st, si) => checkPair(st, `${id}.ex[${i}].steps[${si}]`));
     });
   }
 
@@ -364,14 +372,14 @@ for (const e of nonTests) {
   else totalSlides += slides.length;
 }
 
-// Generate sample PPTX binaries in Cyrillic and Latin (sa ugrađenim PNG ilustracijama)
-const sampleWb = workbooks['oduzimanje-razlomaka'];
+// Generate sample PPTX binaries in Cyrillic and Latin (sa ugrađenim PNG ilustracijama i skraćivanjem)
+const sampleWb = workbooks['deljenje-razlomaka'];
 const samplePng = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64'));
 const sampleOpts = { area: 'razlomci', images: { topic: samplePng, pitfall: samplePng, summary: samplePng } };
 currentScript = 'cyrl';
-const pptCyrl = Buffer.from(studio.buildPptxBytes(sampleWb, 'Одузимање разломака', 'Разломци', sampleOpts)).toString('base64');
+const pptCyrl = Buffer.from(studio.buildPptxBytes(sampleWb, 'Дељење разломака', 'Разломци', sampleOpts)).toString('base64');
 currentScript = 'latn';
-const pptLatn = Buffer.from(studio.buildPptxBytes(sampleWb, 'Oduzimanje razlomaka', 'Razlomci', sampleOpts)).toString('base64');
+const pptLatn = Buffer.from(studio.buildPptxBytes(sampleWb, 'Deljenje razlomaka', 'Razlomci', sampleOpts)).toString('base64');
 
 // Collect all SVGs (Cyrillic + Latin) for strict XML validation in Python
 const svgChecks = [];
@@ -457,7 +465,10 @@ console.log(JSON.stringify({
                         if not png_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
                             fail(f"PPTX ({label}): {name} nije validan PNG")
                     else:
-                        ET.fromstring(zf.read(name))
+                        xml_raw = zf.read(name)
+                        if b"~" in xml_raw and name.startswith("ppt/slides/slide"):
+                            fail(f"PPTX ({label}): sirovi znak ~ ostao u {name}")
+                        ET.fromstring(xml_raw)
         except Exception as exc:
             fail(f"PPTX ({label}) validacija pala: {exc}")
     if not errors:

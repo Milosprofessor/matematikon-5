@@ -80,3 +80,79 @@ li:has(.math-fraction),
   font-size:.65em;
   top:0;
 }
+
+/* Vizuelno precrtavanje pri skraćivanju razlomaka (par 1: crveno, par 2: plavo) */
+.math-cancel{
+  display:inline-flex;
+  align-items:center;
+  gap:.06em;
+  position:relative;
+  vertical-align:baseline;
+  line-height:1;
+}
+.math-cancel-old{
+  position:relative;
+  display:inline-block;
+  padding:0 .1em;
+  opacity:.72;
+}
+.math-cancel-old::after{
+  content:"";
+  position:absolute;
+  left:-.08em;
+  right:-.08em;
+  top:50%;
+  height:2px;
+  border-radius:2px;
+  background:#e11d48;
+  transform:translateY(-50%) rotate(-32deg);
+  pointer-events:none;
+}
+.math-cancel-new{
+  position:relative;
+  font-size:.82em;
+  font-weight:800;
+  line-height:1;
+  color:#be123c;
+  font-style:normal;
+}
+.math-cancel-top .math-cancel-new{
+  top:-.5em;
+}
+.math-cancel-bot .math-cancel-new{
+  bottom:-.42em;
+}
+.math-cancel.pair-2 .math-cancel-old::after{
+  background:#0284c7;
+}
+.math-cancel.pair-2 .math-cancel-new{
+  color:#0369a1;
+}
+html[data-theme="dark"] .math-cancel-old::after{
+  background:#fb7185;
+}
+html[data-theme="dark"] .math-cancel-new{
+  color:#fda4af;
+}
+html[data-theme="dark"] .math-cancel.pair-2 .math-cancel-old::after{
+  background:#38bdf8;
+}
+html[data-theme="dark"] .math-cancel.pair-2 .math-cancel-new{
+  color:#7dd3fc;
+}
+.math-fraction:has(.math-cancel){
+  margin:.22em .18em;
+}
+.math-fraction:has(.math-cancel)>span:first-child{
+  padding:.3em .24em .12em;
+}
+.math-fraction:has(.math-cancel)>span:last-child{
+  padding:.12em .24em .26em;
+}
+p:has(.math-cancel),
+li:has(.math-cancel){
+  line-height:2.5;
+}
+.math-nowrap{
+  white-space:nowrap;
+}

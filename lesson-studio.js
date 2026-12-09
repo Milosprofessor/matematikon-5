@@ -22,9 +22,16 @@ function writeNotebook(state){
 
 const SAFE_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi;
 
-/* Formatira sve matematičke razlomke (brojevne, algebarske i u zagradama) u .math-fraction i bezbedno čuva < i > */
+/* Formatira sve matematičke razlomke (brojevne, algebarske, u zagradama i sa skraćivanjem ~15^1 / ~~8^2) u .math-fraction i bezbedno čuva < i > */
 function fracHtml(num,den){
   return `<span class="math-fraction"><span>${num.trim()}</span><span>${den.trim()}</span></span>`;
+}
+function formatCancelTokens(s){
+  return s.replace(/(~~?)(\d{1,4})([\^_])(\d{1,4})/g,(_,tilde,oldV,pos,newV)=>{
+    const cls='math-cancel '+(pos==='^'?'math-cancel-top':'math-cancel-bot')+(tilde.length===2?' pair-2':'');
+    const tag=pos==='^'?'sup':'sub';
+    return `<span class="${cls}" title="${oldV} → ${newV}"><span class="math-cancel-old">${oldV}</span><${tag} class="math-cancel-new">${newV}</${tag}></span>`;
+  });
 }
 function formatMath(input,isFormula=false){
   const str=String(input||'');
@@ -34,13 +41,19 @@ function formatMath(input,isFormula=false){
     SAFE_TAG_RE.lastIndex=0;
     let s=part.replace(/&(?!(?:lt|gt|amp|quot|nbsp|#\d+);)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     /* 1. (izraz)/(izraz) */
-    s=s.replace(/\(([^()<>]{1,36})\)\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
     /* 2. (izraz)/atom */
-    s=s.replace(/\(([^()<>]{1,42})\)\s*\/\s*(\d{1,4}[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 3. atom/(izraz) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,4}[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
-    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, b/c, a/b, 1/n, n/7, x/12, 3k/5k, |AB|/2, α/2) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,4}[a-z]?|[a-zαβγ])\/(\d{1,4}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
+    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, ~15^1/~~4_1, 3k/5k, |AB|/2, α/2) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zαβγ])\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    /* 5. Spreči prelamanje mešovitog broja (npr. "1 7/8") i zaostale tačke/zareza iza razlomka */
+    const FRAC_RE='<span class="math-fraction"><span>[^<]*<\\/span><span>[^<]*<\\/span><\\/span>';
+    s=s.replace(new RegExp('(^|[\\s(„])(\\d{1,3})\\s+('+FRAC_RE+')([.,;:?!])?','g'),(_,pre,whole,fr,punct)=>`${pre}<span class="math-nowrap">${whole} ${fr}${punct||''}</span>`);
+    s=s.replace(new RegExp('('+FRAC_RE+')([.,;:?!])(?!<\\/span>)','g'),'<span class="math-nowrap">$1$2</span>');
+    /* 6. Vizuelno precrtavanje pri skraćivanju (~15^1, ~4_1, ~~8^2, ~~4_1) */
+    s=formatCancelTokens(s);
     if(isFormula){
       s=s.replace(/\s{2,}\|\s{2,}/g,'<span class="formula-sep" aria-hidden="true"></span>');
       s=s.replace(/\(([a-z]\s*≠\s*0(?:,\s*[a-z]\s*≠\s*0)*)\)/g,'<span class="formula-cond">($1)</span>');
@@ -52,6 +65,8 @@ function formatMath(input,isFormula=false){
 
 function stripHtml(html){
   return String(html||'')
+    .replace(/<span class="math-cancel[^>]*><span class="math-cancel-old">([^<]+)<\/span><(?:sup|sub) class="math-cancel-new">([^<]+)<\/(?:sup|sub)><\/span>/g,'$1→$2')
+    .replace(/~~?(\d{1,4})[\^_](\d{1,4})/g,'$1→$2')
     .replace(/<span class="math-fraction"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2')
     .replace(/<br\s*\/?>/gi,'\n')
     .replace(/<\/(?:p|li|div|h[1-6])>/gi,'\n')

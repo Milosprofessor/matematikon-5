@@ -615,13 +615,13 @@ R({
       {
         title:'Tipičan zadatak sa jednačinom i skupom rešenja',
         statement:'Reši jednačinu 5 · (x − 6) + 14 = 49, a zatim odredi skup rešenja nejednačine 3 · y + 2 < 17 u skupu N.',
-        steps:['5 · (x − 6) = 49 − 14 = 35 ⇒ x − 6 = 7 ⇒ x = 13.','3 · y < 15 ⇒ y < 5 ⇒ u skupu N: S = {1, 2, 3, 4}.'],
+        steps:['Jednačina — odvojimo nepoznati sabirak: 5 · (x − 6) = 49 − 14 = 35.','Podelimo sa 5, pa saberemo sa 6: x − 6 = 35 : 5 = 7 ⇒ x = 7 + 6 = 13.','Nejednačina: 3 · y < 17 − 2 ⇒ 3 · y < 15 ⇒ y < 15 : 3 ⇒ y < 5.','U skupu prirodnih brojeva N rešenja su: S = {1, 2, 3, 4}.'],
         answer:'x = 13;  S = {1, 2, 3, 4}.'
       },
       {
         title:'Tipičan zadatak sa Venovim dijagramom',
         statement:'U odeljenju od 26 učenika 16 trenira plivanje, 13 tenis, a 6 oba sporta. Koliko učenika ne trenira nijedan od ta dva sporta?',
-        steps:['Bar jedan sport: 16 + 13 − 6 = 23 učenika.','Nijedan: 26 − 23 = 3 učenika.'],
+        steps:['Samo plivanje: 16 − 6 = 10; samo tenis: 13 − 6 = 7 učenika.','Bar jedan sport (unija): 10 + 6 + 7 = 23 (ili po formuli: 16 + 13 − 6 = 23).','Nijedan sport: 26 − 23 = 3 učenika.'],
         answer:'3 učenika.'
       }
     ],
@@ -648,7 +648,7 @@ R({
       {
         title:'Kombinovani zadatak iz deljivosti i NZD/NZS',
         statement:'Odredi NZD i NZS brojeva 36, 48 i 60, a zatim skrati razlomak 48/60 do neskrativog oblika.',
-        steps:['36 = 2² · 3²;  48 = 2⁴ · 3;  60 = 2² · 3 · 5.','NZD = 2² · 3 = 12;  NZS = 2⁴ · 3² · 5 = 720.','48/60 = (48:12)/(60:12) = 4/5.'],
+        steps:['Rastavimo na proste činioce: 36 = 2² · 3²;  48 = 2⁴ · 3;  60 = 2² · 3 · 5.','NZD = 2² · 3 = 12 (zajednički sa manjim izložiocima);  NZS = 2⁴ · 3² · 5 = 720.','Skratimo razlomak 48/60 sa NZD(48, 60) = 12: ~48^4/~60_5 = 4/5.'],
         answer:'NZD = 12, NZS = 720;  48/60 = 4/5.'
       },
       {
@@ -681,7 +681,7 @@ R({
       {
         title:'Kompletan brojevni izraz za 3. pismeni',
         statement:'Izračunaj: (3 1/4 − 1,75) : 5/6 + 0,4 · 2 1/2.',
-        steps:['3 1/4 = 3,25 ⇒ 3,25 − 1,75 = 1,5 = 3/2.','Deljenje: (3/2) : (5/6) = (3/2) · (6/5) = 9/5 = 1,8.','Množenje: 0,4 · 2,5 = 1.','Zbir: 1,8 + 1 = 2,8 (= 2 4/5).'],
+        steps:['Prvo zagrada: 3 1/4 = 3,25 ⇒ 3,25 − 1,75 = 1,5 = ~15^3/~10_2 = 3/2.','Deljenje (okrećemo drugi i skraćujemo 6 i 2 sa 2): 3/2 : 5/6 = 3/~2_1 · ~6^3/5 = (3 · 3)/(1 · 5) = 9/5 = 1,8.','Množenje (2 1/2 = 2,5): 0,4 · 2,5 = 1.','Na kraju sabiramo: 1,8 + 1 = 2,8 (= 2 ~8^4/~10_5 = 2 4/5).'],
         answer:'2,8 (tj. 2 4/5).'
       },
       {
@@ -714,7 +714,7 @@ R({
       {
         title:'Zadatak sa uglovima i simetralom za 4. pismeni',
         statement:'Dva suplementna ugla α i β imaju osobinu da je α = 63° 24′. Izračunaj β, a zatim ugao koji simetrala ugla β gradi sa njegovim krakom.',
-        steps:['β = 179° 60′ − 63° 24′ = 116° 36′.','Simetrala deli β na pola: 116° 36′ : 2 = 58° 18′.'],
+        steps:['Suplementni uglovi u zbiru daju 180°, pa pozajmimo 1° (= 60′): 180° = 179° 60′.','Oduzmemo: β = 179° 60′ − 63° 24′ = (179 − 63)° (60 − 24)′ = 116° 36′.','Simetrala deli ugao β na dva jednaka dela: 116° 36′ : 2 = 58° 18′.'],
         answer:'β = 116° 36′; polovina je 58° 18′.'
       },
       {
