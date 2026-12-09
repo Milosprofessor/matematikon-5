@@ -2305,3 +2305,538 @@ html[data-theme="dark"] .nb-final-ans {
     font-size: 0.84rem;
   }
 }
+
+/* ==========================================================================
+   PRAVI ŠKOLSKI PISMENI TEST ZA SVESKU (45 min · 100 poena · Ocena 1–5)
+   ========================================================================== */
+.exam-print-sheet-head {
+  display: none;
+}
+
+.jump-pill.exam-pill {
+  background: linear-gradient(135deg, #5b32d6, #7c4dff);
+  color: #ffffff;
+  border-color: #5b32d6;
+}
+
+.jump-pill.exam-pill:hover {
+  background: linear-gradient(135deg, #4b23c2, #6b3ef0);
+  color: #ffffff;
+}
+
+.exam-studio-section {
+  background: linear-gradient(180deg, #f6f3ff 0%, #fbfaff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.exam-head {
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.exam-head > div {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.exam-head h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.exam-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.exam-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dbd2f5;
+  color: #2c2352;
+  font-size: 0.85rem;
+}
+
+.exam-advice {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #f4d67c;
+  color: #543d07;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.exam-timer-box {
+  min-width: 256px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #17142e;
+  color: #ffffff;
+  border: 1px solid #352d63;
+  box-shadow: 0 14px 32px rgba(23, 20, 46, 0.16);
+  flex-shrink: 0;
+}
+
+.exam-timer-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #c8beee;
+}
+
+.exam-timer-clock {
+  font-size: 2.35rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #d7ff64;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.exam-timer-clock.warn {
+  color: #fbbf24;
+}
+
+.exam-timer-clock.expired {
+  color: #fb7185;
+}
+
+.exam-timer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.exam-timer-actions .ppt-action-btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.exam-timer-box .ppt-action-btn:not(.primary) {
+  background: #27224b;
+  color: #f3efff;
+  border-color: #463c7c;
+}
+
+.exam-timer-box .ppt-action-btn:not(.primary):hover {
+  background: #332c60;
+}
+
+.exam-print-btn {
+  flex: 0 0 auto !important;
+  width: 100%;
+  font-size: 0.84rem;
+}
+
+.exam-score-panel {
+  margin: 22px 0 24px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #dad2f3;
+  box-shadow: 0 10px 26px rgba(23, 20, 46, 0.06);
+}
+
+.exam-score-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.exam-score-kicker {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #5b32d6;
+  margin-bottom: 3px;
+}
+
+.exam-score-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exam-score-main strong {
+  font-size: 1.5rem;
+  color: #17142e;
+}
+
+.exam-graded-count {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #5e567d;
+}
+
+.exam-grade-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  background: #f1ecff;
+  color: #3f2296;
+  border: 1px solid #d5c7fb;
+}
+
+.exam-grade-pill.g5 { background: #dcfce7; color: #166534; border-color: #86efac; }
+.exam-grade-pill.g4 { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+.exam-grade-pill.g3 { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+.exam-grade-pill.g2 { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.exam-grade-pill.g1 { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+
+.exam-score-msg {
+  margin: 11px 0 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #352e55;
+}
+
+.exam-grade-scale {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam-grade-scale span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: #f6f4fc;
+  border: 1px solid #e2daf7;
+  color: #423a63;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.exam-grade-scale span b {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #e3dbf9;
+  color: #2f1b75;
+  font-size: 0.8rem;
+}
+
+.exam-grade-scale span.active {
+  background: #5b32d6;
+  border-color: #5b32d6;
+  color: #ffffff;
+}
+
+.exam-grade-scale span.active b {
+  background: #d7ff64;
+  color: #17142e;
+}
+
+.exam-reset-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #d7cdee;
+  background: #ffffff;
+  color: #4d3d85;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exam-reset-btn:hover {
+  background: #f4efff;
+}
+
+.exam-task-list {
+  display: grid;
+  gap: 16px;
+}
+
+.exam-topic-tag {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #5b517f;
+}
+
+.exam-points-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ede7ff;
+  border: 1px solid #cbbaf8;
+  color: #4620b8;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.exam-task-prompt {
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.exam-rubric-box {
+  margin: 12px 0 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f1ecff;
+  border: 1px solid #d5c7f9;
+  color: #2d1e66;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.exam-self-grade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #dcd4f1;
+}
+
+.exam-self-grade > span {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #433a68;
+}
+
+.exam-grade-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exam-gbtn {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #d7cef0;
+  background: #ffffff;
+  color: #292246;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.exam-gbtn.zero:hover, .exam-gbtn.zero.active { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+.exam-gbtn.half:hover, .exam-gbtn.half.active { background: #fef3c7; border-color: #d97706; color: #92400e; }
+.exam-gbtn.full:hover, .exam-gbtn.full.active { background: #dcfce7; border-color: #16a34a; color: #166534; }
+
+.exam-task-card.graded-full { border-color: #86efac; }
+.exam-task-card.graded-half { border-color: #fcd34d; }
+.exam-task-card.graded-zero { border-color: #fda4af; }
+
+/* Tamna tema — Pismeni test za svesku */
+html[data-theme="dark"] .exam-studio-section {
+  background: linear-gradient(180deg, #131129 0%, #0f0d22 100%);
+}
+
+html[data-theme="dark"] .exam-meta-chip {
+  background: #1d193d;
+  border-color: #383066;
+  color: #e3ddf8;
+}
+
+html[data-theme="dark"] .exam-advice {
+  background: #2b2310;
+  border-color: #6b541b;
+  color: #fde68a;
+}
+
+html[data-theme="dark"] .exam-timer-box {
+  background: #1a1638;
+  border-color: #463c7e;
+}
+
+html[data-theme="dark"] .exam-score-panel {
+  background: #181432;
+  border-color: #342c61;
+}
+
+html[data-theme="dark"] .exam-score-kicker { color: #b9a4ff; }
+html[data-theme="dark"] .exam-score-main strong { color: #f6f4ff; }
+html[data-theme="dark"] .exam-graded-count { color: #c4bbe4; }
+html[data-theme="dark"] .exam-score-msg { color: #dad3f4; }
+
+html[data-theme="dark"] .exam-grade-pill {
+  background: #282150;
+  color: #e4dcff;
+  border-color: #4e4194;
+}
+html[data-theme="dark"] .exam-grade-pill.g5 { background: #143624; color: #86efac; border-color: #22c55e; }
+html[data-theme="dark"] .exam-grade-pill.g4 { background: #112d42; color: #7dd3fc; border-color: #38bdf8; }
+html[data-theme="dark"] .exam-grade-pill.g3 { background: #362c0f; color: #fde047; border-color: #eab308; }
+html[data-theme="dark"] .exam-grade-pill.g2 { background: #3c2110; color: #fdba74; border-color: #f97316; }
+html[data-theme="dark"] .exam-grade-pill.g1 { background: #3d1522; color: #fda4af; border-color: #f43f5e; }
+
+html[data-theme="dark"] .exam-grade-scale span {
+  background: #221d45;
+  border-color: #3a316d;
+  color: #d7cff2;
+}
+
+html[data-theme="dark"] .exam-grade-scale span b {
+  background: #352c68;
+  color: #f3efff;
+}
+
+html[data-theme="dark"] .exam-grade-scale span.active {
+  background: #6d46eb;
+  border-color: #8c6eff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .exam-grade-scale span.active b {
+  background: #d7ff64;
+  color: #141129;
+}
+
+html[data-theme="dark"] .exam-reset-btn {
+  background: #241e4a;
+  border-color: #4a3f84;
+  color: #e2dbff;
+}
+
+html[data-theme="dark"] .exam-topic-tag { color: #b9afd9; }
+
+html[data-theme="dark"] .exam-points-badge {
+  background: #2b235a;
+  border-color: #5546a1;
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .exam-rubric-box {
+  background: #251f4d;
+  border-color: #4b3f8c;
+  color: #e6e0ff;
+}
+
+html[data-theme="dark"] .exam-self-grade {
+  border-top-color: #332b5e;
+}
+
+html[data-theme="dark"] .exam-self-grade > span {
+  color: #cfc7ec;
+}
+
+html[data-theme="dark"] .exam-gbtn {
+  background: #211c42;
+  border-color: #413777;
+  color: #e9e4fc;
+}
+
+html[data-theme="dark"] .exam-gbtn.zero:hover,
+html[data-theme="dark"] .exam-gbtn.zero.active { background: #461727; border-color: #fb7185; color: #fecdd3; }
+html[data-theme="dark"] .exam-gbtn.half:hover,
+html[data-theme="dark"] .exam-gbtn.half.active { background: #45300d; border-color: #fbbf24; color: #fde68a; }
+html[data-theme="dark"] .exam-gbtn.full:hover,
+html[data-theme="dark"] .exam-gbtn.full.active { background: #133b25; border-color: #4ade80; color: #bbf7d0; }
+
+/* Mobilni prikaz (<= 760px) — Pismeni test */
+@media (max-width: 760px) {
+  .exam-timer-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .exam-score-panel {
+    padding: 15px;
+  }
+
+  .exam-reset-btn {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .exam-self-grade {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-grade-btns {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Štampa čistog lista za pismeni test (@media print) */
+@media print {
+  .site-header,
+  .site-footer,
+  .lesson-nav,
+  .lesson-jump-bar,
+  .exam-timer-box,
+  .exam-score-panel,
+  .nb-task-actions,
+  .nb-panel,
+  .exam-self-grade,
+  .final-test {
+    display: none !important;
+  }
+
+  .exam-print-sheet-head {
+    display: block;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #111;
+    color: #111;
+  }
+
+  .exam-print-sheet-head strong {
+    display: block;
+    font-size: 16pt;
+    margin-bottom: 8px;
+  }
+
+  .exam-print-sheet-head div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 10.5pt;
+  }
+
+  .exam-studio-section {
+    background: #ffffff !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .exam-task-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+    background: #ffffff !important;
+    color: #111 !important;
+    margin-bottom: 12px;
+  }
+}

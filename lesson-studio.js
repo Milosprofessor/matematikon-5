@@ -1,7 +1,9 @@
 (function(){
 const NOTEBOOK_KEY='matematikon-notebook-v1';
+const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set();
+let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null;
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
@@ -18,6 +20,34 @@ function readNotebook(){
 function writeNotebook(state){
   try{localStorage.setItem(NOTEBOOK_KEY,JSON.stringify(state))}catch(e){}
   return state;
+}
+function readExamState(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(EXAM_KEY));
+    if(!raw||typeof raw!=='object')return{scores:{}};
+    raw.scores=raw.scores||{};
+    return raw;
+  }catch(e){return{scores:{}}}
+}
+function writeExamState(state){
+  try{localStorage.setItem(EXAM_KEY,JSON.stringify(state))}catch(e){}
+  return state;
+}
+function stopExamTimer(){
+  if(examTimerId){clearInterval(examTimerId);examTimerId=null}
+  examTimerRunning=false;
+}
+function formatExamClock(sec){
+  const s=Math.max(0,Math.floor(sec));
+  const m=Math.floor(s/60),r=s%60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+function gradeForPoints(pts){
+  if(pts>=85)return{num:5,cls:'g5',label:tx('Odličan (5)','Одличан (5)'),msg:tx('Odličan rezultat! Spreman si za pravi školski pismeni zadatak za čistu peticu.','Одличан резултат! Спреман си за прави школски писмени задатак за чисту петицу.')};
+  if(pts>=70)return{num:4,cls:'g4',label:tx('Vrlo dobar (4)','Врло добар (4)'),msg:tx('Vrlo dobar rad! Pregledaj postupke na zadacima gde si izgubio poene i lako stižeš do petice.','Врло добар рад! Прегледај поступке на задацима где си изгубио поене и лако стижеш до петице.')};
+  if(pts>=55)return{num:3,cls:'g3',label:tx('Dobar (3)','Добар (3)'),msg:tx('Solidna osnova! Ponovi srednje i složenije zadatke iz oblasti gde su bile greške.','Солидна основа! Понови средње и сложеније задатке из области где су биле грешке.')};
+  if(pts>=40)return{num:2,cls:'g2',label:tx('Dovoljan (2)','Довољан (2)'),msg:tx('Još malo vežbe je potrebno — prođi detaljno rešene primere u lekcijama pa uradi test ponovo.','Још мало вежбе је потребно — прођи детаљно решене примере у лекцијама па уради тест поново.')};
+  return{num:1,cls:'g1',label:tx('Nedovoljan (1)','Недовољан (1)'),msg:tx('Ne brini — pogledaj korak-po-korak rešenja ispod, obnovi osnovne lekcije i pokušaj ponovo za dan-dva.','Не брини — погледај корак-по-корак решења испод, обнови основне лекције и покушај поново за дан-два.')};
 }
 
 const SAFE_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi;
@@ -725,12 +755,262 @@ function renderSlideHtml(slide,idx,total,ctx){
   `;
 }
 
+function renderWrittenExam(id,exam,container){
+  const tasks=exam.tasks||[];
+  const totalPts=tasks.reduce((acc,t)=>acc+(Number(t.points)||0),0)||100;
+  if(examTimerForId!==id){
+    stopExamTimer();
+    examSecondsLeft=(exam.durationMin||45)*60;
+    examTimerForId=id;
+  }
+  const exState=readExamState();
+  const scoresMap=exState.scores[id]||{};
+
+  function calcSummary(){
+    let earned=0,graded=0;
+    tasks.forEach((t,i)=>{
+      const val=scoresMap[String(i)];
+      if(val==='full'){earned+=t.points;graded++}
+      else if(val==='half'){earned+=Math.round(t.points/2);graded++}
+      else if(val==='zero'){graded++}
+    });
+    return{earned,graded,pct:totalPts?Math.round(earned/totalPts*100):0,grade:gradeForPoints(earned)};
+  }
+
+  const sum=calcSummary();
+  const jumpBar=activeStage?.querySelector('#lesson-jump-bar');
+  if(jumpBar){
+    jumpBar.innerHTML=`
+      <a href="#test-pismeni-sveska" class="jump-pill exam-pill">📝 ${tx('Pismeni test za svesku (45 min · 100p)','Писмени тест за свеску (45 мин · 100п)')}</a>
+      <a href="#${id}" class="jump-pill">✓ ${tx('Brza provera (kviz)','Брза провера (квиз)')}</a>
+    `;
+  }
+
+  function scorePanelInner(s){
+    const tiers=[
+      {n:1,range:'0–39'},{n:2,range:'40–54'},{n:3,range:'55–69'},{n:4,range:'70–84'},{n:5,range:'85–100'}
+    ];
+    return `
+      <div class="exam-score-top">
+        <div>
+          <span class="exam-score-kicker">${tx('SAMOPROVERA PISMENOG TESTA','САМОПРОВЕРА ПИСМЕНОГ ТЕСТА')}</span>
+          <div class="exam-score-main">
+            <strong>${s.earned} / ${totalPts} ${tx('poena','поена')}</strong>
+            <span class="exam-graded-count">(${tx('ocenjeno','оцењено')} ${s.graded}/${tasks.length})</span>
+          </div>
+        </div>
+        <div class="exam-grade-pill ${s.graded?s.grade.cls:'pending'}">
+          ${s.graded?`${tx('Ocena','Оцена')}: <b>${s.grade.label}</b>`:tx('Čeka tvoju ocenu','Чека твоју оцену')}
+        </div>
+      </div>
+      <div class="notebook-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i></div>
+      <p class="exam-score-msg">${s.graded?s.grade.msg:tx('Reši svih 6 zadataka u svesci za 45 minuta bez gledanja rešenja, pa zatim otvori postupak i oceni svaki zadatak.','Реши свих 6 задатака у свесци за 45 минута без гледања решења, па затим отвори поступак и оцени сваки задатак.')}</p>
+      <div class="exam-grade-scale" aria-label="${tx('Skala ocenjivanja','Скала оцењивања')}">
+        ${tiers.map(tr=>`<span class="${s.graded&&s.grade.num===tr.n?'active':''}">${tr.range} <b>${tr.n}</b></span>`).join('')}
+        ${s.graded?`<button type="button" class="exam-reset-btn" data-exam-reset>↺ ${tx('Poništi bodove','Поништи бодове')}</button>`:''}
+      </div>
+    `;
+  }
+
+  container.innerHTML=`
+    <section id="test-pismeni-sveska" class="studio-section exam-studio-section" aria-label="${tx('Pismeni test za rad u svesci','Писмени тест за рад у свесци')}">
+      <div class="wrap">
+        <div class="exam-print-sheet-head">
+          <strong>MatematikON 5 — ${pick(exam.title)}</strong>
+          <div><span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span><span>${tx('Odeljenje: ______','Одељење: ______')}</span><span>${tx('Datum: ____________','Датум: ____________')}</span><span>${tx('Poeni: ____ / 100','Поени: ____ / 100')}</span></div>
+        </div>
+        <div class="studio-head exam-head">
+          <div>
+            <p class="eyebrow">${tx('PRAVI ŠKOLSKI PISMENI TEST · 45 MINUTA · 100 POENA','ПРАВИ ШКОЛСКИ ПИСМЕНИ ТЕСТ · 45 МИНУТА · 100 ПОЕНА')}</p>
+            <h1>${pick(exam.title)}</h1>
+            <p class="studio-intro">${pick(exam.subtitle)}</p>
+            <div class="exam-meta-chips">
+              <span class="exam-meta-chip">✏️ <b>${tx('Pribor:','Прибор:')}</b> ${pick(exam.tools)}</span>
+              <span class="exam-meta-chip">📋 <b>${tx('Struktura:','Структура:')}</b> 6 ${tx('višedelovnih zadataka (Osnovni → Srednji → Napredni)','вишеделовних задатака (Основни → Средњи → Напредни)')}</span>
+            </div>
+            <p class="exam-advice">💡 ${pick(exam.advice)}</p>
+          </div>
+          <aside class="exam-timer-box" aria-label="${tx('Tajmer za pismeni test','Тајмер за писмени тест')}">
+            <span class="exam-timer-label">⏱ ${tx('Simulacija časa (45 min)','Симулација часа (45 мин)')}</span>
+            <strong class="exam-timer-clock ${examSecondsLeft===0?'expired':examSecondsLeft<=600?'warn':''}" data-exam-clock>${formatExamClock(examSecondsLeft)}</strong>
+            <div class="exam-timer-actions">
+              <button type="button" class="ppt-action-btn primary" data-exam-timer-toggle>${examTimerRunning?'⏸ '+tx('Pauza','Пауза'):'▶ '+tx('Pokreni','Покрени')}</button>
+              <button type="button" class="ppt-action-btn" data-exam-timer-reset>↺ ${tx('Reset','Ресет')}</button>
+            </div>
+            <button type="button" class="ppt-action-btn exam-print-btn" data-exam-print>🖨 ${tx('Odštampaj list za test','Одштампај лист за тест')}</button>
+          </aside>
+        </div>
+
+        <div class="exam-score-panel" data-exam-score-panel>
+          ${scorePanelInner(sum)}
+        </div>
+
+        <div class="exam-task-list">
+          ${tasks.map((task,idx)=>{
+            const info=levelInfo(task.level);
+            const hintOpen=openHints.has(idx);
+            const solOpen=openSols.has(idx);
+            const mark=scoresMap[String(idx)]||'';
+            const halfPts=Math.round(task.points/2);
+            return `
+              <article class="nb-task-card exam-task-card ${info.cls} ${mark?'graded-'+mark:''}" data-exam-task="${idx}">
+                <div class="nb-task-top">
+                  <div class="nb-task-meta">
+                    <span class="nb-task-num">${tx('Zadatak','Задатак')} ${idx+1}</span>
+                    <span class="nb-level-badge ${info.cls}">${info.icon} ${info.label}</span>
+                    <span class="exam-topic-tag">${pick(task.topic)}</span>
+                  </div>
+                  <span class="exam-points-badge">${task.points} ${tx('poena','поена')}</span>
+                </div>
+                <p class="nb-task-prompt exam-task-prompt">${formatMath(pick(task.prompt))}</p>
+                <div class="nb-task-actions">
+                  <button type="button" class="nb-btn hint-btn" data-nb-hint="${idx}" aria-expanded="${hintOpen}">💡 ${tx('Pomoć (nagoveštaj)','Помоћ (наговештај)')}</button>
+                  <button type="button" class="nb-btn sol-btn" data-nb-sol="${idx}" aria-expanded="${solOpen}">${solOpen?tx('✕ Sakrij postupak i bodovanje','✕ Сакриј поступак и бодовање'):tx('✓ Prikaži ceo postupak i bodovanje','✓ Прикажи цео поступак и бодовање')}</button>
+                </div>
+                <div class="nb-panel nb-hint-panel" data-nb-hint-panel="${idx}" ${hintOpen?'':'hidden'}>
+                  <strong>💡 ${tx('Nagoveštaj:','Наговештај:')}</strong>
+                  <p>${formatMath(pick(task.hint))}</p>
+                </div>
+                <div class="nb-panel nb-sol-panel" data-nb-sol-panel="${idx}" ${solOpen?'':'hidden'}>
+                  <strong>✍️ ${tx('Kompletan postupak u svesci:','Комплетан поступак у свесци:')}</strong>
+                  <ol>${(task.steps||[]).map(st=>`<li>${formatMath(pick(st))}</li>`).join('')}</ol>
+                  <p class="exam-rubric-box"><b>📋 ${tx('Bodovanje:','Бодовање:')}</b> ${formatMath(pick(task.rubric))}</p>
+                  <p class="nb-final-ans"><b>${tx('Tačan odgovor:','Тачан одговор:')}</b> ${formatMath(pick(task.answer))}</p>
+                </div>
+                <div class="exam-self-grade" role="group" aria-label="${tx('Oceni svoj rad na zadatku','Оцени свој рад на задатку')} ${idx+1}">
+                  <span>${tx('Oceni svoj rad u svesci:','Оцени свој рад у свесци:')}</span>
+                  <div class="exam-grade-btns">
+                    <button type="button" class="exam-gbtn zero ${mark==='zero'?'active':''}" data-exam-mark="${idx}:zero" aria-pressed="${mark==='zero'}">✗ ${tx('Netačno','Нетачно')} (0${tx('p','п')})</button>
+                    <button type="button" class="exam-gbtn half ${mark==='half'?'active':''}" data-exam-mark="${idx}:half" aria-pressed="${mark==='half'}">◐ ${tx('Delimično','Делимично')} (${halfPts}${tx('p','п')})</button>
+                    <button type="button" class="exam-gbtn full ${mark==='full'?'active':''}" data-exam-mark="${idx}:full" aria-pressed="${mark==='full'}">✓ ${tx('Tačno','Тачно')} (${task.points}${tx('p','п')})</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+
+  /* Timer controls (ažurira sat NA MESTU bez re-rendera) */
+  const clockEl=container.querySelector('[data-exam-clock]');
+  const toggleBtn=container.querySelector('[data-exam-timer-toggle]');
+  function updateClockUi(){
+    if(clockEl){
+      clockEl.textContent=formatExamClock(examSecondsLeft);
+      clockEl.classList.toggle('warn',examSecondsLeft>0&&examSecondsLeft<=600);
+      clockEl.classList.toggle('expired',examSecondsLeft===0);
+    }
+    if(toggleBtn){
+      toggleBtn.textContent=examTimerRunning?'⏸ '+tx('Pauza','Пауза'):'▶ '+tx('Pokreni','Покрени');
+    }
+  }
+  toggleBtn?.addEventListener('click',()=>{
+    if(examTimerRunning){
+      stopExamTimer();
+      updateClockUi();
+      return;
+    }
+    if(examSecondsLeft<=0)examSecondsLeft=(exam.durationMin||45)*60;
+    examTimerRunning=true;
+    updateClockUi();
+    examTimerId=setInterval(()=>{
+      if(examSecondsLeft>0){
+        examSecondsLeft--;
+        updateClockUi();
+      }
+      if(examSecondsLeft<=0){
+        stopExamTimer();
+        updateClockUi();
+      }
+    },1000);
+  });
+  container.querySelector('[data-exam-timer-reset]')?.addEventListener('click',()=>{
+    stopExamTimer();
+    examSecondsLeft=(exam.durationMin||45)*60;
+    updateClockUi();
+  });
+  container.querySelector('[data-exam-print]')?.addEventListener('click',()=>{window.print()});
+
+  /* In-place score panel & self-grading updates (čuva otvorena rešenja i aktivni tajmer!) */
+  const scorePanel=container.querySelector('[data-exam-score-panel]');
+  function refreshScoreUi(){
+    if(!scorePanel)return;
+    scorePanel.innerHTML=scorePanelInner(calcSummary());
+    scorePanel.querySelector('[data-exam-reset]')?.addEventListener('click',()=>{
+      const st=readExamState();
+      delete st.scores[id];
+      writeExamState(st);
+      Object.keys(scoresMap).forEach(k=>delete scoresMap[k]);
+      container.querySelectorAll('.exam-task-card').forEach(card=>{
+        card.classList.remove('graded-zero','graded-half','graded-full');
+        card.querySelectorAll('.exam-gbtn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
+      });
+      refreshScoreUi();
+    });
+  }
+  refreshScoreUi();
+
+  container.querySelectorAll('[data-exam-mark]').forEach(btn=>btn.addEventListener('click',()=>{
+    const [idxStr,val]=btn.dataset.examMark.split(':');
+    const st=readExamState();
+    st.scores[id]=st.scores[id]||{};
+    if(scoresMap[idxStr]===val){
+      delete scoresMap[idxStr];
+      delete st.scores[id][idxStr];
+    }else{
+      scoresMap[idxStr]=val;
+      st.scores[id][idxStr]=val;
+    }
+    writeExamState(st);
+    const card=container.querySelector(`[data-exam-task="${idxStr}"]`);
+    if(card){
+      const cur=scoresMap[idxStr]||'';
+      card.classList.remove('graded-zero','graded-half','graded-full');
+      if(cur)card.classList.add('graded-'+cur);
+      card.querySelectorAll('.exam-gbtn').forEach(b=>{
+        const isAct=b.dataset.examMark===`${idxStr}:${cur}`;
+        b.classList.toggle('active',isAct);
+        b.setAttribute('aria-pressed',String(isAct));
+      });
+    }
+    refreshScoreUi();
+  }));
+
+  container.querySelectorAll('[data-nb-hint]').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.nbHint);
+    const panel=container.querySelector(`[data-nb-hint-panel="${idx}"]`);
+    if(!panel)return;
+    const open=panel.hidden;
+    panel.hidden=!open;
+    if(open)openHints.add(idx);else openHints.delete(idx);
+    btn.setAttribute('aria-expanded',String(open));
+  }));
+  container.querySelectorAll('[data-nb-sol]').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.nbSol);
+    const panel=container.querySelector(`[data-nb-sol-panel="${idx}"]`);
+    if(!panel)return;
+    const open=panel.hidden;
+    panel.hidden=!open;
+    if(open)openSols.add(idx);else openSols.delete(idx);
+    btn.setAttribute('aria-expanded',String(open));
+    btn.textContent=open?tx('✕ Sakrij postupak i bodovanje','✕ Сакриј поступак и бодовање'):tx('✓ Prikaži ceo postupak i bodovanje','✓ Прикажи цео поступак и бодовање');
+  }));
+}
+
 function render(){
   if(!activeEntry||!activeStage)return;
   const id=activeEntry.item[0];
-  const data=window.MatematikONWorkbooks?.[id];
   const container=activeStage.querySelector('#lesson-studio-root');
-  if(!data||!container)return;
+  if(!container)return;
+  if(activeEntry.item[3]==='test'){
+    const exam=window.MatematikONWrittenExams?.[id];
+    if(exam)renderWrittenExam(id,exam,container);
+    return;
+  }
+  const data=window.MatematikONWorkbooks?.[id];
+  if(!data)return;
 
   const lessonTitle=pick(activeEntry.item[2]);
   const areaObj=activeEntry.area&&window.MatematikONCatalog?.areas?.[activeEntry.area];
@@ -1016,10 +1296,15 @@ function render(){
 function mount(entry,stage){
   activeEntry=entry;
   activeStage=stage;
-  if(!entry||!stage||entry.item[3]==='test')return;
+  if(!entry||!stage)return;
   const id=entry.item[0];
-  if(!window.MatematikONWorkbooks?.[id])return;
-  if(mountedId!==id){currentSlide=0;activeFilter='all';openHints=new Set();openSols=new Set();mountedId=id}
+  const isTest=entry.item[3]==='test';
+  if(isTest){
+    if(!window.MatematikONWrittenExams?.[id])return;
+  }else if(!window.MatematikONWorkbooks?.[id]){
+    return;
+  }
+  if(mountedId!==id){stopExamTimer();currentSlide=0;activeFilter='all';openHints=new Set();openSols=new Set();mountedId=id}
 
   const lessonEl=stage.querySelector(`#${CSS.escape(id)}`);
   if(!lessonEl)return;
@@ -1028,14 +1313,14 @@ function mount(entry,stage){
     const navBar=document.createElement('nav');
     navBar.id='lesson-jump-bar';
     navBar.className='lesson-jump-bar wrap';
-    navBar.setAttribute('aria-label','Брза навигација кроз делове лекције');
+    navBar.setAttribute('aria-label',isTest?'Брза навигација кроз делове теста':'Брза навигација кроз делове лекције');
     lessonEl.insertAdjacentElement('beforebegin',navBar);
   }
 
   if(!stage.querySelector('#lesson-studio-root')){
     const root=document.createElement('div');
     root.id='lesson-studio-root';
-    lessonEl.insertAdjacentElement('afterend',root);
+    lessonEl.insertAdjacentElement(isTest?'beforebegin':'afterend',root);
   }
 
   if(!fsBound){
@@ -1073,5 +1358,5 @@ function mount(entry,stage){
   render();
 }
 
-window.MatematikONLessonStudio={mount,render,buildSlidesData,buildPptxBytes,svgToPngBytes,formatMath,NOTEBOOK_KEY};
+window.MatematikONLessonStudio={mount,render,buildSlidesData,buildPptxBytes,svgToPngBytes,formatMath,gradeForPoints,NOTEBOOK_KEY,EXAM_KEY};
 })();

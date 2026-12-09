@@ -99,6 +99,7 @@ def check_html_and_css_standards() -> None:
         "workbook-data-1.js",
         "workbook-data-2.js",
         "workbook-data-3.js",
+        "written-exams-data.js",
         "lesson-visuals.js",
         "lesson-studio.js",
     ]:
@@ -132,6 +133,12 @@ def check_html_and_css_standards() -> None:
         ".ppt-fs-exit-btn",
         ".worked-card",
         ".nb-task-card",
+        ".exam-studio-section",
+        ".exam-timer-box",
+        ".exam-score-panel",
+        'html[data-theme="dark"] .exam-studio-section',
+        'html[data-theme="dark"] .exam-score-panel',
+        "@media print",
         'html[data-theme="dark"] .ppt-window',
         'html[data-theme="dark"] .ppt-slide',
         'html[data-theme="dark"] .worked-card',
@@ -249,11 +256,12 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Visuals + route catalog
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','lesson-visuals.js','lesson-studio.js','route-loader.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + route catalog
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','route-loader.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
+const writtenExams = sandbox.MatematikONWrittenExams || {};
 const visuals = sandbox.MatematikONLessonVisuals;
 const studio = sandbox.MatematikONLessonStudio;
 const entries = sandbox.MatematikONCatalog?.allEntries || [];
@@ -381,6 +389,47 @@ for (const e of nonTests) {
   else totalSlides += slides.length;
 }
 
+// Validate all 5 Written School Exams (100 points each, 6 multi-part tasks 2/2/2, even points, Cyrillic/Latin & math formatting)
+const testIds = Array.from(new Set(entries.filter(e => e.item[3] === 'test').map(e => e.item[0])));
+let totalExamTasks = 0;
+for (const tid of testIds) {
+  const ex = writtenExams[tid];
+  if (!ex) {
+    errs.push(`Nedostaje pismeni test za svesku (written-exams-data.js) za: ${tid}`);
+    continue;
+  }
+  checkPair(ex.title, `exam.${tid}.title`);
+  checkPair(ex.subtitle, `exam.${tid}.subtitle`);
+  checkPair(ex.tools, `exam.${tid}.tools`);
+  checkPair(ex.advice, `exam.${tid}.advice`);
+  if (!Array.isArray(ex.tasks) || ex.tasks.length !== 6) {
+    errs.push(`exam.${tid}: očekivano 6 zadataka, nađeno ${ex.tasks?.length}`);
+  } else {
+    const lvCounts = { basic: 0, medium: 0, advanced: 0 };
+    let ptsSum = 0;
+    ex.tasks.forEach((t, i) => {
+      totalExamTasks++;
+      ptsSum += Number(t.points) || 0;
+      if (!Number.isInteger(t.points) || t.points <= 0 || t.points % 2 !== 0) {
+        errs.push(`exam.${tid}.task[${i}]: poeni moraju biti pozitivan paran broj (nađeno ${t.points})`);
+      }
+      if (lvCounts[t.level] === undefined) errs.push(`exam.${tid}.task[${i}]: nepoznat nivo ${t.level}`);
+      else lvCounts[t.level]++;
+      checkPair(t.topic, `exam.${tid}.task[${i}].topic`);
+      checkPair(t.prompt, `exam.${tid}.task[${i}].prompt`);
+      checkPair(t.hint, `exam.${tid}.task[${i}].hint`);
+      checkPair(t.rubric, `exam.${tid}.task[${i}].rubric`);
+      checkPair(t.answer, `exam.${tid}.task[${i}].answer`);
+      if (!Array.isArray(t.steps) || t.steps.length < 3) errs.push(`exam.${tid}.task[${i}]: očekivano bar 3 koraka postupka`);
+      else t.steps.forEach((st, si) => checkPair(st, `exam.${tid}.task[${i}].steps[${si}]`));
+    });
+    if (ptsSum !== 100) errs.push(`exam.${tid}: zbir poena mora biti 100, nađeno ${ptsSum}`);
+    if (lvCounts.basic !== 2 || lvCounts.medium !== 2 || lvCounts.advanced !== 2) {
+      errs.push(`exam.${tid}: raspodela nivoa mora biti 2/2/2, nađeno ${JSON.stringify(lvCounts)}`);
+    }
+  }
+}
+
 // Generate sample PPTX binaries in Cyrillic and Latin (sa ugrađenim PNG ilustracijama i skraćivanjem)
 const sampleWb = workbooks['deljenje-razlomaka'];
 const samplePng = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64'));
@@ -406,7 +455,7 @@ if (errs.length) {
   process.exit(1);
 }
 console.log(JSON.stringify({
-  summary: `RUNTIME OK: ${totalTopics} tema (sva 3 nivoa), ${totalVariants} varijanti, ${pnCases.length} parseNumber testova, ${nonTests.length} lekcija sa ${totalSlides} PPT slajdova, ${totalExamples} rešenih primera i ${totalNotebookTasks} zadataka za svesku`,
+  summary: `RUNTIME OK: ${totalTopics} tema (sva 3 nivoa), ${totalVariants} varijanti, ${pnCases.length} parseNumber testova, ${nonTests.length} lekcija sa ${totalSlides} PPT slajdova, ${totalExamples} rešenih primera, ${totalNotebookTasks} zadataka za svesku i ${testIds.length} pismenih testova (${totalExamTasks} zadataka · po 100p)`,
   pptCyrl,
   pptLatn,
   svgChecks,
