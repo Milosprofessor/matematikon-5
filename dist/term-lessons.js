@@ -252,7 +252,7 @@ const lessonData=[
   {t:'simetrala-duzi',p:P('Tačka P pripada simetrali duži AB. Ako je |PA| = 8 cm, kolika je |PB|?','Тачка P припада симетрали дужи AB. Ако је |PA| = 8 cm, колика је |PB|?'),a:['4 cm','8 cm','16 cm'],c:1,e:P('Svaka tačka na simetrali duži podjednako je udaljena od oba kraja duži.','Свака тачка на симетрали дужи подједнако је удаљена од оба краја дужи.')},
   {t:'simetrala-ugla',p:P('Simetrala ugla α = 86° deli ga na dva jednaka dela. Koliki je svaki deo?','Симетрала угла α = 86° дели га на два једнака дела. Колики је сваки део?'),a:['43°','48°','172°'],c:0,e:P('86° : 2 = 43°.','86° : 2 = 43°.')},
   {t:'obim',p:P('Obim pravougaonika je 36 cm, a jedna stranica je 10 cm. Kolika je druga stranica?','Обим правоугаоника је 36 cm, а једна страница је 10 cm. Колика је друга страница?'),a:['8 cm','16 cm','26 cm'],c:0,e:P('Polovina obima je 18 cm, pa je druga stranica 18 − 10 = 8 cm.','Половина обима је 18 cm, па је друга страница 18 − 10 = 8 cm.')},
-  {t:'izraz-zavrsni',p:P(`Izračunaj: ${F(1,2)} + 0,75 · 2.`,`Израчунај: ${F(1,2)} + 0,75 · 2.`),a:['2','2,5','1,25'],c:0,e:P('0,75 · 2 = 1,5, a 1/2 = 0,5; 0,5 + 1,5 = 2.','0,75 · 2 = 1,5, а 1/2 = 0,5; 0,5 + 1,5 = 2.')}
+  {t:'izraz-zavrsni',p:P(`Izračunaj: ${F(1,2)} + 0,75 · 2.`,`Израчунај: ${F(1,2)} + 0,75 · 2.`),a:['2','2,5','1,25'],c:0,e:P(`0,75 · 2 = 1,5, a ${F(1,2)} = 0,5; 0,5 + 1,5 = 2.`,`0,75 · 2 = 1,5, а ${F(1,2)} = 0,5; 0,5 + 1,5 = 2.`)}
  ]
 }
 ];

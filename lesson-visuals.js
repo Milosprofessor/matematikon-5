@@ -70,6 +70,11 @@ function svgBox(inner,h=210){
   return `<svg viewBox="0 0 320 ${h}" class="ppt-svg" role="img" aria-hidden="true"><rect x="6" y="6" width="308" height="${h-12}" rx="18" fill="var(--ppt-svg-bg)"/>${inner}</svg>`;
 }
 
+function svgFrac(x,y,num,den,color='var(--ppt-svg-ink)',size=14){
+  const w=Math.max(String(num).length,String(den).length)*size*0.58+10;
+  return `<text x="${x}" y="${y-4}" text-anchor="middle" fill="${color}" font-size="${size}" font-weight="800">${num}</text><line x1="${x-w/2}" y1="${y}" x2="${x+w/2}" y2="${y}" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/><text x="${x}" y="${y+size+1}" text-anchor="middle" fill="${color}" font-size="${size}" font-weight="800">${den}</text>`;
+}
+
 function getSvg(key){
   const nzd=tx('NZD','НЗД'),nzs=tx('NZS','НЗС');
   switch(key){
@@ -291,16 +296,20 @@ function getSvg(key){
       <text x="234" y="168" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="13" font-weight="800">3 : 4</text>
     `);
     case 'vrste-razlomaka':return svgBox(`
-      <text x="32" y="42" fill="#10b981" font-size="13" font-weight="800">${tx('Pravi (< 1): 3/4','Прави (< 1): 3/4')}</text>
-      <rect x="32" y="52" width="160" height="32" rx="9" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
-      <rect x="32" y="52" width="120" height="32" rx="9" fill="rgba(16,185,129,0.78)"/>
-      <line x1="72" y1="52" x2="72" y2="84" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
-      <line x1="112" y1="52" x2="112" y2="84" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
-      <line x1="152" y1="52" x2="152" y2="84" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
-      <text x="32" y="122" fill="#7c4dff" font-size="13" font-weight="800">${tx('Nepravi (> 1): 5/4 = 1 celo i 1/4','Неправи (> 1): 5/4 = 1 цело и 1/4')}</text>
-      <rect x="32" y="132" width="160" height="32" rx="9" fill="#7c4dff"/>
-      <rect x="202" y="132" width="90" height="32" rx="9" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
-      <rect x="202" y="132" width="32" height="32" rx="8" fill="#f59e0b"/>
+      <text x="32" y="42" fill="#10b981" font-size="13" font-weight="800">${tx('Pravi razlomak (< 1)','Прави разломак (< 1)')}</text>
+      <rect x="32" y="54" width="160" height="32" rx="9" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
+      <rect x="32" y="54" width="120" height="32" rx="9" fill="rgba(16,185,129,0.78)"/>
+      <line x1="72" y1="54" x2="72" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="112" y1="54" x2="112" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      <line x1="152" y1="54" x2="152" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
+      ${svgFrac(228,70,'3','4','#10b981',15)}
+      <text x="32" y="122" fill="#7c4dff" font-size="13" font-weight="800">${tx('Nepravi (> 1) i mešoviti broj','Неправи (> 1) и мешовити број')}</text>
+      <rect x="32" y="136" width="112" height="32" rx="9" fill="#7c4dff"/>
+      <rect x="150" y="136" width="60" height="32" rx="9" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
+      <rect x="150" y="136" width="22" height="32" rx="8" fill="#f59e0b"/>
+      ${svgFrac(232,152,'5','4','#7c4dff',14)}
+      <text x="254" y="157" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="800">= 1</text>
+      ${svgFrac(282,152,'1','4','#f59e0b',14)}
     `);
     case 'brojevna-poluprava':return svgBox(`
       <line x1="28" y1="118" x2="286" y2="118" stroke="#7c4dff" stroke-width="4" stroke-linecap="round"/>
@@ -311,28 +320,31 @@ function getSvg(key){
       <text x="212" y="92" text-anchor="middle" fill="#ec4899" font-size="14" font-weight="800">B</text>
     `);
     case 'prosirivanje-skracivanje':return svgBox(`
-      ${[['34','1/2',2,1,'#7c4dff'],['92','2/4',4,2,'#10b981'],['150','4/8',8,4,'#f59e0b']].map(([y,lbl,n,fill,c])=>{
+      ${[['34','1','2',2,1,'#7c4dff'],['92','2','4',4,2,'#10b981'],['150','4','8',8,4,'#f59e0b']].map(([y,num,den,n,fill,c])=>{
         const w=210,step=w/n;
-        return `<rect x="30" y="${y}" width="${w}" height="34" rx="9" fill="var(--ppt-svg-card)" stroke="${c}" stroke-width="2.5"/><rect x="30" y="${y}" width="${fill*step}" height="34" rx="8" fill="${c}" opacity="0.82"/>${Array.from({length:n-1},(_,i)=>`<line x1="${30+(i+1)*step}" y1="${y}" x2="${30+(i+1)*step}" y2="${Number(y)+34}" stroke="var(--ppt-svg-card)" stroke-width="2"/>`).join('')}<text x="274" y="${Number(y)+23}" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="800">${lbl}</text>`;
+        return `<rect x="30" y="${y}" width="${w}" height="34" rx="9" fill="var(--ppt-svg-card)" stroke="${c}" stroke-width="2.5"/><rect x="30" y="${y}" width="${fill*step}" height="34" rx="8" fill="${c}" opacity="0.82"/>${Array.from({length:n-1},(_,i)=>`<line x1="${30+(i+1)*step}" y1="${y}" x2="${30+(i+1)*step}" y2="${Number(y)+34}" stroke="var(--ppt-svg-card)" stroke-width="2"/>`).join('')}${svgFrac(274,Number(y)+17,num,den,c,14)}`;
       }).join('')}
     `);
     case 'uporedjivanje-razlomaka':return svgBox(`
       <rect x="30" y="42" width="210" height="36" rx="10" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
       <rect x="30" y="42" width="157.5" height="36" rx="9" fill="#7c4dff" opacity="0.85"/>
-      <text x="274" y="66" text-anchor="middle" fill="#7c4dff" font-size="16" font-weight="800">3/4</text>
-      <text x="160" y="114" text-anchor="middle" fill="#f59e0b" font-size="26" font-weight="800">&gt;</text>
+      ${svgFrac(274,60,'3','4','#7c4dff',15)}
+      <text x="135" y="114" text-anchor="middle" fill="#f59e0b" font-size="26" font-weight="800">&gt;</text>
       <rect x="30" y="132" width="210" height="36" rx="10" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
       <rect x="30" y="132" width="140" height="36" rx="9" fill="#10b981" opacity="0.85"/>
-      <text x="274" y="156" text-anchor="middle" fill="#10b981" font-size="16" font-weight="800">2/3</text>
+      ${svgFrac(274,150,'2','3','#10b981',15)}
     `);
     case 'decimalni-zapis':return svgBox(`
       ${[['26','1',tx('D','Д'),'#7c4dff'],['92','2',tx('J','Ј'),'#5b32d6'],['174','3',tx('d','д'),'#10b981'],['240','5',tx('s','с'),'#f59e0b']].map(([x,d,lbl,c])=>`
-        <rect x="${x}" y="46" width="54" height="64" rx="14" fill="var(--ppt-svg-card)" stroke="${c}" stroke-width="3"/>
-        <text x="${Number(x)+27}" y="88" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="28" font-weight="800">${d}</text>
-        <text x="${Number(x)+27}" y="132" text-anchor="middle" fill="${c}" font-size="14" font-weight="800">${lbl}</text>
+        <rect x="${x}" y="38" width="54" height="60" rx="14" fill="var(--ppt-svg-card)" stroke="${c}" stroke-width="3"/>
+        <text x="${Number(x)+27}" y="78" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="26" font-weight="800">${d}</text>
+        <text x="${Number(x)+27}" y="118" text-anchor="middle" fill="${c}" font-size="13" font-weight="800">${lbl}</text>
       `).join('')}
-      <text x="160" y="106" text-anchor="middle" fill="#ec4899" font-size="38" font-weight="800">,</text>
-      <text x="160" y="172" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="14" font-weight="800">12,35 = 12 + 3/10 + 5/100</text>
+      <text x="160" y="96" text-anchor="middle" fill="#ec4899" font-size="36" font-weight="800">,</text>
+      <text x="92" y="166" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="800">12,35 = 12 +</text>
+      ${svgFrac(166,161,'3','10','#10b981',13)}
+      <text x="194" y="166" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="15" font-weight="800">+</text>
+      ${svgFrac(228,161,'5','100','#f59e0b',13)}
     `);
     case 'zaokruzivanje-decimalnih':return svgBox(`
       <line x1="34" y1="126" x2="286" y2="126" stroke="#7c4dff" stroke-width="4" stroke-linecap="round"/>
@@ -355,28 +367,40 @@ function getSvg(key){
       ${[76,118,160,202,244].map(x=>`<line x1="${x}" y1="128" x2="${x}" y2="168" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>`).join('')}
     `);
     case 'oduzimanje-razlomaka':return svgBox(`
-      <text x="160" y="42" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">5/6 − 2/6 = 3/6 = 1/2</text>
-      <rect x="34" y="64" width="252" height="42" rx="12" fill="var(--ppt-svg-card)" stroke="#5b32d6" stroke-width="2.5"/>
-      <rect x="34" y="64" width="126" height="42" rx="9" fill="rgba(16,185,129,0.85)"/>
-      <rect x="160" y="64" width="84" height="42" fill="rgba(239,68,68,0.28)"/>
-      ${[76,118,160,202,244].map(x=>`<line x1="${x}" y1="64" x2="${x}" y2="106" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>`).join('')}
-      <line x1="166" y1="70" x2="196" y2="100" stroke="#ef4444" stroke-width="3.5"/><line x1="196" y1="70" x2="166" y2="100" stroke="#ef4444" stroke-width="3.5"/>
-      <line x1="208" y1="70" x2="238" y2="100" stroke="#ef4444" stroke-width="3.5"/><line x1="238" y1="70" x2="208" y2="100" stroke="#ef4444" stroke-width="3.5"/>
-      <text x="97" y="146" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">${tx('Ostaje: 3/6','Остаје: 3/6')}</text>
-      <text x="202" y="146" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="800">${tx('Oduzeto: 2/6','Одузето: 2/6')}</text>
+      ${svgFrac(68,38,'5','6','var(--ppt-svg-ink)',14)}
+      <text x="96" y="43" text-anchor="middle" fill="#ef4444" font-size="18" font-weight="800">−</text>
+      ${svgFrac(124,38,'2','6','#ef4444',14)}
+      <text x="152" y="43" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">=</text>
+      ${svgFrac(180,38,'3','6','#10b981',14)}
+      <text x="208" y="43" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">=</text>
+      ${svgFrac(236,38,'1','2','#10b981',14)}
+      <rect x="34" y="72" width="252" height="42" rx="12" fill="var(--ppt-svg-card)" stroke="#5b32d6" stroke-width="2.5"/>
+      <rect x="34" y="72" width="126" height="42" rx="9" fill="rgba(16,185,129,0.85)"/>
+      <rect x="160" y="72" width="84" height="42" fill="rgba(239,68,68,0.28)"/>
+      ${[76,118,160,202,244].map(x=>`<line x1="${x}" y1="72" x2="${x}" y2="114" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>`).join('')}
+      <line x1="166" y1="78" x2="196" y2="108" stroke="#ef4444" stroke-width="3.5"/><line x1="196" y1="78" x2="166" y2="108" stroke="#ef4444" stroke-width="3.5"/>
+      <line x1="208" y1="78" x2="238" y2="108" stroke="#ef4444" stroke-width="3.5"/><line x1="238" y1="78" x2="208" y2="108" stroke="#ef4444" stroke-width="3.5"/>
+      <text x="82" y="158" text-anchor="middle" fill="#10b981" font-size="13" font-weight="800">${tx('Ostaje:','Остаје:')}</text>
+      ${svgFrac(122,154,'3','6','#10b981',13)}
+      <text x="196" y="158" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="800">${tx('Oduzeto:','Одузето:')}</text>
+      ${svgFrac(246,154,'2','6','#ef4444',13)}
     `);
     case 'mnozenje-razlomaka':return svgBox(`
-      <rect x="44" y="34" width="144" height="108" rx="12" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
-      <rect x="44" y="34" width="108" height="72" rx="8" fill="rgba(124,77,255,0.58)"/>
-      <line x1="80" y1="34" x2="80" y2="142" stroke="var(--ppt-svg-card)" stroke-width="2"/>
-      <line x1="116" y1="34" x2="116" y2="142" stroke="var(--ppt-svg-card)" stroke-width="2"/>
-      <line x1="152" y1="34" x2="152" y2="142" stroke="var(--ppt-svg-card)" stroke-width="2"/>
-      <line x1="44" y1="70" x2="188" y2="70" stroke="var(--ppt-svg-card)" stroke-width="2"/>
-      <line x1="44" y1="106" x2="188" y2="106" stroke="var(--ppt-svg-card)" stroke-width="2"/>
-      <text x="248" y="76" text-anchor="middle" fill="#7c4dff" font-size="17" font-weight="800">2/3 · 3/4</text>
-      <text x="248" y="110" text-anchor="middle" fill="#10b981" font-size="18" font-weight="800">= 6/12</text>
-      <text x="248" y="140" text-anchor="middle" fill="#f59e0b" font-size="18" font-weight="800">= 1/2</text>
-      <text x="116" y="172" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="12" font-weight="800">${tx('Skrati unakrsno pre množenja!','Скрати унакрсно пре множења!')}</text>
+      <rect x="36" y="34" width="144" height="108" rx="12" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
+      <rect x="36" y="34" width="108" height="72" rx="8" fill="rgba(124,77,255,0.58)"/>
+      <line x1="72" y1="34" x2="72" y2="142" stroke="var(--ppt-svg-card)" stroke-width="2"/>
+      <line x1="108" y1="34" x2="108" y2="142" stroke="var(--ppt-svg-card)" stroke-width="2"/>
+      <line x1="144" y1="34" x2="144" y2="142" stroke="var(--ppt-svg-card)" stroke-width="2"/>
+      <line x1="36" y1="70" x2="180" y2="70" stroke="var(--ppt-svg-card)" stroke-width="2"/>
+      <line x1="36" y1="106" x2="180" y2="106" stroke="var(--ppt-svg-card)" stroke-width="2"/>
+      ${svgFrac(214,62,'2','3','#7c4dff',14)}
+      <text x="238" y="67" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="18" font-weight="800">·</text>
+      ${svgFrac(262,62,'3','4','#7c4dff',14)}
+      <text x="206" y="124" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">=</text>
+      ${svgFrac(232,120,'6','12','#10b981',14)}
+      <text x="258" y="124" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">=</text>
+      ${svgFrac(282,120,'1','2','#f59e0b',14)}
+      <text x="160" y="176" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="12" font-weight="800">${tx('Skrati unakrsno pre množenja!','Скрати унакрсно пре множења!')}</text>
     `);
     case 'deljenje-razlomaka':return svgBox(`
       <text x="160" y="34" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="13" font-weight="800">${tx('Znak : postaje · , a drugi razlomak se OKREĆE!','Знак : постаје · , а други разломак се ОКРЕЋЕ!')}</text>
@@ -399,8 +423,11 @@ function getSvg(key){
       <text x="282" y="84" text-anchor="middle" fill="#10b981" font-size="20" font-weight="800">d</text>
       <line x1="270" y1="92" x2="294" y2="92" stroke="#10b981" stroke-width="3"/>
       <text x="282" y="116" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800">c</text>
-      <path d="M137,138 Q210,174 282,138" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="5 4"/>
-      <text x="210" y="182" text-anchor="middle" fill="#10b981" font-size="13" font-weight="800">${tx('Recipročan broj: c/d ⇄ d/c','Реципрочан број: c/d ⇄ d/c')}</text>
+      <path d="M137,138 Q210,164 282,138" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="118" y="182" text-anchor="middle" fill="#10b981" font-size="13" font-weight="800">${tx('Recipročan broj:','Реципрочан број:')}</text>
+      ${svgFrac(198,178,'c','d','#f59e0b',12)}
+      <text x="224" y="183" text-anchor="middle" fill="#10b981" font-size="15" font-weight="800">⇄</text>
+      ${svgFrac(250,178,'d','c','#10b981',12)}
     `);
     case 'sabiranje-decimalnih':return svgBox(`
       <rect x="76" y="24" width="168" height="162" rx="16" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
@@ -592,8 +619,8 @@ function getSvg(key){
       <path d="M130,162 A72,72 0 0,0 116,119" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
       <circle cx="58" cy="162" r="6" fill="#ec4899"/>
       <text x="40" y="176" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">O</text>
-      <text x="150" y="152" fill="#f59e0b" font-size="14" font-weight="800">α/2</text>
-      <text x="132" y="124" fill="#f59e0b" font-size="14" font-weight="800">α/2</text>
+      ${svgFrac(172,146,'α','2','#f59e0b',12)}
+      ${svgFrac(148,112,'α','2','#f59e0b',12)}
       <text x="266" y="92" fill="#14b8a6" font-size="15" font-weight="800">S</text>
     `);
     case 'mesovito-geometrija':return svgBox(`

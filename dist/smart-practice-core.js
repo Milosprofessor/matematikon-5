@@ -5,7 +5,7 @@ function script(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
 function pick(pair){return pair?.[script()==='latn'?0:1]||''}
 const SP_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi;
-function fmtFrac(html){return String(html||'').split(SP_TAG_RE).map(part=>{if(SP_TAG_RE.test(part)){SP_TAG_RE.lastIndex=0;return part;}SP_TAG_RE.lastIndex=0;return part.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\d{1,3})\/(\d{1,3})(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,'<span class="math-fraction"><span>$1</span><span>$2</span></span>');}).join('')}
+function fmtFrac(html){return String(html||'').split(SP_TAG_RE).map(part=>{if(SP_TAG_RE.test(part)){SP_TAG_RE.lastIndex=0;return part;}SP_TAG_RE.lastIndex=0;let s=part.replace(/\(([^()<>]{1,28})\)\s*\/\s*(\d{1,4}|[a-z])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,'<span class="math-fraction"><span>$1</span><span>$2</span></span>');s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\d{1,4})\/(\d{1,4})(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,'<span class="math-fraction"><span>$1</span><span>$2</span></span>');return s;}).join('')}
 function progressApi(){return window.MatematikONProgress}
 function read(){return progressApi()?.read()||{practice:{areas:{}},tests:{}}}
 function write(value){return progressApi()?.write(value)}

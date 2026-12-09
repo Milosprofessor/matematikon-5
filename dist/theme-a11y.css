@@ -503,6 +503,24 @@ html[data-theme="dark"] .geometry-board marker path {
   fill: #a78bfa;
 }
 
+html[data-theme="dark"] .geometry-extra-visual .protractor,
+html[data-theme="dark"] .geometry-extra-visual .region,
+html[data-theme="dark"] .geometry-extra-visual .circle-fill {
+  fill: rgba(124, 77, 255, 0.22);
+  stroke: #a78bfa;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .geometry-extra-visual .sym-left {
+  fill: rgba(167, 139, 250, 0.28);
+  stroke: #c4b5fd;
+}
+
+html[data-theme="dark"] .geometry-extra-visual .sym-right {
+  fill: rgba(163, 230, 53, 0.22);
+  stroke: #bef264;
+}
+
 html[data-theme="dark"] .geometry-board .geo-plane path {
   fill: rgba(167, 139, 250, 0.16);
   stroke: #a78bfa;

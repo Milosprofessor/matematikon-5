@@ -119,6 +119,7 @@ def check_html_and_css_standards() -> None:
         'html[data-theme="dark"] .next',
         'html[data-theme="dark"] .menu-toggle',
         'html[data-theme="dark"] .smart-practice-page',
+        'html[data-theme="dark"] .geometry-extra-visual .protractor',
     ]:
         if token not in a11y_css:
             fail(f"theme-a11y.css: nedostaje vizuelna/kontrastna zastita {token}")
@@ -149,6 +150,10 @@ def check_html_and_css_standards() -> None:
             fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke ({token})")
     if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file():
         fail("Nedostaje favicon.svg ili manifest.webmanifest")
+    else:
+        manifest_txt = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
+        if "školski časovi" in manifest_txt or "cas.html" in manifest_txt:
+            fail("manifest.webmanifest: sadrzi zastarelu referencu na skolske casove")
     ok("HTML, SEO/Open Graph, PWA, tipografija razlomaka, Lesson Studio i A11y/Dark CSS standardi provereni")
 
 
@@ -274,7 +279,7 @@ function checkPair(pair, label) {
       errs.push(`Latinični veznik/predlog (i/u/a) u ćiriličnoj rečenici: ${label} -> ${plain1}`);
     }
     const formatted = studio.formatMath(pair[1], label.endsWith('.formula')).replace(/<[^>]+>/g, '');
-    if (/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(?:\([^()]{1,28}\)|\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zαβγ])\/(?:\([^()]{1,28}\)|\d{1,3}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/.test(formatted)) {
+    if (/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(?:\([^()]{1,28}\)|\|[A-Z]{2}\||\d{1,4}[a-z]?|[a-zαβγ])\/(?:\([^()]{1,28}\)|\d{1,4}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/.test(formatted)) {
       errs.push(`Neformatiran razlomak sa kosom crtom (/) ostao posle formatMath u: ${label} -> ${formatted}`);
     }
   }
@@ -305,6 +310,11 @@ for (const e of nonTests) {
   });
   if (!visuals?.LESSON_MAP?.[id] || !visuals.forLesson(id).includes('<svg')) {
     errs.push(`${id}: nedostaje eksplicitna tematska SVG ilustracija u lesson-visuals.js`);
+  } else {
+    const svgTexts = (visuals.forLesson(id).match(/<text[^>]*>([^<]+)<\/text>/g) || []).map(t => t.replace(/<[^>]+>/g, ''));
+    if (svgTexts.some(t => /\d+\/\d+|[a-zαβ]\/[a-z2]/i.test(t))) {
+      errs.push(`${id}: SVG ilustracija i dalje sadrži kosi razlomak (/) umesto vertikalnog`);
+    }
   }
   if (!Array.isArray(wb.keyFacts) || wb.keyFacts.length < 2) errs.push(`${id}: premalo činjenica`);
   if (!Array.isArray(wb.strategy) || wb.strategy.length < 2) errs.push(`${id}: premalo koraka postupka`);

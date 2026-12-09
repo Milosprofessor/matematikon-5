@@ -36,11 +36,11 @@ function formatMath(input,isFormula=false){
     /* 1. (izraz)/(izraz) */
     s=s.replace(/\(([^()<>]{1,36})\)\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
     /* 2. (izraz)/atom */
-    s=s.replace(/\(([^()<>]{1,42})\)\s*\/\s*(\d{1,3}[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/\(([^()<>]{1,42})\)\s*\/\s*(\d{1,4}[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 3. atom/(izraz) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
-    /* 4. atom/atom (npr. 3/4, a/c, b/c, a/b, 1/n, n/7, x/12, 3k/5k, |AB|/2, α/2) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,3}[a-z]?|[a-zαβγ])\/(\d{1,3}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,4}[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,36})\)/g,(_,a,b)=>fracHtml(a,b));
+    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, b/c, a/b, 1/n, n/7, x/12, 3k/5k, |AB|/2, α/2) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])(\|[A-Z]{2}\||\d{1,4}[a-z]?|[a-zαβγ])\/(\d{1,4}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     if(isFormula){
       s=s.replace(/\s{2,}\|\s{2,}/g,'<span class="formula-sep" aria-hidden="true"></span>');
       s=s.replace(/\(([a-z]\s*≠\s*0(?:,\s*[a-z]\s*≠\s*0)*)\)/g,'<span class="formula-cond">($1)</span>');

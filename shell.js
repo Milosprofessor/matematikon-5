@@ -4,9 +4,11 @@ latn:{home:'Početna',natural:'Prirodni brojevi',divisibility:'Deljivost',sets:'
 cyrl:{home:'Почетна',natural:'Природни бројеви',divisibility:'Дељивост',sets:'Скупови',fractions:'Разломци',geometry:'Геометрија',tests:'Тестови',footer:'Знање расте сваким решеним задатком.',eyebrow:'МАТЕМАТИКА ЗА 5. РАЗРЕД',title:'Изабери област.<br><em>Учи корак по корак.</em>',lead:'Свака област има свој преглед, јасне лекције, решене примере и интерактивне задатке.',start:'Започни иницијални тест <span>→</span>',curriculum:'ГРАДИВО',choose:'Изабери област',chooseText:'Прво отвори област, а затим изабери лекцију коју желиш да учиш.',initial:'Иницијални тест',initialText:'Провера најважнијег знања из четвртог разреда.',naturalText:'Дељење са остатком, једначине и придруживање.',divisibilityText:'Правила дељивости, прости бројеви, НЗД и НЗС.',setsText:'Елементи, подскупови, операције и примена.',fractionsText:'Разломци, децимални бројеви и рачунске операције.',geometryText:'Праве, углови, кружнице, симетрија и конструкције.'}};
 const siteMenu=document.querySelector('.site-menu');
 if(siteMenu&&!siteMenu.querySelector('[data-shell="tests"]'))siteMenu.insertAdjacentHTML('beforeend','<a href="/oblast.html?oblast=testovi" data-shell="tests">Тестови</a>');
-let script=localStorage.getItem('matematikon-script')==='latn'?'latn':'cyrl';
+let script='cyrl';
+try{script=localStorage.getItem('matematikon-script')==='latn'?'latn':'cyrl'}catch(e){}
 const THEME_KEY='matematikon-theme';
-let theme=localStorage.getItem(THEME_KEY);
+let theme=null;
+try{theme=localStorage.getItem(THEME_KEY)}catch(e){}
 if(theme!=='dark'&&theme!=='light')theme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 
 const switchEl=document.querySelector('.site-script-switch');
@@ -50,7 +52,10 @@ function render(){
   document.querySelectorAll('[data-home]').forEach(el=>{const value=copy[script][el.dataset.home];if(value)el.innerHTML=value});
   document.querySelectorAll('[data-site-script]').forEach(b=>b.classList.toggle('active',b.dataset.siteScript===script));
   const toggle=document.querySelector('.menu-toggle');
-  if(toggle)toggle.setAttribute('aria-label',script==='latn'?'Otvori meni':'Отвори мени');
+  if(toggle){
+    const isOpen=toggle.getAttribute('aria-expanded')==='true';
+    toggle.setAttribute('aria-label',script==='latn'?(isOpen?'Zatvori meni':'Otvori meni'):(isOpen?'Затвори мени':'Отвори мени'));
+  }
   if(siteMenu)siteMenu.setAttribute('aria-label',script==='latn'?'Glavna navigacija':'Главна навигација');
   if(switchEl)switchEl.setAttribute('aria-label',script==='latn'?'Izbor pisma':'Избор писма');
   applyTheme();
@@ -61,8 +66,18 @@ function render(){
 document.querySelectorAll('[data-site-script]').forEach(b=>b.addEventListener('click',()=>{script=b.dataset.siteScript;try{localStorage.setItem('matematikon-script',script)}catch(e){}render()}));
 const toggle=document.querySelector('.menu-toggle'),menu=document.querySelector('.site-menu');
 if(toggle&&menu){
-  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));menu.classList.toggle('open',!open)});
-  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+  toggle.addEventListener('click',()=>{
+    const open=toggle.getAttribute('aria-expanded')==='true';
+    const next=!open;
+    toggle.setAttribute('aria-expanded',String(next));
+    toggle.setAttribute('aria-label',script==='latn'?(next?'Zatvori meni':'Otvori meni'):(next?'Затвори мени':'Отвори мени'));
+    menu.classList.toggle('open',next);
+  });
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label',script==='latn'?'Otvori meni':'Отвори мени');
+  }));
 }
 window.getSiteScript=()=>script;
 window.getSiteTheme=()=>theme;
