@@ -1285,3 +1285,84 @@ html[data-theme="dark"] .search-empty strong {
     display: none;
   }
 }
+
+/* ==========================================================================
+   VIDLJIVI BEDŽEVI NAPRETKA (Sveska + Pismeni testovi + Početna traka)
+   ========================================================================== */
+.home-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.home-stats-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d7cdf4;
+  color: #362c60;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.home-stats-strip b {
+  color: #5b32d6;
+  font-weight: 800;
+}
+
+.card-progress-row,
+.area-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.card-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.card-pill.done { background: #e5faed; color: #166534; border: 1px solid #a7f3d0; }
+.card-pill.nb { background: #f2edff; color: #4c23bd; border: 1px solid #d7c8fb; }
+.card-pill.nb.full { background: #dcfce7; color: #166534; border-color: #86efac; }
+.card-pill.quiz { background: #eef6ff; color: #075985; border: 1px solid #bae6fd; }
+.card-pill.exam.in-progress { background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; }
+.card-pill.exam.g5 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.card-pill.exam.g4 { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+.card-pill.exam.g3 { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+.card-pill.exam.g2 { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.card-pill.exam.g1 { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+
+html[data-theme="dark"] .home-stats-strip span {
+  background: #1a1f39;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #dce1f8;
+}
+
+html[data-theme="dark"] .home-stats-strip b {
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .card-pill.done { background: rgba(34, 197, 94, 0.2); color: #86efac; border-color: rgba(74, 222, 128, 0.42); }
+html[data-theme="dark"] .card-pill.nb { background: rgba(124, 77, 255, 0.22); color: #ddd3ff; border-color: rgba(167, 139, 250, 0.42); }
+html[data-theme="dark"] .card-pill.nb.full { background: rgba(34, 197, 94, 0.22); color: #86efac; border-color: rgba(74, 222, 128, 0.45); }
+html[data-theme="dark"] .card-pill.quiz { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+html[data-theme="dark"] .card-pill.exam.in-progress { background: rgba(139, 92, 246, 0.24); color: #ddd6fe; border-color: rgba(167, 139, 250, 0.48); }
+html[data-theme="dark"] .card-pill.exam.g5 { background: #143624; color: #86efac; border-color: #22c55e; }
+html[data-theme="dark"] .card-pill.exam.g4 { background: #112d42; color: #7dd3fc; border-color: #38bdf8; }
+html[data-theme="dark"] .card-pill.exam.g3 { background: #362c0f; color: #fde047; border-color: #eab308; }
+html[data-theme="dark"] .card-pill.exam.g2 { background: #3c2110; color: #fdba74; border-color: #f97316; }
+html[data-theme="dark"] .card-pill.exam.g1 { background: #3d1522; color: #fda4af; border-color: #f43f5e; }

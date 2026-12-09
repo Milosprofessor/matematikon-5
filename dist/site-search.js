@@ -142,15 +142,19 @@ function itemBadge(item){
   if(item.kind==='test'){
     const ex=readJson('matematikon-exams-v1').scores?.[item.id];
     if(ex){
-      const vals=Object.values(ex);
-      if(vals.length){
-        return `<span class="sr-prog">${tx('Pismeni','Писмени')} ${vals.length}/6</span>`;
+      const pts=[12,14,16,18,20,20];
+      let earned=0,graded=0;
+      pts.forEach((p,i)=>{const v=ex[String(i)];if(v==='full'){earned+=p;graded++}else if(v==='half'){earned+=Math.round(p/2);graded++}else if(v==='zero'){graded++}});
+      if(graded===6){
+        const g=earned>=85?5:earned>=70?4:earned>=55?3:earned>=40?2:1;
+        return `<span class="sr-prog">📝 ${earned}/100 · ${tx('Ocena','Оцена')} ${g}</span>`;
       }
+      if(graded>0)return `<span class="sr-prog">📝 ${graded}/6</span>`;
     }
     return '';
   }
   if(item.kind==='lesson'||item.kind==='practice'){
-    const prog=readJson('matematikon-progress-v1').completed||{};
+    const prog=readJson('matematikon-learning-v1').completed||{};
     const nb=readJson('matematikon-notebook-v1').done||{};
     let nbCnt=0;
     for(let i=0;i<6;i++)if(nb[`${item.id}:${i}`])nbCnt++;

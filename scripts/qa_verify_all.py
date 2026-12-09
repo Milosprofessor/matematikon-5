@@ -122,9 +122,18 @@ def check_html_and_css_standards() -> None:
         'html[data-theme="dark"] .menu-toggle',
         'html[data-theme="dark"] .smart-practice-page',
         'html[data-theme="dark"] .geometry-extra-visual .protractor',
+        ".home-stats-strip",
+        ".card-progress-row",
+        ".area-card-meta",
+        ".card-pill",
+        'html[data-theme="dark"] .card-pill.exam.g5',
     ]:
         if token not in a11y_css:
             fail(f"theme-a11y.css: nedostaje vizuelna/kontrastna zastita {token}")
+
+    search_js = (ROOT / "site-search.js").read_text(encoding="utf-8")
+    if "matematikon-progress-v1" in search_js:
+        fail("site-search.js: pogrešan localStorage ključ (matematikon-progress-v1 umesto matematikon-learning-v1)")
 
     studio_css = (ROOT / "lesson-studio.css").read_text(encoding="utf-8")
     for token in [
@@ -258,8 +267,8 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Written Exams + Visuals + Search + route catalog
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','site-search.js','route-loader.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + Search + Progress + route catalog
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','site-search.js','progress.js','route-loader.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
@@ -453,6 +462,32 @@ if (!searchApi || !Array.isArray(searchApi.ITEMS)) {
   for (const [q, expId] of searchTests) {
     const hits = searchApi.search(q).map(x => x.id);
     if (!hits.includes(expId)) errs.push(`Pretraga "${q}" nije pronašla ${expId} (nađeno: ${hits.slice(0, 5).join(', ')})`);
+  }
+}
+
+// Validate MatematikONProgress notebook & written exam summary helpers
+const progApi = sandbox.MatematikONProgress;
+if (!progApi || typeof progApi.examSummaryFor !== 'function' || typeof progApi.nbCountFor !== 'function') {
+  errs.push('MatematikONProgress nema examSummaryFor / nbCountFor');
+} else {
+  const nbMock = { done: { 'deljenje-razlomaka:0': 't', 'deljenje-razlomaka:2': 't', 'deljenje-razlomaka:5': 't', 'other:0': 't' } };
+  if (progApi.nbCountFor('deljenje-razlomaka', nbMock) !== 3) errs.push('nbCountFor nije vratio 3');
+  if (progApi.nbCountFor('nepostoji', nbMock) !== 0) errs.push('nbCountFor nije vratio 0 za prazno');
+  const examCases = [
+    [{}, 0, 0, false, 1],
+    [{ 0: 'full', 1: 'half', 2: 'zero' }, 19, 3, false, 1],
+    [{ 0: 'full', 1: 'full', 2: 'full', 3: 'full', 4: 'full', 5: 'full' }, 100, 6, true, 5],
+    [{ 0: 'full', 1: 'full', 2: 'half', 3: 'full', 4: 'full', 5: 'full' }, 92, 6, true, 5],
+    [{ 0: 'full', 1: 'full', 2: 'full', 3: 'half', 4: 'half', 5: 'full' }, 81, 6, true, 4],
+    [{ 0: 'full', 1: 'half', 2: 'full', 3: 'full', 4: 'half', 5: 'zero' }, 63, 6, true, 3],
+    [{ 0: 'full', 1: 'full', 2: 'full', 3: 'zero', 4: 'zero', 5: 'zero' }, 42, 6, true, 2],
+    [{ 0: 'full', 1: 'zero', 2: 'zero', 3: 'zero', 4: 'zero', 5: 'zero' }, 12, 6, true, 1],
+  ];
+  for (const [scores, expEarned, expGraded, expComplete, expGrade] of examCases) {
+    const res = progApi.examSummaryFor('t1', { scores: { t1: scores } });
+    if (res.earned !== expEarned || res.graded !== expGraded || res.complete !== expComplete || res.grade !== expGrade) {
+      errs.push(`examSummaryFor(${JSON.stringify(scores)}) => ${JSON.stringify(res)}, očekivano earned=${expEarned}, graded=${expGraded}, complete=${expComplete}, grade=${expGrade}`);
+    }
   }
 }
 
