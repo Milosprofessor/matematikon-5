@@ -60,6 +60,7 @@ function render(){
   if(switchEl)switchEl.setAttribute('aria-label',script==='latn'?'Izbor pisma':'Избор писма');
   applyTheme();
   if(window.renderRouteText)window.renderRouteText(script);
+  if(window.renderSiteSearch)window.renderSiteSearch(script);
   if(window.setMatematikonScript)window.setMatematikonScript(script);
 }
 

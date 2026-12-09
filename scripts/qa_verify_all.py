@@ -82,6 +82,7 @@ def check_html_and_css_standards() -> None:
             ('property="og:url"', "og:url"),
             ('name="theme-color"', "theme-color"),
             ('data-shell="tests"', "nav link Testovi"),
+            ("site-search.js", "globalna pretraga (site-search.js)"),
         ]:
             if needle not in txt:
                 fail(f"{name}: nedostaje {label}")
@@ -257,8 +258,8 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Written Exams + Visuals + route catalog
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','route-loader.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + Search + route catalog
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','site-search.js','route-loader.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
@@ -428,6 +429,30 @@ for (const tid of testIds) {
     if (lvCounts.basic !== 2 || lvCounts.medium !== 2 || lvCounts.advanced !== 2) {
       errs.push(`exam.${tid}: raspodela nivoa mora biti 2/2/2, nađeno ${JSON.stringify(lvCounts)}`);
     }
+  }
+}
+
+// Validate Global Search covers every single catalog entry and matches Cyrillic, Latin, and ASCII queries
+const searchApi = sandbox.MatematikONSearch;
+if (!searchApi || !Array.isArray(searchApi.ITEMS)) {
+  errs.push('MatematikONSearch nije učitan');
+} else {
+  const indexedIds = new Set(searchApi.ITEMS.map(x => x.id));
+  const catalogIds = new Set(entries.map(e => e.item[0]));
+  for (const cid of catalogIds) {
+    if (!indexedIds.has(cid)) errs.push(`Globalna pretraga (site-search.js) ne sadrži katalog stavku: ${cid}`);
+  }
+  const searchTests = [
+    ['skracivanje', 'prosirivanje-skracivanje'],
+    ['скраћивање', 'prosirivanje-skracivanje'],
+    ['НЗС', 'nzs'],
+    ['paralelogram', 'paralelogram'],
+    ['дељење разломака', 'deljenje-razlomaka'],
+    ['venov dijagram', 'razlika-skupova'],
+  ];
+  for (const [q, expId] of searchTests) {
+    const hits = searchApi.search(q).map(x => x.id);
+    if (!hits.includes(expId)) errs.push(`Pretraga "${q}" nije pronašla ${expId} (nađeno: ${hits.slice(0, 5).join(', ')})`);
   }
 }
 
