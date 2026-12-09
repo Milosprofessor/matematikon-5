@@ -214,6 +214,13 @@
   white-space: nowrap;
 }
 
+.ppt-chrome-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .ppt-chrome-counter {
   flex-shrink: 0;
   padding: 4px 11px;
@@ -223,6 +230,29 @@
   color: #e5ff99;
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.ppt-fs-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(239, 68, 68, 0.88);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ppt-fs-exit-btn:hover {
+  background: #dc2626;
+}
+
+.ppt-fs-exit-btn[hidden] {
+  display: none !important;
 }
 
 .ppt-stage {
@@ -960,8 +990,12 @@ a.ppt-next-tile:hover {
   color: #ffffff;
 }
 
-/* Pun ekran (Fullscreen projekcija) */
-.ppt-window:fullscreen {
+/* Pun ekran (Fullscreen projekcija — nativni :fullscreen i CSS fallback .is-fullscreen) */
+.ppt-window:fullscreen,
+.ppt-window.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   width: 100vw;
@@ -971,19 +1005,22 @@ a.ppt-next-tile:hover {
   background: #101326;
 }
 
-.ppt-window:fullscreen .ppt-stage {
+.ppt-window:fullscreen .ppt-stage,
+.ppt-window.is-fullscreen .ppt-stage {
   flex: 1;
   aspect-ratio: auto;
   min-height: 0;
-  padding: 28px 48px;
+  overflow-y: auto;
+  padding: 20px 36px;
   background: radial-gradient(circle at 20% 20%, rgba(111, 70, 232, 0.25), transparent 45%), #141831;
 }
 
-.ppt-window:fullscreen .ppt-slide {
-  max-width: 1120px;
+.ppt-window:fullscreen .ppt-slide,
+.ppt-window.is-fullscreen .ppt-slide {
+  max-width: 1220px;
   margin: auto;
-  padding: 38px 46px;
-  font-size: 1.12rem;
+  padding: 32px 42px;
+  font-size: 1.08rem;
 }
 
 /* Sekcija: Rad u svesci */

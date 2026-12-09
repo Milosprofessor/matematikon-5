@@ -1,6 +1,6 @@
 (function(){
 const NOTEBOOK_KEY='matematikon-notebook-v1';
-let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false;
+let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set();
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
@@ -232,17 +232,172 @@ function buildSlidesData(data,lessonTitle,areaTitle){
   ];
 }
 
-function slideXml(slide,idx,total){
-  const lines=[];
-  if(slide.subtitle)lines.push(stripHtml(slide.subtitle));
-  if(slide.lead)lines.push(stripHtml(slide.lead));
-  if(slide.formula)lines.push('Formula: '+stripHtml(slide.formula));
-  if(slide.bulletsHeading)lines.push(stripHtml(slide.bulletsHeading));
-  (slide.bullets||[]).forEach((b,i)=>lines.push(`${i+1}. ${stripHtml(b)}`));
-  if(slide.answer)lines.push((script()==='latn'?'Odgovor: ':'Одговор: ')+stripHtml(slide.answer));
-  if(slide.note)lines.push((script()==='latn'?'Pazi: ':'Пази: ')+stripHtml(slide.note));
+const AREA_PPT_COLORS={
+  prirodni:{main:'4F46E5',accent:'0EA5E9',soft:'EEF2FF'},
+  deljivost:{main:'6D28D9',accent:'10B981',soft:'F3EFFF'},
+  skupovi:{main:'7C3AED',accent:'EC4899',soft:'F5F0FF'},
+  razlomci:{main:'5B32D6',accent:'F59E0B',soft:'F4F0FF'},
+  geometrija:{main:'2563EB',accent:'14B8A6',soft:'EFF6FF'},
+  testovi:{main:'6D28D9',accent:'EAB308',soft:'F5F0FF'}
+};
 
-  const bodyParas=lines.map(line=>`<a:p><a:pPr marL="180000" indent="0" spcAft="120000"/><a:r><a:rPr lang="sr-RS" sz="1900" dirty="0"><a:solidFill><a:srgbClr val="1F1B3A"/></a:solidFill><a:latin typeface="Calibri"/><a:cs typeface="Calibri"/></a:rPr><a:t>${xmlEscape(line)}</a:t></a:r></a:p>`).join('');
+function pptPara(text,opts={}){
+  const sz=opts.sz||1700,b=opts.bold?' b="1"':'',clr=opts.color||'1F1B3A',algn=opts.align?` algn="${opts.align}"`:'',spcAft=opts.spcAft!==undefined?opts.spcAft:80000;
+  return `<a:p><a:pPr${algn} spcAft="${spcAft}"/><a:r><a:rPr lang="sr-RS" sz="${sz}"${b} dirty="0"><a:solidFill><a:srgbClr val="${clr}"/></a:solidFill><a:latin typeface="Calibri"/><a:cs typeface="Calibri"/></a:rPr><a:t>${xmlEscape(stripHtml(text))}</a:t></a:r></a:p>`;
+}
+
+function pptBox(id,name,x,y,cx,cy,paras,opts={}){
+  const geom=opts.rect?'rect':'roundRect';
+  const fill=opts.fill?`<a:solidFill><a:srgbClr val="${opts.fill}"/></a:solidFill>`:'<a:noFill/>';
+  const ln=opts.stroke?`<a:ln w="${opts.strokeW||19050}"><a:solidFill><a:srgbClr val="${opts.stroke}"/></a:solidFill></a:ln>`:'<a:ln><a:noFill/></a:ln>';
+  const anchor=opts.anchor||'t';
+  const lIns=opts.padX!==undefined?opts.padX:160000,tIns=opts.padY!==undefined?opts.padY:110000;
+  const body=paras&&paras.length?paras.join(''):'<a:p><a:endParaRPr lang="sr-RS"/></a:p>';
+  return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${xmlEscape(name)}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="${geom}"><a:avLst/></a:prstGeom>${fill}${ln}</p:spPr><p:txBody><a:bodyPr wrap="square" lIns="${lIns}" rIns="${lIns}" tIns="${tIns}" bIns="${tIns}" anchor="${anchor}"/><a:lstStyle/>${body}</p:txBody></p:sp>`;
+}
+
+function pptPic(id,name,rId,x,y,cx,cy){
+  return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${xmlEscape(name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom><a:ln><a:noFill/></a:ln></p:spPr></p:pic>`;
+}
+
+function slideXml(slide,idx,total,meta={}){
+  const pal=AREA_PPT_COLORS[meta.area]||AREA_PPT_COLORS.razlomci;
+  const shapes=[];
+  let sid=2;
+  const add=(s)=>{shapes.push(s);sid++;};
+
+  /* Gornja traka u boji oblasti + limeta linija + bedž slajda */
+  add(pptBox(sid,'HeaderBg',0,0,12192000,1280000,[],{rect:true,fill:'211942'}));
+  add(pptBox(sid,'AccentBar',0,1280000,12192000,72000,[],{rect:true,fill:pal.accent}));
+  add(pptBox(sid,'LimeTip',9400000,1280000,2792000,72000,[],{rect:true,fill:'D7FF64'}));
+  add(pptBox(sid,'HeaderText',480000,140000,9000000,1040000,[
+    pptPara(stripHtml(slide.kicker),{sz:1200,bold:true,color:'D7FF64',spcAft:35000}),
+    pptPara(stripHtml(slide.title),{sz:2400,bold:true,color:'FFFFFF',spcAft:0})
+  ],{anchor:'ctr',padX:0,padY:0}));
+  add(pptBox(sid,'SlideBadge',9680000,360000,2040000,540000,[
+    pptPara(`${slide.badge} · ${idx+1}/${total}`,{sz:1300,bold:true,color:'211942',align:'ctr',spcAft:0})
+  ],{fill:'D7FF64',anchor:'ctr',padX:80000,padY:40000}));
+
+  const imgRid=meta.imgRid||null;
+
+  /* SLAJD 1: UVOD — levo uvod + 3 kartice ciljeva, desno ilustracija + motivacija */
+  if(idx===0){
+    if(slide.subtitle)add(pptBox(sid,'AreaChip',480000,1560000,3400000,400000,[pptPara('✨ '+slide.subtitle,{sz:1300,bold:true,color:pal.main,spcAft:0})],{fill:pal.soft,stroke:pal.main,strokeW:12700,anchor:'ctr',padY:40000}));
+    if(slide.lead)add(pptBox(sid,'Lead',480000,2060000,6650000,980000,[pptPara(slide.lead,{sz:1650,color:'252042',spcAft:0})],{padX:40000,padY:40000}));
+    add(pptBox(sid,'GoalsHead',480000,3100000,6650000,380000,[pptPara('🎯 '+(slide.bulletsHeading||''),{sz:1450,bold:true,color:pal.main,spcAft:0})],{padX:40000,padY:20000}));
+    (slide.bullets||[]).slice(0,3).forEach((b,i)=>{
+      const y=3540000+i*1010000;
+      add(pptBox(sid,`GoalCard${i}`,480000,y,6650000,880000,[
+        pptPara(`0${i+1}   ${b}`,{sz:1450,color:'1F1B3A',spcAft:0})
+      ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
+    });
+    /* Desna vizuelna kartica sa PNG ilustracijom */
+    add(pptBox(sid,'VisualCard',7420000,1560000,4290000,4920000,[],{fill:'F2EEFF',stroke:'D5CBF5',strokeW:15875}));
+    if(imgRid){
+      add(pptPic(sid,'LessonVisual',imgRid,7640000,1780000,3850000,2530000));
+    }
+    add(pptBox(sid,'VisualCap',7640000,4520000,3850000,1720000,[
+      pptPara('🚀 '+tx('Spreman za novu lekciju?','Спреман за нову лекцију?'),{sz:1550,bold:true,color:'211942',spcAft:60000}),
+      pptPara(tx('Kreni korak po korak — sve postaje jasno uz primere i rad u svesci!','Крени корак по корак — све постаје јасно уз примере и рад у свесци!'),{sz:1350,color:'554F72',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'DFD8F5',strokeW:12700,anchor:'ctr'}));
+  }
+  /* SLAJD 2: TEORIJA — Hero formula gore, dole levo ideja + osobine, dole desno PNG dijagram */
+  else if(idx===1){
+    if(slide.formula){
+      add(pptBox(sid,'FormulaHero',480000,1540000,11230000,1040000,[
+        pptPara(slide.formula,{sz:1850,bold:true,color:'271563',align:'ctr',spcAft:0})
+      ],{fill:'EFEAFF',stroke:pal.main,strokeW:22225,anchor:'ctr'}));
+    }
+    if(slide.lead){
+      add(pptBox(sid,'KeyIdea',480000,2760000,6650000,1260000,[
+        pptPara('💡 '+tx('Ključna ideja','Кључна идеја'),{sz:1350,bold:true,color:'785206',spcAft:45000}),
+        pptPara(slide.lead,{sz:1500,color:'4F3905',spcAft:0})
+      ],{fill:'FFFBEB',stroke:'F5D87E',strokeW:15875,anchor:'ctr'}));
+    }
+    const factParas=[pptPara('⭐ '+(slide.bulletsHeading||''),{sz:1400,bold:true,color:pal.main,spcAft:70000})];
+    (slide.bullets||[]).forEach(b=>factParas.push(pptPara('✓  '+b,{sz:1450,color:'211B3E',spcAft:65000})));
+    add(pptBox(sid,'FactsCard',480000,4180000,6650000,2300000,factParas,{fill:'FFFFFF',stroke:'E1DAF5',strokeW:12700}));
+
+    add(pptBox(sid,'VisualCard2',7420000,2760000,4290000,3720000,[],{fill:'F2EEFF',stroke:'D5CBF5',strokeW:15875}));
+    if(imgRid){
+      add(pptPic(sid,'TheoryVisual',imgRid,7640000,2940000,3850000,2530000));
+    }
+    add(pptBox(sid,'VisualCap2',7640000,5580000,3850000,720000,[
+      pptPara('📐 '+tx('Vizuelni podsetnik za pamćenje','Визуелни подсетник за памћење'),{sz:1300,bold:true,color:'211942',align:'ctr',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'DFD8F5',strokeW:12700,anchor:'ctr',padY:40000}));
+  }
+  /* SLAJD 3: POSTUPAK — levo 3 koraka u karticama, desno štit + česta greška */
+  else if(idx===2){
+    const stepColors=[pal.main,pal.accent,'10B981'];
+    (slide.bullets||[]).slice(0,4).forEach((b,i)=>{
+      const h=1420000,y=1620000+i*1600000;
+      const c=stepColors[i%stepColors.length];
+      add(pptBox(sid,`StepCard${i}`,480000,y,6650000,h,[
+        pptPara(`${tx('KORAK','КОРАК')} ${i+1}`,{sz:1250,bold:true,color:c,spcAft:45000}),
+        pptPara(b,{sz:1550,color:'1F1B3A',spcAft:0})
+      ],{fill:'FFFFFF',stroke:c,strokeW:22225,anchor:'ctr'}));
+    });
+    add(pptBox(sid,'WarnCard',7420000,1620000,4290000,4840000,[],{fill:'FFF9E6',stroke:'F0D379',strokeW:19050}));
+    if(imgRid){
+      add(pptPic(sid,'PitfallVisual',imgRid,7640000,1800000,3850000,2110000));
+    }
+    if(slide.note){
+      add(pptBox(sid,'PitfallText',7640000,4060000,3850000,2180000,[
+        pptPara('⚠️ '+(slide.noteHeading||tx('Pazi na zamku','Пази на замку')),{sz:1400,bold:true,color:'785206',spcAft:55000}),
+        pptPara(slide.note,{sz:1380,color:'5E4406',spcAft:0})
+      ],{fill:'FFFFFF',stroke:'F0D379',strokeW:12700,anchor:'ctr'}));
+    }
+  }
+  /* SLAJD 4 i 5: VOĐENI PRIMERI — gore baner postavke, dole levo koraci + odgovor, dole desno Tabla primera */
+  else if(idx===3||idx===4){
+    const isAdv=idx===4;
+    add(pptBox(sid,'ExBanner',480000,1520000,11230000,1120000,[
+      pptPara((isAdv?'🚀 ':'✍️ ')+(slide.lead||''),{sz:1600,bold:true,color:'1F1B3A',spcAft:0})
+    ],{fill:isAdv?'FDF2F8':'F2EEFF',stroke:isAdv?'EC4899':pal.main,strokeW:19050,anchor:'ctr'}));
+
+    const steps=(slide.bullets||[]).slice(0,5);
+    const stepParas=steps.map((b,i)=>pptPara(`${i+1}.  ${b}`,{sz:1500,color:'211B3E',spcAft:85000}));
+    add(pptBox(sid,'ExSteps',480000,2820000,6650000,2620000,stepParas,{fill:'FFFFFF',stroke:'E1DAF5',strokeW:12700}));
+    if(slide.answer){
+      add(pptBox(sid,'ExAnswer',480000,5600000,6650000,880000,[
+        pptPara('✅ '+tx('Odgovor: ','Одговор: ')+slide.answer,{sz:1550,bold:true,color:'14522D',spcAft:0})
+      ],{fill:'EDFBF2',stroke:'6EE7B7',strokeW:19050,anchor:'ctr'}));
+    }
+    add(pptBox(sid,'ExBoard',7420000,2820000,4290000,3660000,[],{fill:isAdv?'FDF2F8':'F4F1FE',stroke:isAdv?'F3C4DC':'D5CBF5',strokeW:15875}));
+    add(pptBox(sid,'ExRule',7640000,3020000,3850000,1780000,[
+      pptPara('📐 '+tx('PRAVILO KOJE PRIMENJUJEMO','ПРАВИЛО КОЈЕ ПРИМЕЊУЈЕМО'),{sz:1200,bold:true,color:pal.main,spcAft:60000}),
+      pptPara(meta.formula||'',{sz:1450,bold:true,color:'1F1747',align:'ctr',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
+    add(pptBox(sid,'ExTip',7640000,4960000,3850000,1320000,[
+      pptPara('📓 '+(isAdv?tx('Izazov za šampione!','Изазов за шампионе!'):tx('Uredan zapis u svesci','Уредан запис у свесци')),{sz:1380,bold:true,color:'211942',spcAft:45000}),
+      pptPara(isAdv?tx('Ovakve složenije zadatke često viđaš na pismenom!','Овакве сложеније задатке често виђаш на писменом!'):tx('Prepiši postupak korak po korak u svesku.','Препиши поступак корак по корак у свеску.'),{sz:1280,color:'554F72',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
+  }
+  /* SLAJD 6: SAŽETAK — levo formula + zlatno pravilo + podsetnik, desno sveska PNG + motivacija */
+  else{
+    if(slide.formula){
+      add(pptBox(sid,'SumFormula',480000,1560000,6650000,1120000,[
+        pptPara(slide.formula,{sz:1600,bold:true,color:'271563',align:'ctr',spcAft:0})
+      ],{fill:'EFEAFF',stroke:pal.main,strokeW:19050,anchor:'ctr'}));
+    }
+    add(pptBox(sid,'GoldenRule',480000,2860000,6650000,1740000,[
+      pptPara('⭐ '+tx('Zlatno pravilo za pamćenje','Златно правило за памћење'),{sz:1400,bold:true,color:'785206',spcAft:55000}),
+      pptPara((slide.bullets&&slide.bullets[0])||'',{sz:1550,color:'533B05',spcAft:0})
+    ],{fill:'FFFBEB',stroke:'F3CD69',strokeW:19050,anchor:'ctr'}));
+    add(pptBox(sid,'NextSteps',480000,4780000,6650000,1700000,[
+      pptPara('📓 '+((slide.bullets&&slide.bullets[1])||''),{sz:1380,color:'1F1B3A',spcAft:65000}),
+      pptPara('💡 '+((slide.bullets&&slide.bullets[2])||''),{sz:1380,color:'1F1B3A',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
+
+    add(pptBox(sid,'SumVisualCard',7420000,1560000,4290000,4920000,[],{fill:'EFFCF5',stroke:'A7F3D0',strokeW:15875}));
+    if(imgRid){
+      add(pptPic(sid,'SummaryVisual',imgRid,7640000,1780000,3850000,2280000));
+    }
+    add(pptBox(sid,'SumCap',7640000,4320000,3850000,1920000,[
+      pptPara('🏆 '+tx('Odličan posao!','Одличан посао!'),{sz:1700,bold:true,color:'14522D',spcAft:60000}),
+      pptPara(tx('Otvori svesku i uradi 6 zadataka po nivoima na platformi MatematikON 5.','Отвори свеску и уради 6 задатака по нивоима на платформи MatematikON 5.'),{sz:1350,color:'345345',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'B7EACD',strokeW:12700,anchor:'ctr'}));
+  }
 
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
@@ -251,44 +406,32 @@ function slideXml(slide,idx,total){
     <p:spTree>
       <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
       <p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="HeaderBg"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="1450000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="241D43"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="sr-RS"/></a:p></p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="3" name="AccentBar"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="0" y="1450000"/><a:ext cx="12192000" cy="85000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="D7FF64"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="sr-RS"/></a:p></p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="4" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="550000" y="210000"/><a:ext cx="10900000" cy="1100000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>
-        <p:txBody>
-          <a:bodyPr wrap="square" anchor="ctr"/>
-          <a:lstStyle/>
-          <a:p><a:r><a:rPr lang="sr-RS" sz="1300" b="1" dirty="0"><a:solidFill><a:srgbClr val="D7FF64"/></a:solidFill></a:rPr><a:t>${xmlEscape(stripHtml(slide.kicker)+'  ·  '+(idx+1)+'/'+total)}</a:t></a:r></a:p>
-          <a:p><a:r><a:rPr lang="sr-RS" sz="2800" b="1" dirty="0"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>${xmlEscape(stripHtml(slide.title))}</a:t></a:r></a:p>
-        </p:txBody>
-      </p:sp>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="5" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="550000" y="1780000"/><a:ext cx="11092000" cy="4650000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>
-        <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${bodyParas}</p:txBody>
-      </p:sp>
+      ${shapes.join('\n      ')}
     </p:spTree>
   </p:cSld>
   <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
 </p:sld>`;
 }
 
-function buildPptxBytes(data,lessonTitle,areaTitle){
+function buildPptxBytes(data,lessonTitle,areaTitle,opts={}){
   const slides=buildSlidesData(data,lessonTitle,areaTitle);
   const files=[];
+  const imgs=opts.images||{};
+  const mediaMap={};
+  let mediaIdx=0;
+  for(const key of ['topic','pitfall','summary']){
+    if(imgs[key]&&imgs[key].length){
+      mediaIdx++;
+      const fname=`image${mediaIdx}.png`;
+      mediaMap[key]=fname;
+      files.push({name:`ppt/media/${fname}`,data:imgs[key]});
+    }
+  }
+  const hasPng=mediaIdx>0;
   const slideOverrides=slides.map((_,i)=>`<Override PartName="/ppt/slides/slide${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join('');
   files.push({
     name:'[Content_Types].xml',
-    data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${slideOverrides}</Types>`
+    data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${hasPng?'<Default Extension="png" ContentType="image/png"/>':''}<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${slideOverrides}</Types>`
   });
   files.push({
     name:'_rels/.rels',
@@ -324,23 +467,72 @@ function buildPptxBytes(data,lessonTitle,areaTitle){
     name:'ppt/theme/theme1.xml',
     data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="MatematikON"><a:themeElements><a:clrScheme name="MatematikON"><a:dk1><a:srgbClr val="17142E"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="241D43"/></a:dk2><a:lt2><a:srgbClr val="F8F7FC"/></a:lt2><a:accent1><a:srgbClr val="5B32D6"/></a:accent1><a:accent2><a:srgbClr val="D7FF64"/></a:accent2><a:accent3><a:srgbClr val="7C4DFF"/></a:accent3><a:accent4><a:srgbClr val="2C9B50"/></a:accent4><a:accent5><a:srgbClr val="E65D8F"/></a:accent5><a:accent6><a:srgbClr val="6D6980"/></a:accent6><a:hlink><a:srgbClr val="5B32D6"/></a:hlink><a:folHlink><a:srgbClr val="7C4DFF"/></a:folHlink></a:clrScheme><a:fontScheme name="MatematikON"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="MatematikON"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`
   });
+  const slideImgKey=[ 'topic', 'topic', 'pitfall', null, null, 'summary' ];
+  const lessonFormula=pick(data.formula);
   slides.forEach((sl,i)=>{
-    files.push({name:`ppt/slides/slide${i+1}.xml`,data:slideXml(sl,i,slides.length)});
-    files.push({name:`ppt/slides/_rels/slide${i+1}.xml.rels`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>`});
+    const k=slideImgKey[i];
+    const mediaFile=k?mediaMap[k]:null;
+    const imgRid=mediaFile?'rId2':null;
+    files.push({name:`ppt/slides/slide${i+1}.xml`,data:slideXml(sl,i,slides.length,{area:opts.area||'razlomci',imgRid,formula:lessonFormula})});
+    const extraRel=mediaFile?`<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${mediaFile}"/>`:'';
+    files.push({name:`ppt/slides/_rels/slide${i+1}.xml.rels`,data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>${extraRel}</Relationships>`});
   });
   return buildZip(files);
 }
 
-function downloadPptx(id,data,lessonTitle,areaTitle){
-  const bytes=buildPptxBytes(data,lessonTitle,areaTitle);
-  const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download=`MatematikON-5-${id}.pptx`;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500);
+function svgToPngBytes(svgMarkup,width=960,height=630){
+  return new Promise(resolve=>{
+    if(!svgMarkup||typeof document==='undefined'||typeof Image==='undefined'){resolve(null);return}
+    try{
+      let clean=svgMarkup
+        .replace(/var\(--ppt-svg-bg\)/g,'#F3EFFF')
+        .replace(/var\(--ppt-svg-card\)/g,'#FFFFFF')
+        .replace(/var\(--ppt-svg-ink\)/g,'#17142E')
+        .replace(/var\(--ppt-svg-muted\)/g,'#5D567A');
+      if(!/xmlns=/.test(clean))clean=clean.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+      clean=clean.replace('<svg',`<svg width="${width}" height="${height}"`);
+      const img=new Image();
+      img.onload=()=>{
+        try{
+          const canvas=document.createElement('canvas');
+          canvas.width=width;canvas.height=height;
+          const ctx2d=canvas.getContext('2d');
+          ctx2d.fillStyle='#F3EFFF';
+          ctx2d.fillRect(0,0,width,height);
+          ctx2d.drawImage(img,0,0,width,height);
+          canvas.toBlob(blob=>{
+            if(!blob){resolve(null);return}
+            blob.arrayBuffer().then(buf=>resolve(new Uint8Array(buf))).catch(()=>resolve(null));
+          },'image/png');
+        }catch(e){resolve(null)}
+      };
+      img.onerror=()=>resolve(null);
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(clean);
+    }catch(e){resolve(null)}
+  });
+}
+
+async function downloadPptx(id,data,lessonTitle,areaTitle,area,btn){
+  const prevLabel=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='⏳ '+tx('Pripremam .pptx…','Припремам .pptx…')}
+  try{
+    const [topic,pitfall,summary]=await Promise.all([
+      svgToPngBytes(lessonSvg(id),960,630),
+      svgToPngBytes(roleSvg('pitfall-shield'),960,528),
+      svgToPngBytes(roleSvg('summary-rocket'),960,570)
+    ]);
+    const bytes=buildPptxBytes(data,lessonTitle,areaTitle,{area,images:{topic,pitfall,summary}});
+    const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`MatematikON-5-${id}.pptx`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=prevLabel}
+  }
 }
 
 function levelInfo(lvl){
@@ -574,7 +766,10 @@ function render(){
           <div class="ppt-chrome">
             <div class="ppt-chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <span class="ppt-chrome-title">${lessonTitle} — MatematikON 5.pptx</span>
-            <span class="ppt-chrome-counter">${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}</span>
+            <div class="ppt-chrome-right">
+              <span class="ppt-chrome-counter">${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}</span>
+              <button type="button" class="ppt-fs-exit-btn" data-ppt-fs-exit ${document.fullscreenElement||pseudoFullscreen?'':'hidden'}>✕ ${tx('Izađi','Изађи')}</button>
+            </div>
           </div>
           <div class="ppt-progress-strip" aria-hidden="true"><i style="width:${Math.round((currentSlide+1)/slides.length*100)}%"></i></div>
           <div class="ppt-stage">
@@ -684,21 +879,90 @@ function render(){
     </section>
   `;
 
-  /* Bind events */
-  container.querySelector('[data-ppt-prev]')?.addEventListener('click',()=>{if(currentSlide>0){currentSlide--;render()}});
-  container.querySelector('[data-ppt-next]')?.addEventListener('click',()=>{if(currentSlide<slides.length-1){currentSlide++;render()}});
-  container.querySelectorAll('[data-ppt-goto]').forEach(btn=>btn.addEventListener('click',()=>{currentSlide=Number(btn.dataset.pptGoto);render()}));
-  container.querySelector('[data-ppt-download]')?.addEventListener('click',()=>downloadPptx(id,data,lessonTitle,areaTitle));
+  /* Ažuriranje slajda NA MESTU (bez uništavanja .ppt-window — čuva Ceo ekran!) */
   const pptWin=container.querySelector('.ppt-window');
-  container.querySelector('[data-ppt-fullscreen]')?.addEventListener('click',async()=>{
-    try{
-      if(document.fullscreenElement)await document.exitFullscreen();
-      else if(pptWin&&pptWin.requestFullscreen)await pptWin.requestFullscreen();
-    }catch(e){}
+  function nativeFsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+  function isFsActive(){return Boolean((nativeFsEl()===pptWin)||pseudoFullscreen)}
+  function syncFsState(){
+    const fs=isFsActive();
+    pptWin?.classList.toggle('is-fullscreen',fs);
+    if(document.body)document.body.style.overflow=pseudoFullscreen?'hidden':'';
+    const topFsBtn=container.querySelector('[data-ppt-fullscreen]');
+    if(topFsBtn)topFsBtn.textContent=fs?'✕ '+tx('Izađi iz celog ekrana','Изађи из целог екрана'):'⛶ '+tx('Ceo ekran','Цео екран');
+    const exitBtn=container.querySelector('[data-ppt-fs-exit]');
+    if(exitBtn)exitBtn.hidden=!fs;
+  }
+  function updateSlideInPlace(){
+    const slideEl=container.querySelector('.ppt-slide');
+    if(!slideEl)return;
+    slideEl.className=`ppt-slide ppt-slide-type-${currentSlide}`;
+    slideEl.dataset.slideIndex=String(currentSlide);
+    slideEl.innerHTML=renderSlideHtml(slides[currentSlide],currentSlide,slides.length,{id,area:activeEntry.area||'prirodni',doneCount,totalTasks:tasks.length,formula:pick(data.formula)});
+    const counter=container.querySelector('.ppt-chrome-counter');
+    if(counter)counter.innerHTML=`${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}`;
+    const bar=container.querySelector('.ppt-progress-strip i');
+    if(bar)bar.style.width=`${Math.round((currentSlide+1)/slides.length*100)}%`;
+    const prevBtn=container.querySelector('[data-ppt-prev]');
+    const nextBtn=container.querySelector('[data-ppt-next]');
+    if(prevBtn)prevBtn.disabled=currentSlide===0;
+    if(nextBtn)nextBtn.disabled=currentSlide===slides.length-1;
+    container.querySelectorAll('[data-ppt-goto]').forEach(btn=>{
+      const active=Number(btn.dataset.pptGoto)===currentSlide;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-selected',String(active));
+    });
+  }
+  async function toggleFullscreen(){
+    const curFs=nativeFsEl();
+    if(curFs){
+      try{
+        const exitFn=document.exitFullscreen||document.webkitExitFullscreen;
+        if(exitFn)await Promise.race([Promise.resolve(exitFn.call(document)).catch(()=>{}),new Promise(r=>setTimeout(r,180))]);
+      }catch(e){}
+      pseudoFullscreen=false;
+      syncFsState();
+      return;
+    }
+    if(pseudoFullscreen){
+      pseudoFullscreen=false;
+      syncFsState();
+      return;
+    }
+    const reqFn=pptWin&&(pptWin.requestFullscreen||pptWin.webkitRequestFullscreen);
+    if(reqFn&&document.fullscreenEnabled!==false){
+      try{
+        await Promise.race([Promise.resolve(reqFn.call(pptWin)).catch(()=>{}),new Promise(r=>setTimeout(r,180))]);
+      }catch(e){}
+      if(nativeFsEl()===pptWin){
+        pseudoFullscreen=false;
+        syncFsState();
+        pptWin.focus();
+        return;
+      }
+    }
+    /* Siguran CSS fullscreen fallback (iOS Safari / ograničeni pregledači / ugrađeni prikaz) */
+    pseudoFullscreen=true;
+    syncFsState();
+    pptWin?.focus();
+  }
+  syncFsState();
+
+  /* Bind events */
+  container.querySelector('[data-ppt-prev]')?.addEventListener('click',()=>{if(currentSlide>0){currentSlide--;updateSlideInPlace()}});
+  container.querySelector('[data-ppt-next]')?.addEventListener('click',()=>{if(currentSlide<slides.length-1){currentSlide++;updateSlideInPlace()}});
+  container.querySelectorAll('[data-ppt-goto]').forEach(btn=>btn.addEventListener('click',()=>{currentSlide=Number(btn.dataset.pptGoto);updateSlideInPlace()}));
+  const dlBtn=container.querySelector('[data-ppt-download]');
+  dlBtn?.addEventListener('click',()=>downloadPptx(id,data,lessonTitle,areaTitle,activeEntry.area||'razlomci',dlBtn));
+  container.querySelector('[data-ppt-fullscreen]')?.addEventListener('click',toggleFullscreen);
+  container.querySelector('[data-ppt-fs-exit]')?.addEventListener('click',toggleFullscreen);
+  pptWin?.addEventListener('click',e=>{
+    const anchor=e.target?.closest?.('a[href^="#"]');
+    if(anchor&&isFsActive()){toggleFullscreen()}
   });
   pptWin?.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'&&currentSlide<slides.length-1){e.preventDefault();currentSlide++;render();container.querySelector('.ppt-window')?.focus()}
-    if(e.key==='ArrowLeft'&&currentSlide>0){e.preventDefault();currentSlide--;render();container.querySelector('.ppt-window')?.focus()}
+    if(e.key==='ArrowRight'&&currentSlide<slides.length-1){e.preventDefault();currentSlide++;updateSlideInPlace()}
+    if(e.key==='ArrowLeft'&&currentSlide>0){e.preventDefault();currentSlide--;updateSlideInPlace()}
+    if(e.key==='Escape'&&pseudoFullscreen){e.preventDefault();pseudoFullscreen=false;syncFsState()}
   });
 
   container.querySelectorAll('[data-nb-filter]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -759,9 +1023,40 @@ function mount(entry,stage){
     lessonEl.insertAdjacentElement('afterend',root);
   }
 
-  if(!fsBound){document.addEventListener('fullscreenchange',render);fsBound=true}
+  if(!fsBound){
+    const onNativeFsChange=()=>{
+      const container=activeStage?.querySelector('#lesson-studio-root');
+      const pptWin=container?.querySelector('.ppt-window');
+      const curFs=document.fullscreenElement||document.webkitFullscreenElement||null;
+      const fs=Boolean(curFs&&(curFs===pptWin));
+      if(fs)pseudoFullscreen=false;
+      if(!fs&&!pseudoFullscreen&&document.body)document.body.style.overflow='';
+      pptWin?.classList.toggle('is-fullscreen',fs||pseudoFullscreen);
+      const topFsBtn=container?.querySelector('[data-ppt-fullscreen]');
+      if(topFsBtn)topFsBtn.textContent=(fs||pseudoFullscreen)?'✕ '+tx('Izađi iz celog ekrana','Изађи из целог екрана'):'⛶ '+tx('Ceo ekran','Цео екран');
+      const exitBtn=container?.querySelector('[data-ppt-fs-exit]');
+      if(exitBtn)exitBtn.hidden=!(fs||pseudoFullscreen);
+    };
+    document.addEventListener('fullscreenchange',onNativeFsChange);
+    document.addEventListener('webkitfullscreenchange',onNativeFsChange);
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&pseudoFullscreen){
+        e.preventDefault();
+        pseudoFullscreen=false;
+        const container=activeStage?.querySelector('#lesson-studio-root');
+        const pptWin=container?.querySelector('.ppt-window');
+        if(document.body)document.body.style.overflow='';
+        pptWin?.classList.remove('is-fullscreen');
+        const topFsBtn=container?.querySelector('[data-ppt-fullscreen]');
+        if(topFsBtn)topFsBtn.textContent='⛶ '+tx('Ceo ekran','Цео екран');
+        const exitBtn=container?.querySelector('[data-ppt-fs-exit]');
+        if(exitBtn)exitBtn.hidden=true;
+      }
+    });
+    fsBound=true;
+  }
   render();
 }
 
-window.MatematikONLessonStudio={mount,render,buildSlidesData,buildPptxBytes,formatMath,NOTEBOOK_KEY};
+window.MatematikONLessonStudio={mount,render,buildSlidesData,buildPptxBytes,svgToPngBytes,formatMath,NOTEBOOK_KEY};
 })();

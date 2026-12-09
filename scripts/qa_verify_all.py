@@ -128,6 +128,8 @@ def check_html_and_css_standards() -> None:
     for token in [
         ".ppt-window",
         ".ppt-window:fullscreen",
+        ".ppt-window.is-fullscreen",
+        ".ppt-fs-exit-btn",
         ".worked-card",
         ".nb-task-card",
         'html[data-theme="dark"] .ppt-window',
@@ -137,6 +139,13 @@ def check_html_and_css_standards() -> None:
     ]:
         if token not in studio_css:
             fail(f"lesson-studio.css: nedostaje stil/kontrast {token}")
+
+    studio_js = (ROOT / "lesson-studio.js").read_text(encoding="utf-8")
+    if "addEventListener('fullscreenchange',render)" in studio_js or 'addEventListener("fullscreenchange",render)' in studio_js:
+        fail("lesson-studio.js: fullscreenchange ne sme pozivati render() (uništava .ppt-window i odmah izlazi iz celog ekrana)")
+    for token in ["updateSlideInPlace", "svgToPngBytes", "ppt/media/"]:
+        if token not in studio_js:
+            fail(f"lesson-studio.js: nedostaje {token}")
 
     notation_css = (ROOT / "smart-notation.css").read_text(encoding="utf-8")
     for token in [
@@ -355,12 +364,25 @@ for (const e of nonTests) {
   else totalSlides += slides.length;
 }
 
-// Generate sample PPTX binaries in Cyrillic and Latin
+// Generate sample PPTX binaries in Cyrillic and Latin (sa ugrađenim PNG ilustracijama)
 const sampleWb = workbooks['oduzimanje-razlomaka'];
+const samplePng = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=', 'base64'));
+const sampleOpts = { area: 'razlomci', images: { topic: samplePng, pitfall: samplePng, summary: samplePng } };
 currentScript = 'cyrl';
-const pptCyrl = Buffer.from(studio.buildPptxBytes(sampleWb, 'Одузимање разломака', 'Разломци')).toString('base64');
+const pptCyrl = Buffer.from(studio.buildPptxBytes(sampleWb, 'Одузимање разломака', 'Разломци', sampleOpts)).toString('base64');
 currentScript = 'latn';
-const pptLatn = Buffer.from(studio.buildPptxBytes(sampleWb, 'Oduzimanje razlomaka', 'Razlomci')).toString('base64');
+const pptLatn = Buffer.from(studio.buildPptxBytes(sampleWb, 'Oduzimanje razlomaka', 'Razlomci', sampleOpts)).toString('base64');
+
+// Collect all SVGs (Cyrillic + Latin) for strict XML validation in Python
+const svgChecks = [];
+for (const sc of ['cyrl', 'latn']) {
+  currentScript = sc;
+  for (const e of nonTests) {
+    svgChecks.push([`${sc}:${e.item[0]}`, visuals.forLesson(e.item[0])]);
+  }
+  svgChecks.push([`${sc}:pitfall-shield`, visuals.getSvg('pitfall-shield')]);
+  svgChecks.push([`${sc}:summary-rocket`, visuals.getSvg('summary-rocket')]);
+}
 
 if (errs.length) {
   console.error(errs.join('\n'));
@@ -370,6 +392,7 @@ console.log(JSON.stringify({
   summary: `RUNTIME OK: ${totalTopics} tema (sva 3 nivoa), ${totalVariants} varijanti, ${pnCases.length} parseNumber testova, ${nonTests.length} lekcija sa ${totalSlides} PPT slajdova, ${totalExamples} rešenih primera i ${totalNotebookTasks} zadataka za svesku`,
   pptCyrl,
   pptLatn,
+  svgChecks,
 }));
 """
     res = subprocess.run(["node", "-e", node_script, str(ROOT)], capture_output=True, text=True)
@@ -382,7 +405,18 @@ console.log(JSON.stringify({
     payload = json.loads(res.stdout.strip())
     ok(payload["summary"])
 
-    # Validate generated PPTX archives (ZIP structure + every XML well-formed + 6 slides)
+    # Validate every SVG across all 59 lessons + role SVGs is strictly well-formed XML (required for data:image/svg+xml -> PNG)
+    bad_svgs = 0
+    for svg_id, svg_markup in payload["svgChecks"]:
+        try:
+            ET.fromstring(svg_markup)
+        except Exception as exc:
+            bad_svgs += 1
+            fail(f"Neispravan XML u SVG ilustraciji {svg_id}: {exc}")
+    if bad_svgs == 0:
+        ok(f"Svih {len(payload['svgChecks'])} SVG ilustracija (Ćir + Lat) su 100% validan XML za PNG/PPTX izvoz")
+
+    # Validate generated PPTX archives (ZIP structure + every XML well-formed + 6 slides + embedded PNGs)
     for label, b64 in [("cyrl", payload["pptCyrl"]), ("latn", payload["pptLatn"])]:
         raw = base64.b64decode(b64)
         try:
@@ -400,16 +434,34 @@ console.log(JSON.stringify({
                     "ppt/slideMasters/slideMaster1.xml",
                     "ppt/slideLayouts/slideLayout1.xml",
                     "ppt/theme/theme1.xml",
+                    "ppt/media/image1.png",
+                    "ppt/media/image2.png",
+                    "ppt/media/image3.png",
                 } | {f"ppt/slides/slide{i}.xml" for i in range(1, 7)}
                 missing = required - names
                 if missing:
                     fail(f"PPTX ({label}) nedostaju delovi: {sorted(missing)}")
+                ct_xml = zf.read("[Content_Types].xml").decode("utf-8")
+                if 'Extension="png"' not in ct_xml:
+                    fail(f"PPTX ({label}): [Content_Types].xml nema PNG content type")
+                for img_slide in (1, 2, 3, 6):
+                    s_xml = zf.read(f"ppt/slides/slide{img_slide}.xml").decode("utf-8")
+                    if "<p:pic>" not in s_xml:
+                        fail(f"PPTX ({label}): slide{img_slide}.xml nema ugrađenu ilustraciju (<p:pic>)")
+                    r_xml = zf.read(f"ppt/slides/_rels/slide{img_slide}.xml.rels").decode("utf-8")
+                    if 'Id="rId2"' not in r_xml or "../media/image" not in r_xml:
+                        fail(f"PPTX ({label}): slide{img_slide}.xml.rels nema relaciju za ilustraciju")
                 for name in names:
-                    ET.fromstring(zf.read(name))
+                    if name.endswith(".png"):
+                        png_bytes = zf.read(name)
+                        if not png_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+                            fail(f"PPTX ({label}): {name} nije validan PNG")
+                    else:
+                        ET.fromstring(zf.read(name))
         except Exception as exc:
             fail(f"PPTX ({label}) validacija pala: {exc}")
     if not errors:
-        ok("PPTX export (.pptx OOXML ZIP + svih 6 XML slajdova za Ćir i Lat) 100% validan")
+        ok("PPTX export (.pptx OOXML ZIP + 6 modernih XML slajdova + ugrađene PNG ilustracije za Ćir i Lat) 100% validan")
 
 
 def check_build_pages() -> None:

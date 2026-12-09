@@ -296,14 +296,14 @@ function getSvg(key){
       <text x="234" y="168" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="13" font-weight="800">3 : 4</text>
     `);
     case 'vrste-razlomaka':return svgBox(`
-      <text x="32" y="42" fill="#10b981" font-size="13" font-weight="800">${tx('Pravi razlomak (< 1)','Прави разломак (< 1)')}</text>
+      <text x="32" y="42" fill="#10b981" font-size="13" font-weight="800">${tx('Pravi razlomak (&lt; 1)','Прави разломак (&lt; 1)')}</text>
       <rect x="32" y="54" width="160" height="32" rx="9" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
       <rect x="32" y="54" width="120" height="32" rx="9" fill="rgba(16,185,129,0.78)"/>
       <line x1="72" y1="54" x2="72" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
       <line x1="112" y1="54" x2="112" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
       <line x1="152" y1="54" x2="152" y2="86" stroke="var(--ppt-svg-card)" stroke-width="2.5"/>
       ${svgFrac(228,70,'3','4','#10b981',15)}
-      <text x="32" y="122" fill="#7c4dff" font-size="13" font-weight="800">${tx('Nepravi (> 1) i mešoviti broj','Неправи (> 1) и мешовити број')}</text>
+      <text x="32" y="122" fill="#7c4dff" font-size="13" font-weight="800">${tx('Nepravi (&gt; 1) i mešoviti broj','Неправи (&gt; 1) и мешовити број')}</text>
       <rect x="32" y="136" width="112" height="32" rx="9" fill="#7c4dff"/>
       <rect x="150" y="136" width="60" height="32" rx="9" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
       <rect x="150" y="136" width="22" height="32" rx="8" fill="#f59e0b"/>
