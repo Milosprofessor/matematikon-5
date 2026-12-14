@@ -1,4 +1,4 @@
-const CACHE_NAME='matematikon-5-v3';
+const CACHE_NAME='matematikon-5-v4';
 const CORE_URLS=[
   './',
   './index.html',
@@ -34,6 +34,7 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
+  if(url.pathname.endsWith('.mp3')||req.headers.has('range'))return;
 
   const isHtml=req.mode==='navigate'||url.pathname.endsWith('.html')||url.pathname.endsWith('/');
   if(isHtml){

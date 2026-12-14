@@ -3,59 +3,52 @@ const NOTEBOOK_KEY='matematikon-notebook-v1';
 const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set();
-let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45,speakingBtn=null;
+let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45,speakingBtn=null,activeAudio=null;
 
-function mathToSpeech(raw){
-  return String(raw||'')
-    .replace(/<br\s*\/?>/gi,'. ')
-    .replace(/<[^>]+>/g,' ')
-    .replace(/(\d+)\s*\/\s*(\d+)/g,'$1 kroz $2')
-    .replace(/·/g,' puta ')
-    .replace(/:/g,' podeljeno sa ')
-    .replace(/[−-]/g,' minus ')
-    .replace(/=/g,' jednako ')
-    .replace(/≤/g,' manje ili jednako ')
-    .replace(/≥/g,' veće ili jednako ')
-    .replace(/≠/g,' različito od ')
-    .replace(/°/g,' stepeni ')
-    .replace(/[′']/g,' minuta ')
-    .replace(/∈/g,' pripada ')
-    .replace(/∉/g,' ne pripada ')
-    .replace(/∪/g,' unija ')
-    .replace(/∩/g,' presek ')
-    .replace(/∖/g,' bez ')
-    .replace(/⇒/g,' sledi ')
-    .replace(/\s+/g,' ')
-    .trim();
-}
 function stopSpeech(){
-  try{window.speechSynthesis?.cancel()}catch(e){}
+  if(activeAudio){
+    try{activeAudio.pause();activeAudio.currentTime=0;activeAudio.removeAttribute('src');activeAudio.load()}catch(e){}
+    activeAudio=null;
+  }
   if(speakingBtn){
-    speakingBtn.classList.remove('is-speaking');
+    speakingBtn.classList.remove('is-speaking','is-loading');
     speakingBtn.textContent='🔊 '+tx('Pročitaj','Прочитај');
     speakingBtn=null;
   }
 }
-function toggleSpeech(rawText,btn){
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+function toggleSpeech(clipKey,btn){
+  if(typeof Audio==='undefined'||!clipKey)return;
   if(speakingBtn===btn){stopSpeech();return}
   stopSpeech();
-  const utter=new SpeechSynthesisUtterance(mathToSpeech(rawText));
-  utter.lang='sr-RS';
-  utter.rate=0.94;
-  try{
-    const voices=window.speechSynthesis.getVoices()||[];
-    const sr=voices.find(v=>/^(?:sr|hr|bs)/i.test(v.lang));
-    if(sr)utter.voice=sr;
-  }catch(e){}
+  const url=`./audio/tts/${encodeURIComponent(clipKey)}.mp3`;
+  const audio=new Audio(url);
+  audio.preload='auto';
+  activeAudio=audio;
   speakingBtn=btn;
-  btn.classList.add('is-speaking');
-  btn.textContent='⏹ '+tx('Zaustavi','Заустави');
-  utter.onend=()=>{if(speakingBtn===btn)stopSpeech()};
-  utter.onerror=()=>{if(speakingBtn===btn)stopSpeech()};
-  try{window.speechSynthesis.speak(utter)}catch(e){stopSpeech()}
+  btn.classList.add('is-speaking','is-loading');
+  btn.textContent='⏳ '+tx('Učitavam…','Учитавам…');
+  audio.addEventListener('playing',()=>{
+    if(activeAudio!==audio)return;
+    btn.classList.remove('is-loading');
+    btn.textContent='⏹ '+tx('Zaustavi','Заустави');
+  });
+  audio.addEventListener('ended',()=>{if(activeAudio===audio)stopSpeech()});
+  audio.addEventListener('error',()=>{
+    if(activeAudio!==audio)return;
+    stopSpeech();
+    btn.textContent='⚠️ '+tx('Audio nedostupan','Аудио недоступан');
+    setTimeout(()=>{if(btn&&speakingBtn!==btn)btn.textContent='🔊 '+tx('Pročitaj','Прочитај')},2400);
+  });
+  const playPromise=audio.play();
+  if(playPromise&&typeof playPromise.catch==='function'){
+    playPromise.catch(()=>{
+      if(activeAudio!==audio)return;
+      stopSpeech();
+    });
+  }
 }
-function hasTts(){return typeof window!=='undefined'&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
+function hasTts(){return typeof window!=='undefined'&&typeof Audio!=='undefined'}
+if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){window.addEventListener('pagehide',stopSpeech)}
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
@@ -1036,8 +1029,7 @@ function renderWrittenExam(id,exam,container){
   });
   container.querySelectorAll('[data-tts-exam]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.ttsExam);
-    const task=tasks[idx];
-    if(task)toggleSpeech(pick(task.prompt),btn);
+    if(tasks[idx])toggleSpeech(`ex-${id}-${grp}-${idx}`,btn);
   }));
   container.querySelector('[data-exam-print]')?.addEventListener('click',()=>{window.print()});
 
@@ -1045,6 +1037,7 @@ function renderWrittenExam(id,exam,container){
   container.querySelectorAll('[data-exam-group]').forEach(btn=>btn.addEventListener('click',()=>{
     const nextGrp=btn.dataset.examGroup==='B'?'B':'A';
     if(nextGrp===grp)return;
+    stopSpeech();
     activeExamGroup=nextGrp;
     openHints=new Set();
     openSols=new Set();
@@ -1112,11 +1105,6 @@ function renderWrittenExam(id,exam,container){
     panel.hidden=!open;
     if(open)openHints.add(idx);else openHints.delete(idx);
     btn.setAttribute('aria-expanded',String(open));
-  }));
-  container.querySelectorAll('[data-tts-nb]').forEach(btn=>btn.addEventListener('click',()=>{
-    const idx=Number(btn.dataset.ttsNb);
-    const task=tasks[idx];
-    if(task)toggleSpeech(pick(task.prompt),btn);
   }));
   container.querySelectorAll('[data-nb-sol]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.nbSol);
@@ -1455,8 +1443,7 @@ function render(){
   }));
   container.querySelectorAll('[data-tts-nb]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.ttsNb);
-    const task=tasks[idx];
-    if(task)toggleSpeech(pick(task.prompt),btn);
+    if(tasks[idx])toggleSpeech(`nb-${id}-${idx}`,btn);
   }));
   container.querySelectorAll('[data-nb-sol]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.nbSol);
@@ -1471,6 +1458,7 @@ function render(){
 }
 
 function mount(entry,stage){
+  stopSpeech();
   activeEntry=entry;
   activeStage=stage;
   if(!entry||!stage)return;

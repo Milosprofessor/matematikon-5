@@ -694,6 +694,55 @@ console.log(JSON.stringify({
         ok("PPTX export (.pptx OOXML ZIP + 6 modernih XML slajdova + ugrađene PNG ilustracije za Ćir i Lat) 100% validan")
 
 
+def check_tts_audio() -> None:
+    import json
+    tts_dir = ROOT / "audio" / "tts"
+    if not tts_dir.is_dir():
+        fail("Nedostaje direktorijum audio/tts/")
+        return
+    node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const ctx = { window: {} };
+for (const f of ['workbook-helpers.js', 'workbook-data-1.js', 'workbook-data-2.js', 'workbook-data-3.js', 'written-exams-data.js']) {
+  vm.runInNewContext(fs.readFileSync(f, 'utf8'), ctx);
+}
+const keys = [];
+for (const [id, entry] of Object.entries(ctx.window.MatematikONWorkbooks || {})) {
+  (entry.tasks || []).forEach((_, i) => keys.push(`nb-${id}-${i}`));
+}
+for (const [id, exam] of Object.entries(ctx.window.MatematikONWrittenExams || {})) {
+  for (const grp of ['A', 'B']) {
+    const tasks = (exam.groups && exam.groups[grp]) ? exam.groups[grp] : (grp === 'A' ? (exam.tasks || []) : []);
+    tasks.forEach((_, i) => keys.push(`ex-${id}-${grp}-${i}`));
+  }
+}
+process.stdout.write(JSON.stringify(keys));
+"""
+    res = subprocess.run(["node", "-e", node_code], cwd=ROOT, capture_output=True, text=True, check=True)
+    expected = json.loads(res.stdout)
+    missing = []
+    small = []
+    for k in expected:
+        p = tts_dir / f"{k}.mp3"
+        if not p.is_file():
+            missing.append(k)
+        elif p.stat().st_size < 1500:
+            small.append(k)
+    if missing:
+        fail(f"Nedostaje {len(missing)} TTS MP3 snimaka (primeri: {missing[:5]})")
+    if small:
+        fail(f"Prazni/oštećeni TTS MP3 snimci: {small[:5]}")
+    ls_src = (ROOT / "lesson-studio.js").read_text(encoding="utf-8")
+    if "speechSynthesis" in ls_src:
+        fail("lesson-studio.js još uvek koristi robotski speechSynthesis umesto neuralnih MP3 snimaka")
+    if "./audio/tts/" not in ls_src:
+        fail("lesson-studio.js ne referencira ./audio/tts/ snimke")
+    if not missing and not small:
+        total_mb = sum((tts_dir / f"{k}.mp3").stat().st_size for k in expected) / (1024 * 1024)
+        ok(f"Srpski neuralni TTS audio: {len(expected)}/{len(expected)} validnih MP3 snimaka ({total_mb:.2f} MB)")
+
+
 def check_build_pages() -> None:
     res = subprocess.run([sys.executable, str(ROOT / "scripts" / "build-pages.py")], cwd=ROOT, capture_output=True, text=True)
     if res.returncode != 0:
@@ -708,6 +757,7 @@ def main() -> None:
     check_dist_sync()
     check_html_and_css_standards()
     check_math_and_studio_runtime()
+    check_tts_audio()
     check_build_pages()
     if errors:
         print(f"\nUKUPNO GRESAKA: {len(errors)}")
