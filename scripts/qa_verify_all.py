@@ -148,6 +148,8 @@ def check_html_and_css_standards() -> None:
         ".exam-timer-box",
         ".exam-score-panel",
         ".exam-grade-pill.in-progress",
+        ".exam-group-switcher",
+        ".exam-group-tab",
         ".worksheet-print-bar",
         "body.print-worksheet",
         'html[data-theme="dark"] .exam-studio-section',
@@ -404,7 +406,7 @@ for (const e of nonTests) {
       checkPair(t.prompt, `${id}.task[${i}].prompt`);
       checkPair(t.hint, `${id}.task[${i}].hint`);
       checkPair(t.answer, `${id}.task[${i}].answer`);
-      if (!Array.isArray(t.steps) || t.steps.length < 1) errs.push(`${id}.task[${i}]: nedostaju koraci rešenja`);
+      if (!Array.isArray(t.steps) || t.steps.length < 2) errs.push(`${id}.task[${i}]: očekivano bar 2 koraka rešenja (nađeno ${t.steps?.length})`);
       else t.steps.forEach((st, si) => checkPair(st, `${id}.task[${i}].steps[${si}]`));
     });
     if (lvCounts.basic !== 2 || lvCounts.medium !== 2 || lvCounts.advanced !== 2) {
@@ -417,7 +419,7 @@ for (const e of nonTests) {
   else totalSlides += slides.length;
 }
 
-// Validate all 5 Written School Exams (100 points each, 6 multi-part tasks 2/2/2, even points, Cyrillic/Latin & math formatting)
+// Validate all 5 Written School Exams — BOTH Group A and Group B (100 points each, 6 multi-part tasks 2/2/2, even points, Cyrillic/Latin & math formatting)
 const testIds = Array.from(new Set(entries.filter(e => e.item[3] === 'test').map(e => e.item[0])));
 let totalExamTasks = 0;
 for (const tid of testIds) {
@@ -430,30 +432,32 @@ for (const tid of testIds) {
   checkPair(ex.subtitle, `exam.${tid}.subtitle`);
   checkPair(ex.tools, `exam.${tid}.tools`);
   checkPair(ex.advice, `exam.${tid}.advice`);
-  if (!Array.isArray(ex.tasks) || ex.tasks.length !== 6) {
-    errs.push(`exam.${tid}: očekivano 6 zadataka, nađeno ${ex.tasks?.length}`);
-  } else {
+  for (const [grpKey, grpTasks] of [['A', ex.tasks], ['B', ex.tasksB]]) {
+    if (!Array.isArray(grpTasks) || grpTasks.length !== 6) {
+      errs.push(`exam.${tid}[${grpKey}]: očekivano 6 zadataka, nađeno ${grpTasks?.length}`);
+      continue;
+    }
     const lvCounts = { basic: 0, medium: 0, advanced: 0 };
     let ptsSum = 0;
-    ex.tasks.forEach((t, i) => {
+    grpTasks.forEach((t, i) => {
       totalExamTasks++;
       ptsSum += Number(t.points) || 0;
       if (!Number.isInteger(t.points) || t.points <= 0 || t.points % 2 !== 0) {
-        errs.push(`exam.${tid}.task[${i}]: poeni moraju biti pozitivan paran broj (nađeno ${t.points})`);
+        errs.push(`exam.${tid}[${grpKey}].task[${i}]: poeni moraju biti pozitivan paran broj (nađeno ${t.points})`);
       }
-      if (lvCounts[t.level] === undefined) errs.push(`exam.${tid}.task[${i}]: nepoznat nivo ${t.level}`);
+      if (lvCounts[t.level] === undefined) errs.push(`exam.${tid}[${grpKey}].task[${i}]: nepoznat nivo ${t.level}`);
       else lvCounts[t.level]++;
-      checkPair(t.topic, `exam.${tid}.task[${i}].topic`);
-      checkPair(t.prompt, `exam.${tid}.task[${i}].prompt`);
-      checkPair(t.hint, `exam.${tid}.task[${i}].hint`);
-      checkPair(t.rubric, `exam.${tid}.task[${i}].rubric`);
-      checkPair(t.answer, `exam.${tid}.task[${i}].answer`);
-      if (!Array.isArray(t.steps) || t.steps.length < 3) errs.push(`exam.${tid}.task[${i}]: očekivano bar 3 koraka postupka`);
-      else t.steps.forEach((st, si) => checkPair(st, `exam.${tid}.task[${i}].steps[${si}]`));
+      checkPair(t.topic, `exam.${tid}[${grpKey}].task[${i}].topic`);
+      checkPair(t.prompt, `exam.${tid}[${grpKey}].task[${i}].prompt`);
+      checkPair(t.hint, `exam.${tid}[${grpKey}].task[${i}].hint`);
+      checkPair(t.rubric, `exam.${tid}[${grpKey}].task[${i}].rubric`);
+      checkPair(t.answer, `exam.${tid}[${grpKey}].task[${i}].answer`);
+      if (!Array.isArray(t.steps) || t.steps.length < 3) errs.push(`exam.${tid}[${grpKey}].task[${i}]: očekivano bar 3 koraka postupka`);
+      else t.steps.forEach((st, si) => checkPair(st, `exam.${tid}[${grpKey}].task[${i}].steps[${si}]`));
     });
-    if (ptsSum !== 100) errs.push(`exam.${tid}: zbir poena mora biti 100, nađeno ${ptsSum}`);
+    if (ptsSum !== 100) errs.push(`exam.${tid}[${grpKey}]: zbir poena mora biti 100, nađeno ${ptsSum}`);
     if (lvCounts.basic !== 2 || lvCounts.medium !== 2 || lvCounts.advanced !== 2) {
-      errs.push(`exam.${tid}: raspodela nivoa mora biti 2/2/2, nađeno ${JSON.stringify(lvCounts)}`);
+      errs.push(`exam.${tid}[${grpKey}]: raspodela nivoa mora biti 2/2/2, nađeno ${JSON.stringify(lvCounts)}`);
     }
   }
 }
@@ -507,6 +511,15 @@ if (!progApi || typeof progApi.examSummaryFor !== 'function' || typeof progApi.n
     if (res.earned !== expEarned || res.graded !== expGraded || res.complete !== expComplete || res.grade !== expGrade) {
       errs.push(`examSummaryFor(${JSON.stringify(scores)}) => ${JSON.stringify(res)}, očekivano earned=${expEarned}, graded=${expGraded}, complete=${expComplete}, grade=${expGrade}`);
     }
+  }
+  const abRes = progApi.examSummaryFor('t1', {
+    scores: {
+      t1: { 0: 'full', 1: 'full', 2: 'full', 3: 'zero', 4: 'full', 5: 'full' },
+      't1:B': { 0: 'full', 1: 'full', 2: 'full', 3: 'full', 4: 'full', 5: 'half' }
+    }
+  });
+  if (abRes.earned !== 90 || abRes.grade !== 5 || abRes.groupTag !== 'A+B') {
+    errs.push(`examSummaryFor(A+B) => ${JSON.stringify(abRes)}, očekivano earned=90, grade=5, groupTag='A+B'`);
   }
 }
 

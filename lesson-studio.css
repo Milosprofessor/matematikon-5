@@ -2764,8 +2764,89 @@ html[data-theme="dark"] .exam-gbtn.half.active { background: #45300d; border-col
 html[data-theme="dark"] .exam-gbtn.full:hover,
 html[data-theme="dark"] .exam-gbtn.full.active { background: #133b25; border-color: #4ade80; color: #bbf7d0; }
 
+/* Preklopnik Grupa A / Grupa B */
+.exam-group-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.exam-group-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 2px solid #dfd7f7;
+  background: #ffffff;
+  color: #2b234d;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.exam-group-tab:hover {
+  border-color: #9b7bff;
+  transform: translateY(-1px);
+}
+
+.exam-group-tab.active {
+  border-color: #5528c9;
+  background: linear-gradient(135deg, #f4efff 0%, #ede6ff 100%);
+  box-shadow: 0 8px 22px rgba(85, 40, 201, 0.14);
+}
+
+.exam-group-tab .egt-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #24194d;
+}
+
+.exam-group-tab.active .egt-title {
+  color: #4b23c2;
+}
+
+.exam-group-tab .egt-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #605785;
+}
+
+html[data-theme="dark"] .exam-group-tab {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #e4e8ff;
+}
+
+html[data-theme="dark"] .exam-group-tab:hover {
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .exam-group-tab.active {
+  background: linear-gradient(135deg, #251f4d 0%, #1d2648 100%);
+  border-color: #9b7bff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] .exam-group-tab .egt-title {
+  color: #f4f6ff;
+}
+
+html[data-theme="dark"] .exam-group-tab.active .egt-title {
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .exam-group-tab .egt-meta {
+  color: #b7c1e3;
+}
+
 /* Mobilni prikaz (<= 760px) — Pismeni test */
 @media (max-width: 760px) {
+  .exam-group-switcher {
+    grid-template-columns: 1fr;
+  }
   .exam-timer-box {
     width: 100%;
     min-width: 0;
@@ -2891,6 +2972,7 @@ html[data-theme="dark"] .nb-print-opt input {
   .lesson-nav,
   .lesson-jump-bar,
   .exam-timer-box,
+  .exam-group-switcher,
   .exam-score-panel,
   .nb-task-actions,
   .nb-panel,

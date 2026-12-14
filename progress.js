@@ -27,7 +27,8 @@ function write(value){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(value)
 function readNotebook(){try{const v=JSON.parse(localStorage.getItem(NOTEBOOK_KEY));return v&&v.done?v:{done:{}}}catch(e){return{done:{}}}}
 function readExams(){try{const v=JSON.parse(localStorage.getItem(EXAM_KEY));return v&&v.scores?v:{scores:{}}}catch(e){return{scores:{}}}}
 function nbCountFor(id,nb){let c=0;for(let i=0;i<6;i++)if(nb.done[`${id}:${i}`])c++;return c}
-function examSummaryFor(id,ex){const m=ex.scores[id]||{};let earned=0,graded=0;EXAM_POINTS.forEach((pts,i)=>{const v=m[String(i)];if(v==='full'){earned+=pts;graded++}else if(v==='half'){earned+=Math.round(pts/2);graded++}else if(v==='zero'){graded++}});const grade=earned>=85?5:earned>=70?4:earned>=55?3:earned>=40?2:1;return{earned,graded,total:EXAM_POINTS.length,complete:graded===EXAM_POINTS.length,grade}}
+function summarizeExamMap(m){m=m||{};let earned=0,graded=0;EXAM_POINTS.forEach((pts,i)=>{const v=m[String(i)];if(v==='full'){earned+=pts;graded++}else if(v==='half'){earned+=Math.round(pts/2);graded++}else if(v==='zero'){graded++}});const grade=earned>=85?5:earned>=70?4:earned>=55?3:earned>=40?2:1;return{earned,graded,total:EXAM_POINTS.length,complete:graded===EXAM_POINTS.length,grade}}
+function examSummaryFor(id,ex){const scores=(ex&&ex.scores)||{};const a=summarizeExamMap(scores[id]);const b=summarizeExamMap(scores[id+':B']);if(a.complete&&b.complete){const best=b.earned>a.earned?b:a;return Object.assign({},best,{groupTag:'A+B',a,b})}if(b.complete)return Object.assign({},b,{groupTag:'B',a,b});if(a.complete)return Object.assign({},a,{groupTag:'A',a,b});if(b.graded>a.graded)return Object.assign({},b,{groupTag:'B',a,b});return Object.assign({},a,{groupTag:'A',a,b})}
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function text(latn,cyrl){return script()==='latn'?latn:cyrl}
 function catalog(){return window.MatematikONCatalog}
@@ -115,9 +116,11 @@ document.querySelectorAll('.lesson-card[data-lesson-id]').forEach(card=>{
   if(isTest){
     const es=examSummaryFor(id,ex);
     if(es.complete){
-      pills.push(`<i class="card-pill exam g${es.grade}">📝 ${text('Pismeni','Писмени')}: ${es.earned}/100 · ${text('Ocena','Оцена')} ${es.grade}</i>`);
+      const gSuffix=es.groupTag==='A+B'?` (${text('A i B','А и Б')})`:es.groupTag==='B'?` (${text('Gr. B','Гр. Б')})`:'';
+      pills.push(`<i class="card-pill exam g${es.grade}">📝 ${text('Pismeni','Писмени')}${gSuffix}: ${es.earned}/100 · ${text('Ocena','Оцена')} ${es.grade}</i>`);
     }else if(es.graded>0){
-      pills.push(`<i class="card-pill exam in-progress">📝 ${text('Pismeni u toku','Писмени у току')}: ${es.graded}/6</i>`);
+      const gSuffix=es.groupTag==='B'?` (${text('Gr. B','Гр. Б')})`:'';
+      pills.push(`<i class="card-pill exam in-progress">📝 ${text('Pismeni u toku','Писмени у току')}${gSuffix}: ${es.graded}/6</i>`);
     }
     if(state.tests[id]){
       pills.push(`<i class="card-pill quiz">✓ ${text('Kviz','Квиз')}: ${state.tests[id].bestPercent}%</i>`);

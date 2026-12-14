@@ -3,7 +3,7 @@ const NOTEBOOK_KEY='matematikon-notebook-v1';
 const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set();
-let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null;
+let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A';
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
@@ -756,25 +756,39 @@ function renderSlideHtml(slide,idx,total,ctx){
 }
 
 function renderWrittenExam(id,exam,container){
-  const tasks=exam.tasks||[];
+  const hasGroupB=Array.isArray(exam.tasksB)&&exam.tasksB.length>0;
+  const grp=(activeExamGroup==='B'&&hasGroupB)?'B':'A';
+  const storeKey=grp==='B'?`${id}:B`:id;
+  const tasks=grp==='B'?exam.tasksB:(exam.tasks||[]);
   const totalPts=tasks.reduce((acc,t)=>acc+(Number(t.points)||0),0)||100;
-  if(examTimerForId!==id){
+  if(examTimerForId!==storeKey){
     stopExamTimer();
     examSecondsLeft=(exam.durationMin||45)*60;
-    examTimerForId=id;
+    examTimerForId=storeKey;
   }
   const exState=readExamState();
-  const scoresMap=exState.scores[id]||{};
+  const scoresMap=exState.scores[storeKey]||{};
+  const groupLabel=grp==='B'?tx('Grupa B','Група Б'):tx('Grupa A','Група А');
 
-  function calcSummary(){
+  function summarizeList(list,map){
     let earned=0,graded=0;
-    tasks.forEach((t,i)=>{
-      const val=scoresMap[String(i)];
+    const tot=list.reduce((acc,t)=>acc+(Number(t.points)||0),0)||100;
+    list.forEach((t,i)=>{
+      const val=(map||{})[String(i)];
       if(val==='full'){earned+=t.points;graded++}
       else if(val==='half'){earned+=Math.round(t.points/2);graded++}
       else if(val==='zero'){graded++}
     });
-    return{earned,graded,pct:totalPts?Math.round(earned/totalPts*100):0,grade:gradeForPoints(earned)};
+    return{earned,graded,total:list.length,pct:tot?Math.round(earned/tot*100):0,grade:gradeForPoints(earned),complete:list.length>0&&graded===list.length};
+  }
+  function calcSummary(){return summarizeList(tasks,scoresMap)}
+  function groupTabMeta(g){
+    const list=g==='B'?(exam.tasksB||[]):(exam.tasks||[]);
+    const map=readExamState().scores[g==='B'?`${id}:B`:id]||{};
+    const s=summarizeList(list,map);
+    if(s.complete)return `${s.earned}/100 · ${tx('Ocena','Оцена')} ${s.grade.num}`;
+    if(s.graded>0)return `${tx('U toku','У току')}: ${s.graded}/${s.total}`;
+    return g==='B'?tx('6 novih zadataka','6 нових задатака'):tx('Osnovni komplet (6 zadataka)','Основни комплет (6 задатака)');
   }
 
   const sum=calcSummary();
@@ -803,7 +817,7 @@ function renderWrittenExam(id,exam,container){
     return `
       <div class="exam-score-top">
         <div>
-          <span class="exam-score-kicker">${tx('SAMOPROVERA PISMENOG TESTA','САМОПРОВЕРА ПИСМЕНОГ ТЕСТА')}</span>
+          <span class="exam-score-kicker">${tx('SAMOPROVERA PISMENOG TESTA','САМОПРОВЕРА ПИСМЕНОГ ТЕСТА')} · ${groupLabel.toUpperCase()}</span>
           <div class="exam-score-main">
             <strong>${s.earned} / ${totalPts} ${tx('poena','поена')}</strong>
             <span class="exam-graded-count">(${tx('ocenjeno','оцењено')} ${s.graded}/${tasks.length})</span>
@@ -826,7 +840,7 @@ function renderWrittenExam(id,exam,container){
     <section id="test-pismeni-sveska" class="studio-section exam-studio-section" aria-label="${tx('Pismeni test za rad u svesci','Писмени тест за рад у свесци')}">
       <div class="wrap">
         <div class="exam-print-sheet-head">
-          <strong>MatematikON 5 — ${pick(exam.title)}</strong>
+          <strong>MatematikON 5 — ${pick(exam.title)} · ${groupLabel}</strong>
           <div><span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span><span>${tx('Odeljenje: ______','Одељење: ______')}</span><span>${tx('Datum: ____________','Датум: ____________')}</span><span>${tx('Poeni: ____ / 100','Поени: ____ / 100')}</span></div>
         </div>
         <div class="studio-head exam-head">
@@ -850,6 +864,18 @@ function renderWrittenExam(id,exam,container){
             <button type="button" class="ppt-action-btn exam-print-btn" data-exam-print>🖨 ${tx('Odštampaj list za test','Одштампај лист за тест')}</button>
           </aside>
         </div>
+
+        ${hasGroupB?`
+        <div class="exam-group-switcher" role="tablist" aria-label="${tx('Izbor grupe pismenog testa','Избор групе писменог теста')}">
+          <button type="button" role="tab" aria-selected="${grp==='A'}" class="exam-group-tab ${grp==='A'?'active':''}" data-exam-group="A">
+            <span class="egt-title">📋 ${tx('Grupa A','Група А')}</span>
+            <small class="egt-meta" data-exam-group-meta="A">${groupTabMeta('A')}</small>
+          </button>
+          <button type="button" role="tab" aria-selected="${grp==='B'}" class="exam-group-tab ${grp==='B'?'active':''}" data-exam-group="B">
+            <span class="egt-title">📋 ${tx('Grupa B','Група Б')}</span>
+            <small class="egt-meta" data-exam-group-meta="B">${groupTabMeta('B')}</small>
+          </button>
+        </div>`:''}
 
         <div class="exam-score-panel" data-exam-score-panel>
           ${scorePanelInner(sum)}
@@ -943,14 +969,32 @@ function renderWrittenExam(id,exam,container){
   });
   container.querySelector('[data-exam-print]')?.addEventListener('click',()=>{window.print()});
 
+  /* Prebacivanje između Grupe A i Grupe B */
+  container.querySelectorAll('[data-exam-group]').forEach(btn=>btn.addEventListener('click',()=>{
+    const nextGrp=btn.dataset.examGroup==='B'?'B':'A';
+    if(nextGrp===grp)return;
+    activeExamGroup=nextGrp;
+    openHints=new Set();
+    openSols=new Set();
+    stopExamTimer();
+    examSecondsLeft=(exam.durationMin||45)*60;
+    examTimerForId=nextGrp==='B'?`${id}:B`:id;
+    render();
+  }));
+
   /* In-place score panel & self-grading updates (čuva otvorena rešenja i aktivni tajmer!) */
   const scorePanel=container.querySelector('[data-exam-score-panel]');
+  function refreshGroupTabMeta(){
+    const mEl=container.querySelector(`[data-exam-group-meta="${grp}"]`);
+    if(mEl)mEl.textContent=groupTabMeta(grp);
+  }
   function refreshScoreUi(){
     if(!scorePanel)return;
     scorePanel.innerHTML=scorePanelInner(calcSummary());
+    refreshGroupTabMeta();
     scorePanel.querySelector('[data-exam-reset]')?.addEventListener('click',()=>{
       const st=readExamState();
-      delete st.scores[id];
+      delete st.scores[storeKey];
       writeExamState(st);
       Object.keys(scoresMap).forEach(k=>delete scoresMap[k]);
       container.querySelectorAll('.exam-task-card').forEach(card=>{
@@ -965,13 +1009,13 @@ function renderWrittenExam(id,exam,container){
   container.querySelectorAll('[data-exam-mark]').forEach(btn=>btn.addEventListener('click',()=>{
     const [idxStr,val]=btn.dataset.examMark.split(':');
     const st=readExamState();
-    st.scores[id]=st.scores[id]||{};
+    st.scores[storeKey]=st.scores[storeKey]||{};
     if(scoresMap[idxStr]===val){
       delete scoresMap[idxStr];
-      delete st.scores[id][idxStr];
+      delete st.scores[storeKey][idxStr];
     }else{
       scoresMap[idxStr]=val;
-      st.scores[id][idxStr]=val;
+      st.scores[storeKey][idxStr]=val;
     }
     writeExamState(st);
     const card=container.querySelector(`[data-exam-task="${idxStr}"]`);
@@ -1347,7 +1391,7 @@ function mount(entry,stage){
   }else if(!window.MatematikONWorkbooks?.[id]){
     return;
   }
-  if(mountedId!==id){stopExamTimer();currentSlide=0;activeFilter='all';openHints=new Set();openSols=new Set();mountedId=id}
+  if(mountedId!==id){stopExamTimer();currentSlide=0;activeFilter='all';activeExamGroup='A';openHints=new Set();openSols=new Set();mountedId=id}
 
   const lessonEl=stage.querySelector(`#${CSS.escape(id)}`);
   if(!lessonEl)return;

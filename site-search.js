@@ -145,17 +145,13 @@ function readJson(key){
 
 function itemBadge(item){
   if(item.kind==='test'){
-    const ex=readJson('matematikon-exams-v1').scores?.[item.id];
-    if(ex){
-      const pts=[12,14,16,18,20,20];
-      let earned=0,graded=0;
-      pts.forEach((p,i)=>{const v=ex[String(i)];if(v==='full'){earned+=p;graded++}else if(v==='half'){earned+=Math.round(p/2);graded++}else if(v==='zero'){graded++}});
-      if(graded===6){
-        const g=earned>=85?5:earned>=70?4:earned>=55?3:earned>=40?2:1;
-        return `<span class="sr-prog">📝 ${earned}/100 · ${tx('Ocena','Оцена')} ${g}</span>`;
-      }
-      if(graded>0)return `<span class="sr-prog">📝 ${graded}/6</span>`;
-    }
+    const scores=readJson('matematikon-exams-v1').scores||{};
+    const pts=[12,14,16,18,20,20];
+    const calc=m=>{let earned=0,graded=0;pts.forEach((p,i)=>{const v=(m||{})[String(i)];if(v==='full'){earned+=p;graded++}else if(v==='half'){earned+=Math.round(p/2);graded++}else if(v==='zero'){graded++}});return{earned,graded,complete:graded===6,grade:earned>=85?5:earned>=70?4:earned>=55?3:earned>=40?2:1}};
+    const a=calc(scores[item.id]),b=calc(scores[item.id+':B']);
+    const best=(a.complete&&b.complete)?(b.earned>a.earned?b:a):(b.complete?b:(a.complete?a:(b.graded>a.graded?b:a)));
+    if(best.complete)return `<span class="sr-prog">📝 ${best.earned}/100 · ${tx('Ocena','Оцена')} ${best.grade}</span>`;
+    if(best.graded>0)return `<span class="sr-prog">📝 ${best.graded}/6</span>`;
     return '';
   }
   if(item.kind==='lesson'||item.kind==='practice'){
