@@ -21,7 +21,7 @@ REMOVED_CLASSROOM_FILES = [
     "textbook-classroom.js",
     "term2-classroom-lessons.js",
 ]
-ASSET_EXTS = {".html", ".js", ".css", ".svg", ".webmanifest"}
+ASSET_EXTS = {".html", ".js", ".css", ".svg", ".png", ".webmanifest"}
 
 errors: list[str] = []
 
@@ -80,6 +80,9 @@ def check_html_and_css_standards() -> None:
             ('property="og:title"', "og:title"),
             ('property="og:description"', "og:description"),
             ('property="og:url"', "og:url"),
+            ('property="og:image"', "og:image"),
+            ('rel="canonical"', "canonical link"),
+            ('class="skip-link"', "skip-link za pristupačnost"),
             ('name="theme-color"', "theme-color"),
             ('data-shell="tests"', "nav link Testovi"),
             ('data-shell="formulas"', "nav link Formule"),
@@ -197,8 +200,8 @@ def check_html_and_css_standards() -> None:
     ]:
         if token not in notation_css:
             fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke ({token})")
-    if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file():
-        fail("Nedostaje favicon.svg ili manifest.webmanifest")
+    if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file() or not (ROOT / "sw.js").is_file() or not (ROOT / "og-card.png").is_file():
+        fail("Nedostaje favicon.svg, manifest.webmanifest, sw.js ili og-card.png")
     else:
         manifest_txt = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
         if "školski časovi" in manifest_txt or "cas.html" in manifest_txt:
@@ -286,8 +289,8 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Written Exams + Visuals + Search + Progress + route catalog + Podsetnik
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + Labs + Search + Progress + route catalog + Podsetnik
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','interactive-labs.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
@@ -535,6 +538,26 @@ if (!podApi || typeof podApi.getAllGroups !== 'function') {
   const sampleLesson = groups.flatMap(g => g.lessons).find(l => l.id === 'deljenje-razlomaka');
   if (!sampleLesson || !podApi.matchesQuery(sampleLesson, podApi.norm('reciprocan')) || !podApi.matchesQuery(sampleLesson, podApi.norm('реципрочан'))) {
     errs.push('Podsetnik: pretraga ne pronalazi deljenje-razlomaka po upitu reciprocan/реципрочан');
+  }
+}
+
+// Validate Interactive Mini-Labs (Protractor, Fraction Number Line, Venn Lab with distinct dots)
+const labsApi = sandbox.MatematikONLabs;
+if (!labsApi || typeof labsApi.buildProtractorSvg !== 'function' || typeof labsApi.buildFractionLineSvg !== 'function' || typeof labsApi.buildVennLabSvg !== 'function') {
+  errs.push('MatematikONLabs nije učitan');
+} else {
+  const labPro = labsApi.buildProtractorSvg(65);
+  const labFrac = labsApi.buildFractionLineSvg(7, 4);
+  const labVenn = labsApi.buildVennLabSvg({ 2: 'a', 6: 'ab', 3: 'b', 5: 'out' });
+  if (!labPro.includes('<svg') || !labFrac.includes('<svg') || !labVenn.includes('<svg')) {
+    errs.push('MatematikONLabs SVG izlazi su neispravni');
+  }
+  if (!labVenn.includes('venn-dot')) {
+    errs.push('Interaktivni Venov dijagram nema zasebne tačkice (venn-dot)');
+  }
+  const vennLabTexts = (labVenn.match(/<text[^>]*>([^<]+)<\/text>/g) || []).map(t => t.replace(/<[^>]+>/g, ''));
+  if (vennLabTexts.some(t => /^\d+\s*,\s*\d+/.test(t.trim()))) {
+    errs.push('Interaktivni Venov dijagram koristi zareze umesto zasebnih tačkica');
   }
 }
 

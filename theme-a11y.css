@@ -1,6 +1,30 @@
 /* MatematikON 5 — Pristupačnost (:focus-visible, reduced-motion), Tamna tema i bedževi */
 
-/* 1. Tastaturna pristupačnost */
+/* 1. Tastaturna pristupačnost + Skip-link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 14px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 11px;
+  background: #5528c9;
+  color: #ffffff;
+  font: 800 13.5px/1.2 Manrope, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(23, 20, 46, 0.25);
+  transition: top 0.14s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+html[data-theme="dark"] .skip-link {
+  background: #c7ff55;
+  color: #141226;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

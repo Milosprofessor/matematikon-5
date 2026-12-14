@@ -1,0 +1,538 @@
+/* ==========================================================================
+   MatematikON 5 — Interaktivne mini-laboratorije (Light & Dark Theme)
+   ========================================================================== */
+.ilab-section {
+  background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ilab-card {
+  border-radius: 24px;
+  border: 1px solid #ddd4f8;
+  background: #ffffff;
+  padding: 24px;
+  box-shadow: 0 12px 32px rgba(56, 32, 130, 0.06);
+}
+
+.ilab-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ilab-mode-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f2edff;
+  border: 1px solid #dcd1fa;
+}
+
+.ilab-mode-btn {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #463b73;
+  font: 800 13px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.ilab-mode-btn.active {
+  background: #5528c9;
+  color: #ffffff;
+}
+
+.ilab-challenge-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f6f3ff;
+  border: 1px solid #d5c7fa;
+  margin-bottom: 18px;
+}
+
+.ilab-challenge-prompt {
+  font-size: 15px;
+  font-weight: 800;
+  color: #25194f;
+}
+
+.ilab-challenge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ilab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid #d4c9f5;
+  background: #ffffff;
+  color: #2f235c;
+  font: 800 13px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ilab-btn:hover {
+  background: #f1ebff;
+  border-color: #9b7bff;
+}
+
+.ilab-btn.primary {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #ffffff;
+}
+
+.ilab-btn.primary:hover {
+  background: #431da8;
+}
+
+.ilab-feedback {
+  margin: 0 0 16px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 13.8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ilab-feedback.ok {
+  background: #e6faee;
+  border: 1px solid #86efac;
+  color: #14532d;
+}
+
+.ilab-feedback.err {
+  background: #fff2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.ilab-stage {
+  border-radius: 18px;
+  border: 1px solid #e7e2f6;
+  background: #fbfaff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ilab-svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  user-select: none;
+  touch-action: none;
+}
+
+.ilab-protractor-svg {
+  max-width: 480px;
+  cursor: pointer;
+}
+
+.ilab-controls-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.ilab-controls-grid.single {
+  grid-template-columns: 1fr;
+}
+
+.ilab-slider-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8f6fe;
+  border: 1px solid #e3dcf6;
+}
+
+.ilab-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #2c2254;
+}
+
+.ilab-step-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ilab-step-btn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid #cfc4f2;
+  background: #ffffff;
+  color: #3d229c;
+  font: 800 18px/1 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.ilab-step-btn:hover {
+  background: #ece5ff;
+}
+
+.ilab-range {
+  flex: 1 1 auto;
+  accent-color: #5528c9;
+  cursor: pointer;
+}
+
+.ilab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.ilab-preset {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #dad2f4;
+  background: #ffffff;
+  color: #36296a;
+  font: 800 12.5px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.ilab-preset:hover,
+.ilab-preset.active {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #ffffff;
+}
+
+.ilab-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ilab-stat {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f7f5fc;
+  border: 1px solid #e3ddf4;
+}
+
+.ilab-stat > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #635a8a;
+  margin-bottom: 4px;
+}
+
+.ilab-stat strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #21164a;
+  line-height: 1.5;
+}
+
+/* Venn Lab specifics */
+.ilab-venn-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.ilab-venn-svg {
+  max-width: 520px;
+}
+
+.ilab-venn-zone {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.ilab-venn-zone:hover {
+  opacity: 0.92;
+}
+
+.ilab-venn-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ilab-venn-rules {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f5f2ff;
+  border: 1px solid #dbd0fa;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #2a2052;
+}
+
+.ilab-venn-rules div {
+  margin-bottom: 4px;
+}
+
+.ilab-venn-rules div:last-child {
+  margin-bottom: 0;
+}
+
+.ilab-tokens-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ilab-token {
+  min-width: 38px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 2px solid #d5c9f5;
+  background: #ffffff;
+  color: #261b4f;
+  font: 800 14px/1 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.ilab-token.selected {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(85, 40, 201, 0.25);
+}
+
+.ilab-token.placed {
+  background: #ece8fa;
+  border-color: #bdb0e8;
+  color: #53487d;
+}
+
+.ilab-token.placed.selected {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #ffffff;
+}
+
+.ilab-zone-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ilab-zone-btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #d7cdf4;
+  background: #ffffff;
+  color: #261d4a;
+  font: 800 13px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ilab-zone-btn:hover {
+  background: #efeaff;
+  border-color: #7c4dff;
+}
+
+.ilab-zone-btn.z-a { border-color: #a78bfa; }
+.ilab-zone-btn.z-ab { border-color: #38bdf8; }
+.ilab-zone-btn.z-b { border-color: #2dd4bf; }
+.ilab-zone-btn.z-out { border-color: #cbd5e1; }
+
+.ilab-venn-sets {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8f6fe;
+  border: 1px solid #e2dcf5;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #2e2652;
+}
+
+.ilab-venn-sets b {
+  color: #4b23c2;
+}
+
+/* ==========================================================================
+   Dark Theme Overrides
+   ========================================================================== */
+html[data-theme="dark"] .ilab-section {
+  background: linear-gradient(180deg, #13182b 0%, #0f1323 100%);
+  border-color: rgba(186, 198, 240, 0.16);
+}
+
+html[data-theme="dark"] .ilab-card {
+  background: #171c31;
+  border-color: rgba(167, 139, 250, 0.26);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] .ilab-mode-tabs {
+  background: #101526;
+  border-color: rgba(186, 198, 240, 0.22);
+}
+
+html[data-theme="dark"] .ilab-mode-btn {
+  color: #c7d0ee;
+}
+
+html[data-theme="dark"] .ilab-mode-btn.active {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ilab-challenge-box {
+  background: #1e2340;
+  border-color: rgba(167, 139, 250, 0.34);
+}
+
+html[data-theme="dark"] .ilab-challenge-prompt {
+  color: #f3f5ff;
+}
+
+html[data-theme="dark"] .ilab-btn {
+  background: #222947;
+  border-color: rgba(186, 198, 240, 0.26);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .ilab-btn:hover {
+  background: #2d365c;
+  border-color: #a78bfa;
+}
+
+html[data-theme="dark"] .ilab-btn.primary {
+  background: #7c4dff;
+  border-color: #9b7bff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ilab-feedback.ok {
+  background: rgba(22, 101, 52, 0.28);
+  border-color: rgba(74, 222, 128, 0.44);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .ilab-feedback.err {
+  background: rgba(153, 27, 27, 0.28);
+  border-color: rgba(248, 113, 113, 0.44);
+  color: #fecaca;
+}
+
+html[data-theme="dark"] .ilab-stage {
+  background: #101526;
+  border-color: rgba(186, 198, 240, 0.2);
+}
+
+html[data-theme="dark"] .ilab-slider-card,
+html[data-theme="dark"] .ilab-stat,
+html[data-theme="dark"] .ilab-venn-rules,
+html[data-theme="dark"] .ilab-venn-sets {
+  background: #1c223c;
+  border-color: rgba(186, 198, 240, 0.2);
+  color: #dfe4fb;
+}
+
+html[data-theme="dark"] .ilab-slider-head,
+html[data-theme="dark"] .ilab-stat strong {
+  color: #f5f7ff;
+}
+
+html[data-theme="dark"] .ilab-stat > span {
+  color: #a7b2d9;
+}
+
+html[data-theme="dark"] .ilab-step-btn,
+html[data-theme="dark"] .ilab-preset,
+html[data-theme="dark"] .ilab-token,
+html[data-theme="dark"] .ilab-zone-btn {
+  background: #232a4a;
+  border-color: rgba(186, 198, 240, 0.26);
+  color: #eef1ff;
+}
+
+html[data-theme="dark"] .ilab-preset.active,
+html[data-theme="dark"] .ilab-token.selected {
+  background: #7c4dff;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ilab-token.placed {
+  background: #14192e;
+  border-color: rgba(167, 139, 250, 0.32);
+  color: #9ba7d1;
+}
+
+html[data-theme="dark"] .ilab-token.placed.selected {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .ilab-venn-sets b {
+  color: #d7ff64;
+}
+
+html[data-theme="dark"] .ilab-range {
+  accent-color: #a78bfa;
+}
+
+/* Mobile */
+@media (max-width: 860px) {
+  .ilab-readout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ilab-venn-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ilab-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .ilab-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .ilab-section {
+    display: none !important;
+  }
+}

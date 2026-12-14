@@ -1078,11 +1078,13 @@ function render(){
   const pct=tasks.length?Math.round(doneCount/tasks.length*100):0;
 
   const quizEl=activeEntry.item[1]?activeStage.querySelector(`#${CSS.escape(activeEntry.item[1])}`):null;
+  const hasLab=Boolean(window.MatematikONLabs?.labTypeFor?.(id));
   const jumpBar=activeStage.querySelector('#lesson-jump-bar');
   if(jumpBar){
     jumpBar.innerHTML=`
       <a href="#${id}" class="jump-pill">📖 ${tx('Teorija','Теорија')}</a>
       <a href="#lekcija-prezentacija" class="jump-pill">📊 ${tx('Prezentacija (PPT)','Презентација (PPT)')}</a>
+      ${hasLab?`<a href="#lekcija-lab" class="jump-pill">🧪 ${tx('Laboratorija','Лабораторија')}</a>`:''}
       <a href="#lekcija-sveska" class="jump-pill">📓 ${tx('Rad u svesci','Рад у свесци')} <small>${doneCount}/${tasks.length}</small></a>
       ${quizEl?`<a href="#${activeEntry.item[1]}" class="jump-pill">✓ ${tx('Brzi kviz','Брзи квиз')}</a>`:''}
     `;
@@ -1136,6 +1138,7 @@ function render(){
         </div>
       </div>
     </section>
+    ${hasLab?'<div id="lesson-lab-slot"></div>':''}
 
     <section id="lekcija-sveska" class="studio-section workbook-section" aria-label="${tx('Primeri i zadaci za rad u svesci','Примери и задаци за рад у свесци')}">
       <div class="wrap">
@@ -1248,6 +1251,10 @@ function render(){
       </div>
     </section>
   `;
+
+  if(hasLab){
+    window.MatematikONLabs?.mount(id,container.querySelector('#lesson-lab-slot'));
+  }
 
   /* Ažuriranje slajda NA MESTU (bez uništavanja .ppt-window — čuva Ceo ekran!) */
   const pptWin=container.querySelector('.ppt-window');

@@ -57,6 +57,7 @@ function render(){
     const isOpen=toggle.getAttribute('aria-expanded')==='true';
     toggle.setAttribute('aria-label',script==='latn'?(isOpen?'Zatvori meni':'Otvori meni'):(isOpen?'Затвори мени':'Отвори мени'));
   }
+  document.querySelectorAll('[data-skip]').forEach(el=>{el.textContent=script==='latn'?'Preskoči na sadržaj':'Прескочи на садржај'});
   if(siteMenu)siteMenu.setAttribute('aria-label',script==='latn'?'Glavna navigacija':'Главна навигација');
   if(switchEl)switchEl.setAttribute('aria-label',script==='latn'?'Izbor pisma':'Избор писма');
   applyTheme();
@@ -85,4 +86,7 @@ window.getSiteScript=()=>script;
 window.getSiteTheme=()=>theme;
 window.renderSiteShell=render;
 render();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
 })();

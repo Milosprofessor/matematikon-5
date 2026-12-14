@@ -18,14 +18,18 @@
   - Svih **54 tema** pokriveno je na sva 3 nivoa težine (**Osnovni**, **Srednji**, **Napredni**) sa ukupno **1.272 varijante zadataka**, postupnim nagoveštajima, korak-po-korak rešenjima i adaptivnim režimom **Vežbaj slabe tačke**.
   - Siguran parser brojevnih odgovora podržava decimalni zarez/tačku, razlomke (`1/2`), mešovite brojeve (`1 1/2`), razmake hiljada i uobičajene jedinice mere (`cm`, `°`).
 - **Vežbanje, testovi i pismeni zadaci (`written-exams-data.js`):**
-  - Svih **5 testova** (*Inicijalni test* i 4 završna testa oblasti) sadrži **pravi školski pismeni test za rad u svesci** (6 višedelovnih zadataka · **45-minutni tajmer** · **100 poena** · **štampa čistog lista** · **samovrednovanje i školska ocena 1–5** sa čuvanjem u `localStorage` pod `matematikon-exams-v1`), kao i dosadašnji brzi kviz ispod.
+  - Svih **5 testova** (*Inicijalni test* i 4 završna testa oblasti) sadrži **pravi školski pismeni test za rad u svesci u dve grupe — Grupa A i Grupa B** (ukupno **60 višedelnih zadataka** · **45-minutni tajmer** · **100 poena** · **A4 štampa čistog lista sa oznakom grupe** · **zasebno čuvanje bodova i školske ocene 1–5** u `localStorage` pod `matematikon-exams-v1`), kao i brzi kviz ispod.
   - Uključene su i kompletne pripreme za **sva 4 pismena zadatka** (1., 2., 3. i 4. pismeni).
-- **PowerPoint prezentacija lekcije i Rad u svesci (`lesson-studio.js`, `lesson-visuals.js`):**
+- **PowerPoint prezentacija lekcije, Interaktivne laboratorije i Rad u svesci (`lesson-studio.js`, `lesson-visuals.js`, `interactive-labs.js`):**
   - Svaka od **59 lekcija i priprema za pismene zadatke** sadrži ugrađeni **16:9 PowerPoint prozor** (6 stilizovanih dvokolonskih slajdova po lekciji sa tematskim SVG ilustracijama, listanje tastaturom, uvećana projekcija na ceo ekran i direktno preuzimanje prave `.pptx` prezentacije sa ugrađenim PNG ilustracijama na ćirilici ili latinici).
-  - Ispod prezentacije nalazi se sekcija **Rad u svesci** sa ukupno **118 detaljno rešenih primera** (uključujući vizuelno precrtavanje pri skraćivanju razlomaka u dve boje) i **354 samostalna zadatka za svesku** u 3 nivoa težine (Osnovni, Srednji, Složeniji), sa odvojenim nagoveštajem, kompletnim postupkom korak-po-korak i praćenjem napretka u `localStorage` (`matematikon-notebook-v1`).
+  - **3 interaktivne mini-laboratorije** u 12 ključnih lekcija: **Interaktivni uglomer** (`0°–180°` sa prevlačenjem kraka i mini-izazovom), **Interaktivna brojevna poluprava za razlomke** (klizači brojilac/imenilac, skraćivanje i mešoviti zapis) i **Interaktivni Venov dijagram** (razvrstavanje brojeva sa tačkicama i živim skupovnim operacijama).
+  - Sekcija **Rad u svesci** sadrži **118 detaljno rešenih primera** (sa vizuelnim precrtavanjem pri skraćivanju razlomaka u dve boje), **354 samostalna zadatka za svesku** u 3 nivoa težine (svaki sa ≥2 koraka postupka), dugme za **A4 štampu radnog lista (PDF)** sa opcijom uključenja rešenja i vidljive **bedževe napretka** po karticama i na početnoj stranici.
+- **Podsetnik svih formula 5. razreda (`podsetnik.html`) i Globalna pretraga (`site-search.js`):**
+  - Jedna štampabilna stranica sa svim formulama, pravilima i čestim zamkama iz **54 lekcije u 5 oblasti**, sa filterom po oblasti, kompaktnim/detaljnim prikazom i A4 štampom.
+  - Brza dvojezična pretraga (`Ctrl+K` / `/`) koja prepoznaje ćirilicu, latinicu i upite bez dijakritika (`skracivanje`, `nzd`, `formule`) i uživo prikazuje bedževe napretka.
+- **Pristupačnost, SEO i Offline PWA:**
+  - `skip-link` za tastaturnu navigaciju, `:focus-visible`, `prefers-reduced-motion`, Tamna i Svetla tema, `<link rel="canonical">`, Open Graph preview kartica (`og-card.png`), SVG favicon, `manifest.webmanifest` i offline Service Worker (`sw.js`).
   - Prethodna verzija sa modulom za rad na času sačuvana je kao Git grana `backup/v1-with-classroom` i oznaka `v1.0-with-classroom`.
-- **Pristupačnost i PWA:**
-  - Tastaturni `:focus-visible`, `prefers-reduced-motion`, Tamna i Svetla tema, Open Graph deljenje, SVG favicon i `manifest.webmanifest`.
 
 ---
 
