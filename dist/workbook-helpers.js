@@ -71,12 +71,13 @@ function toCyrl(text){
         /* Srpski veznici/predlozi 'i', 'u', 'o' nikada nisu jednoslovne oznake posle imenica (npr. "količnik i ostatak", "izraz u zagradi") */
         const canFollowLabel=!/^[iuo]$/.test(tok);
         const hasMathLabel=canFollowLabel&&(/\b(?:tačk[aeiu]|prav[aeiu]|poluprav[aeiu]|duž[ie]?|ugl[aoau]|ugao|skup[au]?|centar|centr[au]|tačaka|kružnic[aeu]|slik[aeu]|vektor[au]?|stranic[aeu]|teme(?:na|nu)?|broj[aeu]?|cifr[aeu]|delilac|ostatak|količnik|poluprečnik|prečnik|os[aeiu]|simetral[aeiu]|izraz[au]?|promenljiv[aeu]|rec[ie])\s*$/i.test(prevWord)||/\b(?:os[aeiu]\s+simetrij[aeu])\s*$/i.test(prev4));
-        const isSentenceStart=prev===''||/[.!?]\s+$/.test(prev);
+        const isSentenceStart=prev===''||/[.!?]\s+$/.test(prev)||/(?:^|\s)[a-d0-9]\)\s+$/.test(prevWord);
         const isPointPred=/^\s+(?:je|su|leži|pripada|ima|i)\b/i.test(nextWord);
-        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred);
+        const isEmphaticI=tok==='I'&&/^\s+(?:u|na|od|iz|za|sa|po|do|kod|[a-zčćžšđ]{2,})\b/i.test(nextWord)&&!isPointPred&&!hasMathLabel&&!hasMathPrev&&!hasMathNext;
+        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!isEmphaticI&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred);
         if(hasMathNext||hasMathPrev||hasBracketPrev||hasMathLabel||isUpperPoint){
-          /* Reč na početku rečenice (npr. "U odeljenju", "U a)", "A za deljivost", "A koliko") -> ćirilica */
-          if(/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred&&!hasMathLabel&&!hasMathPrev){
+          /* Reč na početku rečenice (npr. "U odeljenju", "a) U svesci", "A za deljivost") -> ćirilica */
+          if((/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred&&!hasMathLabel&&!hasMathPrev)||isEmphaticI){
             tokens[i]=CHAR_MAP[tok];
           }else{
             tokens[i]=tok;

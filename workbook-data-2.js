@@ -7,7 +7,7 @@ R({
     summary:'Razlomak opisuje jednake delove celine, kao i količnik dva prirodna broja zapisan pomoću razlomačke crte.',
     goals:['Da razlikuješ brojilac, imenilac i značenje razlomačke crte','Da zapišeš količnik kao razlomak i deo celine kao razlomak','Da izračunaš razlomak od date veličine (cm, kg, din, sati) u svesci'],
     keyIdea:'Imenilac pokazuje na koliko JEDNAKIH delova je podeljena celina, a brojilac koliko smo tih delova uzeli.',
-    formula:'a : b = a/b   (b ≠ 0)   |   a/b od M = (M : b) · a',
+    formula:'a : b = a/b   (b ≠ 0)   |   a/b od M = (M : b)\u00A0·\u00A0a',
     keyFacts:['Imenilac nikada ne sme biti 0 (ne možemo deliti nulom).','Kada je brojilac jednak imeniocu (n/n), razlomak je jednak 1 celom.','Razlomačka crta ima potpuno isto značenje kao znak deljenja (:).'],
     strategy:['Uvek prvo proveri da li su delovi celine jednaki.','Da bi izračunao a/b od neke celine M, prvo podeli M sa b (jedan deo), pa pomnoži sa a.','U tekstualnim zadacima obavezno napiši jedinicu mere u odgovoru.'],
     pitfall:'Učenici često obrnu brojilac i imenilac (npr. za 3 od 5 delova napišu 5/3 umesto 3/5). Pamti: imenilac je dole i „imenuje“ na koliko delova je celina podeljena.',

@@ -115,7 +115,7 @@ function buildProtractorSvg(deg){
     const x2=cx+inner*Math.cos(a),y2=cy-inner*Math.sin(a);
     ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${tickCol}" stroke-width="${is10?1.7:is5?1.1:0.6}" opacity="${is10?0.95:is5?0.7:0.45}"/>`;
     if(d%30===0){
-      const lr=R-30;
+      const lr=R-36;
       const lx=cx+lr*Math.cos(a),ly=d===0||d===180?cy-8:cy-lr*Math.sin(a)+4;
       ticks+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="${textCol}">${d}°</text>`;
     }
@@ -143,7 +143,7 @@ function buildProtractorSvg(deg){
       <line x1="${cx}" y1="${cy}" x2="${cx+R+8}" y2="${cy}" stroke="${baseRay}" stroke-width="3.2" stroke-linecap="round"/>
       <line x1="${cx}" y1="${cy}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${info.color}" stroke-width="3.6" stroke-linecap="round"/>
       <circle cx="${cx}" cy="${cy}" r="6" fill="${ringStroke}"/>
-      <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="10.5" fill="${info.color}" stroke="#ffffff" stroke-width="2.5"/>
+      <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9" fill="${info.color}" stroke="#ffffff" stroke-width="2.4"/>
       <text x="${cx+R+14}" y="${cy+4}" font-size="13" font-weight="800" fill="${textCol}">A</text>
       <text x="${cx-4}" y="${cy+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${textCol}">O</text>
       <text x="${(cx+(R+19)*Math.cos(rad)).toFixed(1)}" y="${(cy-(R+19)*Math.sin(rad)+4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${info.color}">B</text>
@@ -333,10 +333,10 @@ function renderFractionLine(root){
   const sn=nn/g,sd=d/g;
   const whole=Math.floor(nn/d),rem=nn%d;
 
-  let kind=tx('Pravi (< 1)','Прави (< 1)');
-  if(nn===0)kind=tx('Nula (= 0)','Нула (= 0)');
-  else if(rem===0)kind=tx(`Prividan (= ${whole})`,`Привидан (= ${whole})`);
-  else if(nn>d)kind=tx('Nepravi (> 1)','Неправи (> 1)');
+  let kind=tx('Pravi <span class="math-nowrap">(&lt; 1)</span>','Прави <span class="math-nowrap">(&lt; 1)</span>');
+  if(nn===0)kind=tx('Nula <span class="math-nowrap">(= 0)</span>','Нула <span class="math-nowrap">(= 0)</span>');
+  else if(rem===0)kind=tx(`Prividan <span class="math-nowrap">(= ${whole})</span>`,`Привидан <span class="math-nowrap">(= ${whole})</span>`);
+  else if(nn>d)kind=tx('Nepravi <span class="math-nowrap">(&gt; 1)</span>','Неправи <span class="math-nowrap">(&gt; 1)</span>');
 
   let mixed='—';
   if(nn>d&&rem>0)mixed=`${whole} ${fracHtml(rem,d)}`;

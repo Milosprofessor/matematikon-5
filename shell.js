@@ -58,6 +58,8 @@ function render(){
     toggle.setAttribute('aria-label',script==='latn'?(isOpen?'Zatvori meni':'Otvori meni'):(isOpen?'Затвори мени':'Отвори мени'));
   }
   document.querySelectorAll('[data-skip]').forEach(el=>{el.textContent=script==='latn'?'Preskoči na sadržaj':'Прескочи на садржај'});
+  document.querySelectorAll('.term-latn,.sept-latn').forEach(el=>el.setAttribute('aria-hidden',String(script!=='latn')));
+  document.querySelectorAll('.term-cyrl,.sept-cyrl').forEach(el=>el.setAttribute('aria-hidden',String(script==='latn')));
   if(siteMenu)siteMenu.setAttribute('aria-label',script==='latn'?'Glavna navigacija':'Главна навигација');
   if(switchEl)switchEl.setAttribute('aria-label',script==='latn'?'Izbor pisma':'Избор писма');
   applyTheme();

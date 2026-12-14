@@ -1,4 +1,4 @@
-const CACHE_NAME='matematikon-5-v1';
+const CACHE_NAME='matematikon-5-v2';
 const CORE_URLS=[
   './',
   './index.html',
@@ -6,6 +6,7 @@ const CORE_URLS=[
   './lekcija.html',
   './pametno-vezbanje.html',
   './podsetnik.html',
+  './content.html?v=20261209h',
   './manifest.webmanifest',
   './favicon.svg',
   './og-card.png'
@@ -44,7 +45,7 @@ self.addEventListener('fetch',event=>{
           }
           return res;
         })
-        .catch(()=>caches.match(req).then(r=>r||caches.match('./index.html')))
+        .catch(()=>caches.match(req,{ignoreSearch:true}).then(r=>r||caches.match('./index.html')))
     );
     return;
   }

@@ -203,6 +203,9 @@ def check_html_and_css_standards() -> None:
     if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file() or not (ROOT / "sw.js").is_file() or not (ROOT / "og-card.png").is_file():
         fail("Nedostaje favicon.svg, manifest.webmanifest, sw.js ili og-card.png")
     else:
+        sw_txt = (ROOT / "sw.js").read_text(encoding="utf-8")
+        if "ignoreSearch" not in sw_txt or "content.html" not in sw_txt:
+            fail("sw.js: nedostaje ignoreSearch ili precache za content.html")
         manifest_txt = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
         if "školski časovi" in manifest_txt or "cas.html" in manifest_txt:
             fail("manifest.webmanifest: sadrzi zastarelu referencu na skolske casove")
@@ -322,8 +325,8 @@ function checkPair(pair, label) {
     if (/(?:праву|праве|оса|осе|осу|кружница|кружнице|кружницу|слике|симетралу|симетрале)\s+[аск][₁₂′']?(?=[\s.,;:?!\(\)\[\]]|$)/i.test(plain1)) {
       errs.push(`Matematička oznaka (a/s/k) pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
     }
-    if (/(?:^|[.!?]\s+)(?:A\s+(?:за|колико|ако|шта|како|где|онда)\b|U\s+[a-d]\))/i.test(plain1)) {
-      errs.push(`Latinično slovo (A/U) na početku ćirilične rečenice u: ${label} -> ${plain1}`);
+    if (/(?:^|[.!?]\s+)(?:A\s+(?:за|колико|ако|шта|како|где|онда)\b|U\s+[a-d]\))|[a-d0-9]\)\s+U\s+[а-яђјљњћџ]|\sI\s+у\s+[A-Z]/i.test(plain1)) {
+      errs.push(`Latinično slovo (A/U/I) u ćiriličnoj rečenici u: ${label} -> ${plain1}`);
     }
     if (/\b(?:КЛ|КП|МП|НП|МК|НБ|АН|БН|ДЕ|БО|ЦЕ|ФЕ|ОТ|ТА|ТБ|ОС|ОД|ПА|ДА|ДО|ПО|СА|АБЦДЕ|АБЦДЕФ)\b/.test(plain1) && !/ТАЧНО|ОСН/.test(plain1)) {
       errs.push(`Geometrijska oznaka pogrešno prebačena u ćirilicu u: ${label} -> ${plain1}`);
