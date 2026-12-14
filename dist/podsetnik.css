@@ -1,0 +1,770 @@
+/* ==========================================================================
+   MatematikON 5 — Podsetnik svih formula 5. razreda (Light, Dark & Print)
+   ========================================================================== */
+.podsetnik-main {
+  min-height: 75vh;
+  padding: 40px 0 96px;
+}
+
+.podsetnik-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 26px;
+  border: 1px solid #dfd7fb;
+  background: linear-gradient(135deg, #fbfaff 0%, #f1ebff 58%, #f6ffe0 100%);
+  box-shadow: 0 14px 36px rgba(61, 35, 138, 0.07);
+}
+
+.podsetnik-hero-copy {
+  max-width: 680px;
+}
+
+.podsetnik-hero-copy .eyebrow {
+  margin: 0 0 8px;
+}
+
+.podsetnik-hero-copy h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  color: var(--ink);
+}
+
+.podsetnik-hero-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.podsetnik-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.podsetnik-hero-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #d9cff7;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #36226f;
+}
+
+.podsetnik-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 240px;
+}
+
+.podsetnik-print-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  border: 1px solid #5528c9;
+  background: #5528c9;
+  color: #ffffff;
+  font: 800 14px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(85, 40, 201, 0.22);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.podsetnik-print-btn:hover {
+  background: #431da8;
+  transform: translateY(-1px);
+}
+
+.podsetnik-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #d8cef5;
+}
+
+.podsetnik-mode-btn {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #4f486f;
+  font: 800 12.5px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.podsetnik-mode-btn.active {
+  background: #5528c9;
+  color: #ffffff;
+}
+
+/* Filter + Search Controls */
+.podsetnik-controls {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(23, 20, 46, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.podsetnik-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.podsetnik-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #ded8f2;
+  background: #f7f5fc;
+  color: #362f59;
+  font: 800 13px/1.2 Manrope, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.podsetnik-tab:hover {
+  border-color: #a993f2;
+  background: #efeaff;
+}
+
+.podsetnik-tab.active {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #ffffff;
+}
+
+.podsetnik-tab small {
+  opacity: 0.85;
+  font-size: 11.5px;
+}
+
+.podsetnik-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.podsetnik-search-box {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.podsetnik-search-box span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 15px;
+}
+
+.podsetnik-search-input {
+  width: 100%;
+  padding: 11px 38px 11px 40px;
+  border-radius: 13px;
+  border: 1px solid #d9d2ee;
+  background: #fbfaff;
+  color: var(--ink);
+  font: 600 14px/1.3 Manrope, sans-serif;
+}
+
+.podsetnik-search-input:focus {
+  outline: 2px solid #7c4dff;
+  outline-offset: 1px;
+  background: #ffffff;
+}
+
+.podsetnik-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: #ece6ff;
+  color: #4422a8;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.podsetnik-result-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Area Sections */
+.podsetnik-area-section {
+  margin-top: 38px;
+}
+
+.podsetnik-area-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e7e2f5;
+}
+
+.podsetnik-area-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.podsetnik-area-num {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 15px;
+  background: var(--lav);
+  color: var(--purple);
+}
+
+.podsetnik-area-section[data-area="prirodni"] .podsetnik-area-num { background: #e8efff; color: #1d4ed8; }
+.podsetnik-area-section[data-area="deljivost"] .podsetnik-area-num { background: #fff0e0; color: #b45309; }
+.podsetnik-area-section[data-area="skupovi"] .podsetnik-area-num { background: #e3faf4; color: #0f766e; }
+.podsetnik-area-section[data-area="razlomci"] .podsetnik-area-num { background: #efe9ff; color: #5528c9; }
+.podsetnik-area-section[data-area="geometrija"] .podsetnik-area-num { background: #fcebf6; color: #be185d; }
+
+.podsetnik-area-title h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.8vw, 30px);
+  letter-spacing: -0.8px;
+  color: var(--ink);
+}
+
+.podsetnik-area-title p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.podsetnik-area-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #f3efff;
+  color: #4b23c2;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.podsetnik-area-link:hover {
+  background: #e5dcff;
+}
+
+/* Formula Grid & Cards */
+.podsetnik-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.podsetnik-main.is-compact .podsetnik-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.formula-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid #e4dff2;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(23, 20, 46, 0.04);
+  min-width: 0;
+}
+
+.formula-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.formula-card-title-wrap {
+  min-width: 0;
+}
+
+.formula-card-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6242c9;
+  margin-bottom: 3px;
+}
+
+.formula-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.formula-card-open {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: #f5f2ff;
+  border: 1px solid #e1d8fb;
+  color: #4b23c2;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.formula-card-open:hover {
+  background: #e9e0ff;
+}
+
+.formula-box {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f6f3ff 0%, #f0ebff 100%);
+  border: 1px solid #d7c9fb;
+  color: #211548;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.85;
+  overflow-x: auto;
+}
+
+.formula-box .formula-sep {
+  display: inline-block;
+  width: 2px;
+  height: 1.3em;
+  margin: 0 12px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: rgba(85, 40, 201, 0.3);
+}
+
+.formula-idea {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: #342f4f;
+}
+
+.formula-facts {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.2px;
+  line-height: 1.65;
+  color: #464063;
+}
+
+.formula-facts li {
+  margin-bottom: 4px;
+}
+
+.formula-remember {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #eefdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.formula-pitfall {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 12.8px;
+  line-height: 1.6;
+}
+
+.podsetnik-main.is-compact .formula-card {
+  padding: 15px;
+  gap: 8px;
+}
+
+.podsetnik-main.is-compact .formula-idea,
+.podsetnik-main.is-compact .formula-facts,
+.podsetnik-main.is-compact .formula-pitfall {
+  display: none;
+}
+
+.podsetnik-empty {
+  margin-top: 32px;
+  padding: 40px 24px;
+  text-align: center;
+  border-radius: 20px;
+  border: 1px dashed #cfc5ee;
+  background: #faf9fe;
+  color: var(--muted);
+}
+
+.podsetnik-empty strong {
+  display: block;
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.podsetnik-print-head {
+  display: none;
+}
+
+/* ==========================================================================
+   Dark Theme Overrides
+   ========================================================================== */
+html[data-theme="dark"] .podsetnik-hero {
+  background: linear-gradient(135deg, #171c31 0%, #221c44 65%, #19292b 100%);
+  border-color: rgba(167, 139, 250, 0.28);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] .podsetnik-hero-copy h1 {
+  color: #f6f7ff;
+}
+
+html[data-theme="dark"] .podsetnik-hero-copy p {
+  color: #c2cae6;
+}
+
+html[data-theme="dark"] .podsetnik-hero-stats span {
+  background: rgba(15, 18, 33, 0.72);
+  border-color: rgba(167, 139, 250, 0.32);
+  color: #e2dbff;
+}
+
+html[data-theme="dark"] .podsetnik-print-btn {
+  background: #7c4dff;
+  border-color: #9b7bff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .podsetnik-print-btn:hover {
+  background: #8e64ff;
+}
+
+html[data-theme="dark"] .podsetnik-mode-switch {
+  background: #14192c;
+  border-color: rgba(186, 198, 240, 0.22);
+}
+
+html[data-theme="dark"] .podsetnik-mode-btn {
+  color: #c6cfe9;
+}
+
+html[data-theme="dark"] .podsetnik-mode-btn.active {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .podsetnik-controls {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+}
+
+html[data-theme="dark"] .podsetnik-tab {
+  background: #202744;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #dde3fa;
+}
+
+html[data-theme="dark"] .podsetnik-tab:hover {
+  background: #2a3357;
+  border-color: #9b7bff;
+}
+
+html[data-theme="dark"] .podsetnik-tab.active {
+  background: #7c4dff;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .podsetnik-search-input {
+  background: #101526;
+  border-color: rgba(186, 198, 240, 0.24);
+  color: #f4f6ff;
+}
+
+html[data-theme="dark"] .podsetnik-search-input::placeholder {
+  color: #8f9bc0;
+}
+
+html[data-theme="dark"] .podsetnik-search-clear {
+  background: #262f52;
+  color: #e6eaff;
+}
+
+html[data-theme="dark"] .podsetnik-area-head {
+  border-bottom-color: rgba(186, 198, 240, 0.2);
+}
+
+html[data-theme="dark"] .podsetnik-area-section[data-area="prirodni"] .podsetnik-area-num { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+html[data-theme="dark"] .podsetnik-area-section[data-area="deljivost"] .podsetnik-area-num { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+html[data-theme="dark"] .podsetnik-area-section[data-area="skupovi"] .podsetnik-area-num { background: rgba(20, 184, 166, 0.22); color: #5eead4; }
+html[data-theme="dark"] .podsetnik-area-section[data-area="razlomci"] .podsetnik-area-num { background: rgba(124, 77, 255, 0.24); color: #d8c8ff; }
+html[data-theme="dark"] .podsetnik-area-section[data-area="geometrija"] .podsetnik-area-num { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; }
+
+html[data-theme="dark"] .podsetnik-area-link {
+  background: #222947;
+  color: #d7cbff;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+html[data-theme="dark"] .podsetnik-area-link:hover {
+  background: #2e3760;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .formula-card {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.18);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .formula-card-num {
+  color: #bfa9ff;
+}
+
+html[data-theme="dark"] .formula-card h3 {
+  color: #f4f6ff;
+}
+
+html[data-theme="dark"] .formula-card-open {
+  background: #232a4a;
+  border-color: rgba(167, 139, 250, 0.32);
+  color: #e3daff;
+}
+
+html[data-theme="dark"] .formula-card-open:hover {
+  background: #313b66;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .formula-box {
+  background: linear-gradient(135deg, #211d42 0%, #1c2444 100%);
+  border-color: rgba(167, 139, 250, 0.38);
+  color: #f7f8ff;
+}
+
+html[data-theme="dark"] .formula-box .formula-sep {
+  background: rgba(196, 181, 253, 0.44);
+}
+
+html[data-theme="dark"] .formula-idea {
+  color: #d6ddf4;
+}
+
+html[data-theme="dark"] .formula-facts {
+  color: #c2cae6;
+}
+
+html[data-theme="dark"] .formula-remember {
+  background: rgba(22, 101, 52, 0.26);
+  border-color: rgba(74, 222, 128, 0.36);
+  color: #bbf7d0;
+}
+
+html[data-theme="dark"] .formula-pitfall {
+  background: rgba(154, 52, 18, 0.26);
+  border-color: rgba(251, 146, 60, 0.38);
+  color: #fed7aa;
+}
+
+html[data-theme="dark"] .podsetnik-empty {
+  background: #171c31;
+  border-color: rgba(186, 198, 240, 0.24);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .podsetnik-main.is-compact .podsetnik-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .podsetnik-main {
+    padding: 24px 0 68px;
+  }
+
+  .podsetnik-hero {
+    padding: 22px 18px;
+  }
+
+  .podsetnik-hero-actions {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .podsetnik-controls {
+    padding: 14px;
+  }
+
+  .podsetnik-grid,
+  .podsetnik-main.is-compact .podsetnik-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-card {
+    padding: 16px;
+  }
+}
+
+/* ==========================================================================
+   Print Sheet (@media print) — A4 Podsetnik formula
+   ========================================================================== */
+@media print {
+  .site-header,
+  .site-footer,
+  .breadcrumbs,
+  .podsetnik-hero,
+  .podsetnik-controls,
+  .podsetnik-area-link,
+  .formula-card-open,
+  .site-search-backdrop {
+    display: none !important;
+  }
+
+  body,
+  html[data-theme="dark"] body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .podsetnik-main {
+    padding: 0 !important;
+  }
+
+  .podsetnik-print-head {
+    display: block !important;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #111111;
+    color: #111111;
+  }
+
+  .podsetnik-print-head strong {
+    display: block;
+    font-size: 16pt;
+    margin-bottom: 4px;
+  }
+
+  .podsetnik-print-head p {
+    margin: 0;
+    font-size: 10pt;
+    color: #333333;
+  }
+
+  .podsetnik-area-section {
+    margin-top: 16px !important;
+  }
+
+  .podsetnik-area-head {
+    break-after: avoid;
+    margin-bottom: 8px !important;
+    padding-bottom: 4px !important;
+    border-bottom: 1.5px solid #222222 !important;
+  }
+
+  .podsetnik-area-title h2 {
+    font-size: 13pt !important;
+    color: #111111 !important;
+  }
+
+  .podsetnik-area-title p {
+    display: none;
+  }
+
+  .podsetnik-grid,
+  .podsetnik-main.is-compact .podsetnik-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .formula-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    border: 1px solid #999999 !important;
+    padding: 10px 12px !important;
+    gap: 6px !important;
+    color: #111111 !important;
+  }
+
+  .formula-card h3 {
+    font-size: 10.5pt !important;
+    color: #111111 !important;
+  }
+
+  .formula-box {
+    background: #f4f4f8 !important;
+    border: 1px solid #bbbbbb !important;
+    color: #111111 !important;
+    padding: 7px 9px !important;
+    font-size: 10pt !important;
+  }
+
+  .formula-idea,
+  .formula-facts,
+  .formula-remember,
+  .formula-pitfall {
+    font-size: 8.8pt !important;
+    color: #222222 !important;
+    background: #ffffff !important;
+    border-color: #cccccc !important;
+    padding: 4px 6px !important;
+  }
+}

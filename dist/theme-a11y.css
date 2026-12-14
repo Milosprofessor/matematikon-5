@@ -128,7 +128,7 @@ html[data-theme="dark"] .menu-toggle i {
   background: #eef1ff;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1160px) {
   html[data-theme="dark"] .site-menu {
     background: #171c31;
     border-color: rgba(186, 198, 240, 0.2);
@@ -1366,3 +1366,111 @@ html[data-theme="dark"] .card-pill.exam.g4 { background: #112d42; color: #7dd3fc
 html[data-theme="dark"] .card-pill.exam.g3 { background: #362c0f; color: #fde047; border-color: #eab308; }
 html[data-theme="dark"] .card-pill.exam.g2 { background: #3c2110; color: #fdba74; border-color: #f97316; }
 html[data-theme="dark"] .card-pill.exam.g1 { background: #3d1522; color: #fda4af; border-color: #f43f5e; }
+
+/* Kartica za Podsetnik formula na početnoj stranici */
+.podsetnik-promo-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 22px 26px;
+  border-radius: 22px;
+  border: 1px solid #d9cff7;
+  background: linear-gradient(135deg, #fbfaff 0%, #f1ebff 65%, #f5ffe0 100%);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.podsetnik-promo-card:hover {
+  transform: translateY(-2px);
+  border-color: #9b7bff;
+  box-shadow: 0 14px 34px rgba(72, 44, 145, 0.12);
+}
+
+.podsetnik-promo-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.podsetnik-promo-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  border-radius: 16px;
+  background: #5528c9;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.podsetnik-promo-card h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.podsetnik-promo-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.podsetnik-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #5528c9;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] .podsetnik-promo-card {
+  background: linear-gradient(135deg, #171c31 0%, #231d47 68%, #192a2c 100%);
+  border-color: rgba(167, 139, 250, 0.34);
+}
+
+html[data-theme="dark"] .podsetnik-promo-card:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="dark"] .podsetnik-promo-icon {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .podsetnik-promo-card h3 {
+  color: #f6f7ff;
+}
+
+html[data-theme="dark"] .podsetnik-promo-card p {
+  color: #c2cae6;
+}
+
+html[data-theme="dark"] .podsetnik-promo-cta {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .podsetnik-promo-card {
+    padding: 18px;
+  }
+
+  .podsetnik-promo-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

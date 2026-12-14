@@ -1050,7 +1050,7 @@ function render(){
     medium:tasks.filter(t=>t.level==='medium').length,
     advanced:tasks.filter(t=>t.level==='advanced').length
   };
-  const visibleTasks=tasks.map((t,idx)=>Object.assign({_idx:idx},t)).filter(t=>activeFilter==='all'||t.level===activeFilter);
+  const allIndexedTasks=tasks.map((t,idx)=>Object.assign({_idx:idx},t));
 
   container.innerHTML=`
     <section id="lekcija-prezentacija" class="studio-section ppt-section" aria-label="${tx('Prezentacija lekcije','Презентација лекције')}">
@@ -1132,6 +1132,17 @@ function render(){
         </div>
 
         <div class="notebook-tasks-block">
+          <div class="worksheet-print-head">
+            <strong>MatematikON 5 — ${tx('Radni list za rad u svesci','Радни лист за рад у свесци')}</strong>
+            <div class="worksheet-print-sub">${lessonTitle} · ${areaTitle}</div>
+            <div class="worksheet-print-fields">
+              <span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span>
+              <span>${tx('Odeljenje: _______','Одељење: _______')}</span>
+              <span>${tx('Datum: _____________','Датум: _____________')}</span>
+            </div>
+            ${data.formula?`<div class="worksheet-print-formula"><b>${tx('Podsetnik','Подсетник')}:</b> ${formatMath(pick(data.formula),true)}</div>`:''}
+          </div>
+
           <div class="tasks-toolbar">
             <h3 class="studio-subheading">📓 ${tx('Zadaci za samostalan rad u svesci','Задаци за самосталан рад у свесци')}</h3>
             <div class="level-filters" role="group" aria-label="${tx('Filter po nivou težine','Филтер по нивоу тежине')}">
@@ -1142,15 +1153,24 @@ function render(){
             </div>
           </div>
 
+          <div class="worksheet-print-bar">
+            <button type="button" class="nb-print-btn" data-nb-print>🖨️ ${tx('Odštampaj radni list (PDF)','Одштампај радни лист (PDF)')}</button>
+            <label class="nb-print-opt">
+              <input type="checkbox" data-nb-print-sols>
+              <span>${tx('Uključi postupak i rešenja pri štampi','Укључи поступак и решења при штампи')}</span>
+            </label>
+          </div>
+
           <div class="notebook-task-list">
-            ${visibleTasks.map(task=>{
+            ${allIndexedTasks.map(task=>{
               const info=levelInfo(task.level);
               const key=`${id}:${task._idx}`;
               const isDone=Boolean(nbState.done[key]);
               const hintOpen=openHints.has(task._idx);
               const solOpen=openSols.has(task._idx);
+              const filteredOut=activeFilter!=='all'&&task.level!==activeFilter;
               return `
-                <article class="nb-task-card ${info.cls} ${isDone?'is-done':''}" data-nb-task="${task._idx}">
+                <article class="nb-task-card ${info.cls} ${isDone?'is-done':''} ${filteredOut?'is-filtered-out':''}" data-nb-task="${task._idx}">
                   <div class="nb-task-top">
                     <div class="nb-task-meta">
                       <span class="nb-task-num">${tx('Zadatak','Задатак')} ${task._idx+1}</span>
@@ -1162,6 +1182,7 @@ function render(){
                     </label>
                   </div>
                   <p class="nb-task-prompt">${formatMath(pick(task.prompt))}</p>
+                  <div class="nb-print-workline" aria-hidden="true">${tx('Odgovor:','Одговор:')} ________________________________________________</div>
                   <div class="nb-task-actions">
                     <button type="button" class="nb-btn hint-btn" data-nb-hint="${task._idx}" aria-expanded="${hintOpen}">💡 ${tx('Pomoć (nagoveštaj)','Помоћ (наговештај)')}</button>
                     <button type="button" class="nb-btn sol-btn" data-nb-sol="${task._idx}" aria-expanded="${solOpen}">${solOpen?tx('✕ Sakrij postupak i rešenje','✕ Сакриј поступак и решење'):tx('✓ Prikaži postupak i rešenje','✓ Прикажи поступак и решење')}</button>
@@ -1270,6 +1291,18 @@ function render(){
     if(e.key==='Escape'&&pseudoFullscreen){e.preventDefault();pseudoFullscreen=false;syncFsState()}
   });
 
+  container.querySelector('[data-nb-print]')?.addEventListener('click',()=>{
+    const withSols=Boolean(container.querySelector('[data-nb-print-sols]')?.checked);
+    document.body.classList.add('print-worksheet');
+    if(withSols)document.body.classList.add('print-with-solutions');
+    const cleanup=()=>{
+      document.body.classList.remove('print-worksheet','print-with-solutions');
+      window.removeEventListener('afterprint',cleanup);
+    };
+    window.addEventListener('afterprint',cleanup);
+    window.print();
+    setTimeout(cleanup,1800);
+  });
   container.querySelectorAll('[data-nb-filter]').forEach(btn=>btn.addEventListener('click',()=>{
     activeFilter=btn.dataset.nbFilter;
     render();

@@ -2791,7 +2791,100 @@ html[data-theme="dark"] .exam-gbtn.full.active { background: #133b25; border-col
   }
 }
 
-/* Štampa čistog lista za pismeni test (@media print) */
+/* Štampa radnog lista za svaku lekciju (Rad u svesci) */
+.worksheet-print-head,
+.nb-print-workline {
+  display: none;
+}
+
+.nb-task-card.is-filtered-out {
+  display: none;
+}
+
+.worksheet-print-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f6f3ff;
+  border: 1px solid #dfd6fb;
+}
+
+.nb-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  border: 1px solid #5528c9;
+  background: #5528c9;
+  color: #ffffff;
+  font: 800 0.88rem/1.2 Manrope, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.nb-print-btn:hover {
+  background: #431da8;
+  transform: translateY(-1px);
+}
+
+.nb-print-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #362e57;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nb-print-opt input {
+  width: 17px;
+  height: 17px;
+  accent-color: #5528c9;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .worksheet-print-bar {
+  background: #1b213a;
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+html[data-theme="dark"] .nb-print-btn {
+  background: #7c4dff;
+  border-color: #9b7bff;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nb-print-btn:hover {
+  background: #8e64ff;
+}
+
+html[data-theme="dark"] .nb-print-opt {
+  color: #d8dff6;
+}
+
+html[data-theme="dark"] .nb-print-opt input {
+  accent-color: #a78bfa;
+}
+
+@media (max-width: 760px) {
+  .worksheet-print-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nb-print-btn {
+    justify-content: center;
+  }
+}
+
+/* Štampa čistog lista za pismeni test i radni list lekcije (@media print) */
 @media print {
   .site-header,
   .site-footer,
@@ -2802,7 +2895,11 @@ html[data-theme="dark"] .exam-gbtn.full.active { background: #133b25; border-col
   .nb-task-actions,
   .nb-panel,
   .exam-self-grade,
-  .final-test {
+  .final-test,
+  .worksheet-print-bar,
+  .level-filters,
+  .nb-done-toggle,
+  .site-search-backdrop {
     display: none !important;
   }
 
@@ -2840,5 +2937,99 @@ html[data-theme="dark"] .exam-gbtn.full.active { background: #133b25; border-col
     background: #ffffff !important;
     color: #111 !important;
     margin-bottom: 12px;
+  }
+
+  /* Režim štampe radnog lista za lekciju (body.print-worksheet) */
+  body.print-worksheet,
+  html[data-theme="dark"] body.print-worksheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body.print-worksheet .source-stage > section.lesson,
+  body.print-worksheet .source-stage > section.quiz,
+  body.print-worksheet #geometry-more-root,
+  body.print-worksheet .ppt-section,
+  body.print-worksheet .workbook-section .studio-head,
+  body.print-worksheet .worked-examples-block,
+  body.print-worksheet .tasks-toolbar {
+    display: none !important;
+  }
+
+  body.print-worksheet .workbook-section {
+    background: #ffffff !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  body.print-worksheet .worksheet-print-head {
+    display: block !important;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #111111;
+    color: #111111;
+  }
+
+  body.print-worksheet .worksheet-print-head strong {
+    display: block;
+    font-size: 15.5pt;
+    margin-bottom: 4px;
+  }
+
+  body.print-worksheet .worksheet-print-sub {
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  body.print-worksheet .worksheet-print-fields {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10pt;
+    margin-bottom: 8px;
+  }
+
+  body.print-worksheet .worksheet-print-formula {
+    padding: 6px 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 6px;
+    background: #f5f5f8;
+    font-size: 10pt;
+    color: #111111;
+  }
+
+  body.print-worksheet .nb-task-card,
+  body.print-worksheet .nb-task-card.is-filtered-out {
+    display: block !important;
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #999999 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin-bottom: 12px !important;
+    padding: 12px 14px !important;
+  }
+
+  body.print-worksheet .nb-task-prompt {
+    color: #111111 !important;
+    font-size: 10.8pt !important;
+  }
+
+  body.print-worksheet:not(.print-with-solutions) .nb-print-workline {
+    display: block !important;
+    margin-top: 28px;
+    font-size: 9.8pt;
+    color: #333333;
+  }
+
+  body.print-worksheet.print-with-solutions .nb-sol-panel {
+    display: block !important;
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #f7f7fa !important;
+    border: 1px solid #cccccc !important;
+    color: #111111 !important;
+    font-size: 9.5pt !important;
   }
 }

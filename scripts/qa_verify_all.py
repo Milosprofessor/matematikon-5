@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html"]
+HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html", "podsetnik.html"]
 REMOVED_CLASSROOM_FILES = [
     "cas.html",
     "classroom.js",
@@ -82,6 +82,7 @@ def check_html_and_css_standards() -> None:
             ('property="og:url"', "og:url"),
             ('name="theme-color"', "theme-color"),
             ('data-shell="tests"', "nav link Testovi"),
+            ('data-shell="formulas"', "nav link Formule"),
             ("site-search.js", "globalna pretraga (site-search.js)"),
         ]:
             if needle not in txt:
@@ -147,6 +148,8 @@ def check_html_and_css_standards() -> None:
         ".exam-timer-box",
         ".exam-score-panel",
         ".exam-grade-pill.in-progress",
+        ".worksheet-print-bar",
+        "body.print-worksheet",
         'html[data-theme="dark"] .exam-studio-section',
         'html[data-theme="dark"] .exam-score-panel',
         "@media print",
@@ -161,9 +164,23 @@ def check_html_and_css_standards() -> None:
     studio_js = (ROOT / "lesson-studio.js").read_text(encoding="utf-8")
     if "addEventListener('fullscreenchange',render)" in studio_js or 'addEventListener("fullscreenchange",render)' in studio_js:
         fail("lesson-studio.js: fullscreenchange ne sme pozivati render() (uništava .ppt-window i odmah izlazi iz celog ekrana)")
-    for token in ["updateSlideInPlace", "svgToPngBytes", "ppt/media/"]:
+    for token in ["updateSlideInPlace", "svgToPngBytes", "ppt/media/", "data-nb-print", "print-worksheet"]:
         if token not in studio_js:
             fail(f"lesson-studio.js: nedostaje {token}")
+
+    podsetnik_css = (ROOT / "podsetnik.css").read_text(encoding="utf-8")
+    for token in [
+        ".podsetnik-hero",
+        ".formula-card",
+        ".formula-box",
+        ".formula-box .formula-sep",
+        'html[data-theme="dark"] .formula-card',
+        'html[data-theme="dark"] .formula-box',
+        "@media print",
+        ".podsetnik-print-head",
+    ]:
+        if token not in podsetnik_css:
+            fail(f"podsetnik.css: nedostaje stil/kontrast {token}")
 
     notation_css = (ROOT / "smart-notation.css").read_text(encoding="utf-8")
     for token in [
@@ -267,8 +284,8 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Written Exams + Visuals + Search + Progress + route catalog
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','site-search.js','progress.js','route-loader.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + Search + Progress + route catalog + Podsetnik
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
@@ -458,6 +475,8 @@ if (!searchApi || !Array.isArray(searchApi.ITEMS)) {
     ['paralelogram', 'paralelogram'],
     ['дељење разломака', 'deljenje-razlomaka'],
     ['venov dijagram', 'razlika-skupova'],
+    ['formule', 'podsetnik-formula'],
+    ['подсетник', 'podsetnik-formula'],
   ];
   for (const [q, expId] of searchTests) {
     const hits = searchApi.search(q).map(x => x.id);
@@ -488,6 +507,21 @@ if (!progApi || typeof progApi.examSummaryFor !== 'function' || typeof progApi.n
     if (res.earned !== expEarned || res.graded !== expGraded || res.complete !== expComplete || res.grade !== expGrade) {
       errs.push(`examSummaryFor(${JSON.stringify(scores)}) => ${JSON.stringify(res)}, očekivano earned=${expEarned}, graded=${expGraded}, complete=${expComplete}, grade=${expGrade}`);
     }
+  }
+}
+
+// Validate Podsetnik svih formula (5 areas, 54 lessons, Cyrillic/Latin/ASCII filter)
+const podApi = sandbox.MatematikONPodsetnik;
+if (!podApi || typeof podApi.getAllGroups !== 'function') {
+  errs.push('MatematikONPodsetnik nije učitan');
+} else {
+  const groups = podApi.getAllGroups();
+  const totalFormulas = groups.reduce((s, g) => s + g.lessons.length, 0);
+  if (groups.length !== 5) errs.push(`Podsetnik: očekivano 5 oblasti, nađeno ${groups.length}`);
+  if (totalFormulas !== 54) errs.push(`Podsetnik: očekivano 54 lekcije sa formulama, nađeno ${totalFormulas}`);
+  const sampleLesson = groups.flatMap(g => g.lessons).find(l => l.id === 'deljenje-razlomaka');
+  if (!sampleLesson || !podApi.matchesQuery(sampleLesson, podApi.norm('reciprocan')) || !podApi.matchesQuery(sampleLesson, podApi.norm('реципрочан'))) {
+    errs.push('Podsetnik: pretraga ne pronalazi deljenje-razlomaka po upitu reciprocan/реципрочан');
   }
 }
 

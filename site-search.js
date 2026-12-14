@@ -7,7 +7,8 @@ const AREAS={
   razlomci:L('Razlomci','Разломци'),
   geometrija:L('Geometrija','Геометрија'),
   testovi:L('Testovi','Тестови'),
-  vezbanje:L('Pametno vežbanje','Паметно вежбање')
+  vezbanje:L('Pametno vežbanje','Паметно вежбање'),
+  podsetnik:L('Podsetnik','Подсетник')
 };
 
 const CYR_TO_LAT={
@@ -111,10 +112,14 @@ const ITEMS=[
   {id:'sp-deljivost',url:'/pametno-vezbanje.html?oblast=deljivost',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Prirodni brojevi i deljivost','Паметно вежбање — Природни бројеви и дељивост'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
   {id:'sp-skupovi',url:'/pametno-vezbanje.html?oblast=skupovi',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Skupovi','Паметно вежбање — Скупови'),k:'interaktivno vezbanje nivoi venov dijagram zadaci'},
   {id:'sp-razlomci',url:'/pametno-vezbanje.html?oblast=razlomci',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Razlomci i decimalni','Паметно веžбање — Разломци и децимални'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
-  {id:'sp-geometrija',url:'/pametno-vezbanje.html?oblast=geometrija',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Geometrija','Паметно вежбање — Геометрија'),k:'interaktivno vezbanje nivoi uglovi kruznica zadaci'}
+  {id:'sp-geometrija',url:'/pametno-vezbanje.html?oblast=geometrija',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Geometrija','Паметно вежбање — Геометрија'),k:'interaktivno vezbanje nivoi uglovi kruznica zadaci'},
+
+  /* Alati i podsetnici */
+  {id:'podsetnik-formula',url:'/podsetnik.html',area:'podsetnik',kind:'tool',t:L('Podsetnik svih formula 5. razreda','Подсетник свих формула 5. разреда'),k:'formule podsetnik puskice pravila definicije stampa pdf sva pravila 5 razred'}
 ];
 
 const QUICK_CHIPS=[
+  L('Formule','Формуле'),
   L('Razlomci','Разломци'),
   L('Skraćivanje','Скраћивање'),
   L('NZD i NZS','НЗД и НЗС'),
@@ -166,7 +171,7 @@ function itemBadge(item){
 
 function searchItems(rawQuery){
   const q=norm(rawQuery);
-  if(!q)return INDEX.filter(it=>it.kind==='test'||it.kind==='smart');
+  if(!q)return INDEX.filter(it=>it.kind==='tool'||it.kind==='test'||it.kind==='smart').sort((a,b)=>(a.kind==='tool'?-1:b.kind==='tool'?1:0));
   const words=q.split(' ').filter(Boolean);
   const scored=[];
   for(const it of INDEX){
@@ -186,12 +191,14 @@ function searchItems(rawQuery){
 let modalBackdrop=null,inputEl=null,listEl=null,metaEl=null,chipsEl=null,activeIdx=0,lastResults=[],lastFocus=null;
 
 function kindIcon(kind){
+  if(kind==='tool')return '📐';
   if(kind==='test')return '📝';
   if(kind==='smart')return '✦';
   if(kind==='practice')return '✓';
   return '📘';
 }
 function kindLabel(kind){
+  if(kind==='tool')return tx('PODSETNIK','ПОДСЕТНИК');
   if(kind==='test')return tx('PISMENI TEST','ПИСМЕНИ ТЕСТ');
   if(kind==='smart')return tx('VEŽBANJE','ВЕЖБАЊЕ');
   if(kind==='practice')return tx('PRIPREMA','ПРИПРЕМА');
