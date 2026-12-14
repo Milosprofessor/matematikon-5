@@ -531,6 +531,158 @@ html[data-theme="dark"] .ilab-range {
   }
 }
 
+/* Lab 4: Osna simetrija (mreža 10x8) & Lab 5: Eratostenovo sito */
+.sym-axis-caption {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5b5280;
+}
+
+.sym-axis-caption b {
+  color: #5528c9;
+  font-weight: 800;
+}
+
+.sym-grid {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #ece7fb;
+  border: 1px solid #d5c9f5;
+}
+
+.sym-cell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid #d7cef2;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.12s ease, transform 0.1s ease;
+}
+
+.sym-cell:hover {
+  border-color: #7c4dff;
+}
+
+.sym-cell.axis-left {
+  border-right: 3px solid #5528c9;
+}
+
+.sym-cell.axis-right {
+  border-left: 3px solid #5528c9;
+}
+
+.sym-cell.on-left {
+  background: #6b3df0;
+  border-color: #5528c9;
+}
+
+.sym-cell.on-right {
+  background: #14b8a6;
+  border-color: #0d9488;
+}
+
+.sym-cell.locked {
+  cursor: default;
+}
+
+.sieve-grid {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sieve-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1.5px solid #d7cef4;
+  background: #ffffff;
+  color: #241a4d;
+  font: 800 14px/1 Manrope, sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sieve-cell.is-one {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border-style: dashed;
+}
+
+.sieve-cell.is-pivot {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #ffffff;
+}
+
+.sieve-cell.crossed {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+.sieve-cell.c2 { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+.sieve-cell.c3 { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+.sieve-cell.c5 { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
+.sieve-cell.c7 { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+.sieve-cell.selected {
+  outline: 3px solid #5528c9;
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+.sieve-info-bar {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f5f2ff;
+  border: 1px solid #dbd0fa;
+  font-size: 13.5px;
+  color: #291e52;
+}
+
+html[data-theme="dark"] .sym-axis-caption { color: #b5bfe2; }
+html[data-theme="dark"] .sym-axis-caption b { color: #c7ff55; }
+html[data-theme="dark"] .sym-grid { background: #1a2038; border-color: rgba(167, 139, 250, 0.3); }
+html[data-theme="dark"] .sym-cell { background: #111629; border-color: rgba(186, 198, 240, 0.2); }
+html[data-theme="dark"] .sym-cell.axis-left { border-right-color: #c7ff55; }
+html[data-theme="dark"] .sym-cell.axis-right { border-left-color: #c7ff55; }
+html[data-theme="dark"] .sym-cell.on-left { background: #7c4dff; border-color: #a78bfa; }
+html[data-theme="dark"] .sym-cell.on-right { background: #14b8a6; border-color: #5eead4; }
+
+html[data-theme="dark"] .sieve-cell { background: #1b223d; border-color: rgba(186, 198, 240, 0.24); color: #eef2ff; }
+html[data-theme="dark"] .sieve-cell.is-one { background: #12172a; color: #64748b; }
+html[data-theme="dark"] .sieve-cell.is-pivot { background: #7c4dff; border-color: #c7ff55; color: #ffffff; }
+html[data-theme="dark"] .sieve-cell.c2 { background: #421926; border-color: #f87171; color: #fecaca; }
+html[data-theme="dark"] .sieve-cell.c3 { background: #3f2f10; border-color: #fbbf24; color: #fde68a; }
+html[data-theme="dark"] .sieve-cell.c5 { background: #122d44; border-color: #38bdf8; color: #bae6fd; }
+html[data-theme="dark"] .sieve-cell.c7 { background: #143624; border-color: #4ade80; color: #bbf7d0; }
+html[data-theme="dark"] .sieve-cell.selected { outline-color: #c7ff55; }
+html[data-theme="dark"] .sieve-info-bar { background: #1b213c; border-color: rgba(167, 139, 250, 0.28); color: #e2e7ff; }
+
+@media (max-width: 520px) {
+  .sieve-grid { gap: 4px; }
+  .sieve-cell { font-size: 12px; border-radius: 7px; }
+}
+
 @media print {
   .ilab-section {
     display: none !important;

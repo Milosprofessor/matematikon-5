@@ -11,7 +11,16 @@ const LAB_MAP={
   'skupovi':'venn',
   'unija-presek':'venn',
   'razlika-skupova':'venn',
-  'primena-skupova':'venn'
+  'primena-skupova':'venn',
+  'osna-simetrija':'symmetry',
+  'simetrala-duzi':'symmetry',
+  'centralna-simetrija':'symmetry',
+  'sito':'sieve-nzd',
+  'prosti':'sieve-nzd',
+  'cinioci':'sieve-nzd',
+  'nzd':'sieve-nzd',
+  'nzs':'sieve-nzd',
+  'veza-nzd-nzs':'sieve-nzd'
 };
 
 function sc(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
@@ -37,7 +46,19 @@ const st={
   vennIdx:0,
   vennSelected:null,
   vennPlaced:{},
-  vennFb:null
+  vennFb:null,
+
+  symMode:'challenge',
+  symIdx:0,
+  symMirrorCells:new Set(['1,3','2,2','2,3','3,1','3,2','3,3','4,2','4,3','5,3']),
+  symUserRight:new Set(),
+  symFb:null,
+
+  snTab:'sieve',
+  snCrossed:new Set(),
+  snInspect:36,
+  snA:24,
+  snB:36
 };
 
 const ANGLE_TARGETS=[25,35,45,50,60,75,90,105,115,120,135,145,155,165];
@@ -596,6 +617,281 @@ function renderVennLab(root){
   });
 }
 
+/* ==========================================================================
+   LAB 4: Interaktivna osna simetrija (mreža 10×8 sa osom s)
+   ========================================================================== */
+const SYM_SHAPES=[
+  {name:['Jelka','Јелка'],cells:[[1,4],[2,3],[2,4],[3,2],[3,3],[3,4],[4,3],[4,4],[5,1],[5,2],[5,3],[5,4],[6,4]]},
+  {name:['Strelica','Стрелица'],cells:[[1,4],[2,3],[2,4],[3,2],[3,3],[3,4],[4,3],[4,4],[5,4]]},
+  {name:['Kućica','Кућица'],cells:[[1,4],[2,3],[2,4],[3,2],[3,3],[3,4],[4,2],[4,3],[4,4],[5,2],[5,4],[6,2],[6,3],[6,4]]},
+  {name:['Slovo T','Слово Т'],cells:[[1,1],[1,2],[1,3],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4]]}
+];
+
+function renderSymmetryLab(root){
+  const shape=SYM_SHAPES[st.symIdx%SYM_SHAPES.length];
+  const leftSet=new Set(shape.cells.map(([r,c])=>`${r},${c}`));
+  const targetRight=new Set(shape.cells.map(([r,c])=>`${r},${9-c}`));
+  const rows=8,cols=10;
+
+  let gridCells='';
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      const key=`${r},${c}`;
+      const isLeft=c<5;
+      let cls='sym-cell';
+      if(c===4)cls+=' axis-left';
+      if(c===5)cls+=' axis-right';
+      if(st.symMode==='mirror'){
+        const mKey=isLeft?key:`${r},${9-c}`;
+        if(st.symMirrorCells.has(mKey))cls+=isLeft?' on-left':' on-right';
+      }else{
+        if(isLeft){
+          if(leftSet.has(key))cls+=' on-left locked';
+        }else{
+          if(st.symUserRight.has(key))cls+=' on-right';
+        }
+      }
+      gridCells+=`<button type="button" class="${cls}" data-sym-cell="${key}" aria-label="${tx('Polje','Поље')} ${r+1}-${c+1}"></button>`;
+    }
+  }
+
+  root.innerHTML=`
+    <div class="ilab-card">
+      <div class="ilab-top-bar">
+        <div class="ilab-mode-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="${st.symMode==='challenge'}" class="ilab-mode-btn ${st.symMode==='challenge'?'active':''}" data-sym-mode="challenge">🎯 ${tx('Izazov: Preslikaj sliku','Изазов: Пресликај слику')}</button>
+          <button type="button" role="tab" aria-selected="${st.symMode==='mirror'}" class="ilab-mode-btn ${st.symMode==='mirror'?'active':''}" data-sym-mode="mirror">🪞 ${tx('Crtaj sa ogledalom','Цртај са огледалом')}</button>
+        </div>
+        <div class="ilab-challenge-actions">
+          ${st.symMode==='challenge'?`
+            <button type="button" class="ilab-btn primary" data-sym-check>✓ ${tx('Proveri simetriju','Провери симетрију')}</button>
+            <button type="button" class="ilab-btn" data-sym-next>↻ ${tx('Sledeća figura','Следећа фигура')} (${(st.symIdx%SYM_SHAPES.length)+1}/${SYM_SHAPES.length})</button>
+          `:''}
+          <button type="button" class="ilab-btn" data-sym-clear>↺ ${tx('Obriši','Обриши')}</button>
+        </div>
+      </div>
+
+      ${st.symFb?`<p class="ilab-feedback ${st.symFb.ok?'ok':'err'}">${st.symFb.msg}</p>`:''}
+
+      <div class="ilab-stage">
+        <div class="sym-axis-caption">
+          <span>${tx('Leva strana (original)','Лева страна (оригинал)')}</span>
+          <b>${tx('osa simetrije s','оса симетрије s')}</b>
+          <span>${tx('Desna strana (slika)','Десна страна (слика)')}</span>
+        </div>
+        <div class="sym-grid" role="grid" aria-label="${tx('Mreža za osnu simetriju','Мрежа за осну симетрију')}">
+          ${gridCells}
+        </div>
+        <small style="opacity:.82;text-align:center">
+          ${st.symMode==='challenge'
+            ?`${tx('Figura','Фигура')}: <b>${sc()==='latn'?shape.name[0]:shape.name[1]}</b> — ${tx('klikni kvadratiće sa DESNE strane ose s na istom rastojanju od ose!','кликни квадратиће са ДЕСНЕ стране осе s на истом растојању од осе!')}`
+            :tx('Klikni bilo koji kvadratić — ogledalska slika se automatski boji sa druge strane ose s (d(A, s) = d(A′, s)).','Кликни било који квадратић — огледалска слика се аутоматски боји са друге стране осе s (d(A, s) = d(A′, s)).')}
+        </small>
+      </div>
+    </div>
+  `;
+
+  root.querySelectorAll('[data-sym-mode]').forEach(b=>b.addEventListener('click',()=>{
+    st.symMode=b.dataset.symMode;
+    st.symFb=null;
+    renderSymmetryLab(root);
+  }));
+  root.querySelectorAll('[data-sym-cell]').forEach(btn=>btn.addEventListener('click',()=>{
+    const [r,c]=btn.dataset.symCell.split(',').map(Number);
+    if(st.symMode==='mirror'){
+      const mKey=c<5?`${r},${c}`:`${r},${9-c}`;
+      if(st.symMirrorCells.has(mKey))st.symMirrorCells.delete(mKey);
+      else st.symMirrorCells.add(mKey);
+      st.symFb=null;
+      renderSymmetryLab(root);
+    }else if(c>=5){
+      const key=`${r},${c}`;
+      if(st.symUserRight.has(key))st.symUserRight.delete(key);
+      else st.symUserRight.add(key);
+      st.symFb=null;
+      renderSymmetryLab(root);
+    }
+  }));
+  root.querySelector('[data-sym-clear]')?.addEventListener('click',()=>{
+    if(st.symMode==='mirror')st.symMirrorCells=new Set();
+    else st.symUserRight=new Set();
+    st.symFb=null;
+    renderSymmetryLab(root);
+  });
+  root.querySelector('[data-sym-next]')?.addEventListener('click',()=>{
+    st.symIdx=(st.symIdx+1)%SYM_SHAPES.length;
+    st.symUserRight=new Set();
+    st.symFb=null;
+    renderSymmetryLab(root);
+  });
+  root.querySelector('[data-sym-check]')?.addEventListener('click',()=>{
+    let missing=0,extra=0;
+    targetRight.forEach(k=>{if(!st.symUserRight.has(k))missing++});
+    st.symUserRight.forEach(k=>{if(!targetRight.has(k))extra++});
+    if(missing===0&&extra===0){
+      st.symFb={ok:true,msg:`✓ ${tx('Savršena osna simetrija! Svaki kvadratić je na potpuno istom rastojanju od ose s.','Савршена осна симетрија! Сваки квадратић је на потпуно истом растојању од осе s.')}`};
+    }else{
+      st.symFb={ok:false,msg:`✗ ${tx('Još malo! Nedostaje','Још мало! Недостаје')} <b>${missing}</b> ${tx('kvadratića, a viška je','квадратића, а вишка је')} <b>${extra}</b>. ${tx('Broji kvadratiće od ljubičaste linije s nalevo i isto toliko nadesno!','Броји квадратиће од љубичасте линије s налево и исто толико надесно!')}`};
+    }
+    renderSymmetryLab(root);
+  });
+}
+
+/* ==========================================================================
+   LAB 5: Interaktivno Eratostenovo sito (1–60) & Vizuelni NZD / NZS
+   ========================================================================== */
+function factorize(n){
+  const res=[];
+  let x=n,d=2;
+  while(d*d<=x){
+    while(x%d===0){res.push(d);x/=d}
+    d++;
+  }
+  if(x>1)res.push(x);
+  return res;
+}
+function formatFactorPower(arr){
+  if(!arr.length)return '1';
+  const sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  const counts=[];
+  arr.forEach(p=>{if(counts.length&&counts[counts.length-1][0]===p)counts[counts.length-1][1]++;else counts.push([p,1])});
+  return counts.map(([p,e])=>e===1?String(p):`${p}${String(e).split('').map(ch=>sup[ch]).join('')}`).join(' · ');
+}
+function buildPrimeVennSvg(a,b){
+  const dark=isDark();
+  const fa=factorize(a),fb=factorize(b);
+  const onlyA=[],both=[],onlyB=[];
+  const fbCopy=fb.slice();
+  fa.forEach(p=>{
+    const idx=fbCopy.indexOf(p);
+    if(idx>=0){both.push(p);fbCopy.splice(idx,1)}
+    else onlyA.push(p);
+  });
+  fbCopy.forEach(p=>onlyB.push(p));
+
+  const frameBg=dark?'#151a30':'#ffffff';
+  const frameStroke=dark?'rgba(186,198,240,0.28)':'#d4c9f5';
+  const colA=dark?'#a78bfa':'#5528c9';
+  const colB=dark?'#2dd4bf':'#0f766e';
+  const dotCol=dark?'#e9edff':'#1f1745';
+  const textCol=dark?'#f4f6ff':'#1f1745';
+
+  const slotsA=[[130,104],[164,132],[124,158],[162,184],[116,126]];
+  const slotsAB=[[258,104],[258,136],[258,168],[258,198],[242,152]];
+  const slotsB=[[364,104],[340,132],[380,158],[344,184],[388,126]];
+  const drawGroup=(list,slots)=>list.map((p,i)=>{
+    const pos=slots[i%slots.length];
+    return `<g class="venn-dot"><circle cx="${pos[0]}" cy="${pos[1]}" r="3.4" fill="${dotCol}"/><text x="${pos[0]+8}" y="${pos[1]+4.5}" font-size="14" font-weight="800" fill="${textCol}">${p}</text></g>`;
+  }).join('');
+
+  return `
+    <svg class="ilab-svg ilab-venn-svg" viewBox="0 0 520 250" role="img" aria-label="${tx('Venov dijagram prostih činilaca za','Венов дијаграм простих чинилаца за')} ${a} ${tx('i','и')} ${b}">
+      <rect x="8" y="8" width="504" height="234" rx="18" fill="${frameBg}" stroke="${frameStroke}" stroke-width="1.8"/>
+      <circle cx="195" cy="134" r="88" fill="${colA}" fill-opacity="${dark?0.2:0.12}" stroke="${colA}" stroke-width="2.5"/>
+      <circle cx="325" cy="134" r="88" fill="${colB}" fill-opacity="${dark?0.2:0.12}" stroke="${colB}" stroke-width="2.5"/>
+      <text x="118" y="52" font-size="16" font-weight="800" fill="${colA}">${a}</text>
+      <text x="396" y="52" font-size="16" font-weight="800" fill="${colB}">${b}</text>
+      <text x="260" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="${dark?'#d7ff64':'#4b23c2'}">${tx('Zajednički (NZD)','Заједнички (НЗД)')}</text>
+      ${drawGroup(onlyA,slotsA)}
+      ${drawGroup(both,slotsAB)}
+      ${drawGroup(onlyB,slotsB)}
+    </svg>
+  `;
+}
+
+function renderSieveNzdLab(root){
+  const primesUpTo60=new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59]);
+  const sievePrimes=[2,3,5,7];
+  const crossedMap={};
+  sievePrimes.forEach(p=>{
+    if(st.snCrossed.has(p)){
+      for(let m=p*2;m<=60;m+=p){if(!crossedMap[m])crossedMap[m]=p}
+    }
+  });
+  const remainingCount=Array.from({length:59},(_,i)=>i+2).filter(n=>!crossedMap[n]).length;
+
+  const ins=st.snInspect;
+  const insFactors=factorize(ins);
+  const insKind=ins===1?tx('Nije ni prost ni složen','Није ни прост ни сложен'):(primesUpTo60.has(ins)?tx('Prost broj (samo 2 delioca: 1 i sam sebe)','Прост број (само 2 делиоца: 1 и сам себе)'):tx(`Složen broj: ${ins} = ${formatFactorPower(insFactors)}`,`Сложен број: ${ins} = ${formatFactorPower(insFactors)}`));
+
+  const a=st.snA,b=st.snB,g=gcd(a,b),l=(a/g)*b;
+
+  root.innerHTML=`
+    <div class="ilab-card">
+      <div class="ilab-top-bar">
+        <div class="ilab-mode-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="${st.snTab==='sieve'}" class="ilab-mode-btn ${st.snTab==='sieve'?'active':''}" data-sn-tab="sieve">🔢 ${tx('Eratostenovo sito (1–60)','Ератостеново сито (1–60)')}</button>
+          <button type="button" role="tab" aria-selected="${st.snTab==='nzd'}" class="ilab-mode-btn ${st.snTab==='nzd'?'active':''}" data-sn-tab="nzd">🔗 ${tx('Vizuelni NZD i NZS','Визуелни НЗД и НЗС')}</button>
+        </div>
+        ${st.snTab==='sieve'?`
+        <div class="ilab-challenge-actions">
+          ${sievePrimes.map(p=>`<button type="button" class="ilab-btn ${st.snCrossed.has(p)?'primary':''}" data-sn-cross="${p}">×${p} ${st.snCrossed.has(p)?'✓':''}</button>`).join('')}
+          <button type="button" class="ilab-btn" data-sn-reset>↺ ${tx('Reset','Ресет')}</button>
+        </div>`:''}
+      </div>
+
+      ${st.snTab==='sieve'?`
+        <div class="ilab-stage">
+          <div class="sieve-grid">
+            ${Array.from({length:60},(_,i)=>i+1).map(n=>{
+              const cBy=crossedMap[n];
+              const isOne=n===1;
+              const isPrimePivot=sievePrimes.includes(n)&&st.snCrossed.has(n);
+              const cls=`sieve-cell ${isOne?'is-one':''} ${cBy?`crossed c${cBy}`:''} ${isPrimePivot?'is-pivot':''} ${ins===n?'selected':''}`;
+              return `<button type="button" class="${cls}" data-sn-num="${n}">${n}</button>`;
+            }).join('')}
+          </div>
+          <div class="sieve-info-bar">
+            <span><b>${ins}</b> → ${insKind}</span>
+            <span>${tx('Neprecrtano brojeva (2–60)','Непрецртано бројева (2–60)')}: <b>${remainingCount}</b> ${st.snCrossed.size===4?`✓ (${tx('svih 17 prostih!','свих 17 простих!')})`:''}</span>
+          </div>
+        </div>
+      `:`
+        <div class="ilab-stage">
+          ${buildPrimeVennSvg(a,b)}
+        </div>
+        <div class="ilab-controls-grid">
+          <div class="ilab-slider-card">
+            <div class="ilab-slider-head"><span>${tx('Prvi broj a','Први број a')}</span><span>${a} = ${formatFactorPower(factorize(a))}</span></div>
+            <div class="ilab-step-row">
+              <button type="button" class="ilab-step-btn" data-sn-a="-1">−</button>
+              <input type="range" class="ilab-range" min="2" max="96" step="1" value="${a}" data-sn-a-range aria-label="a">
+              <button type="button" class="ilab-step-btn" data-sn-a="1">+</button>
+            </div>
+          </div>
+          <div class="ilab-slider-card">
+            <div class="ilab-slider-head"><span>${tx('Drugi broj b','Други број b')}</span><span>${b} = ${formatFactorPower(factorize(b))}</span></div>
+            <div class="ilab-step-row">
+              <button type="button" class="ilab-step-btn" data-sn-b="-1">−</button>
+              <input type="range" class="ilab-range" min="2" max="96" step="1" value="${b}" data-sn-b-range aria-label="b">
+              <button type="button" class="ilab-step-btn" data-sn-b="1">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="ilab-readout-grid">
+          <div class="ilab-stat"><span>${tx('NZD(a, b) — presek','НЗД(a, b) — пресек')}</span><strong>${g}${g===1?' ('+tx('uzaj. prosti','узај. прости')+')':''}</strong></div>
+          <div class="ilab-stat"><span>${tx('NZS(a, b) — unija','НЗС(a, b) — унија')}</span><strong>${l}</strong></div>
+          <div class="ilab-stat"><span>${tx('NZD · NZS','НЗД · НЗС')}</span><strong>${g} · ${l} = ${g*l}</strong></div>
+          <div class="ilab-stat"><span>${tx('Provera a · b','Провера a · b')}</span><strong>${a} · ${b} = ${a*b} ✓</strong></div>
+        </div>
+      `}
+    </div>
+  `;
+
+  root.querySelectorAll('[data-sn-tab]').forEach(btn=>btn.addEventListener('click',()=>{st.snTab=btn.dataset.snTab;renderSieveNzdLab(root)}));
+  root.querySelectorAll('[data-sn-cross]').forEach(btn=>btn.addEventListener('click',()=>{
+    const p=Number(btn.dataset.snCross);
+    if(st.snCrossed.has(p))st.snCrossed.delete(p);else st.snCrossed.add(p);
+    renderSieveNzdLab(root);
+  }));
+  root.querySelector('[data-sn-reset]')?.addEventListener('click',()=>{st.snCrossed=new Set();renderSieveNzdLab(root)});
+  root.querySelectorAll('[data-sn-num]').forEach(btn=>btn.addEventListener('click',()=>{st.snInspect=Number(btn.dataset.snNum);renderSieveNzdLab(root)}));
+  root.querySelector('[data-sn-a-range]')?.addEventListener('input',e=>{st.snA=Number(e.target.value);renderSieveNzdLab(root)});
+  root.querySelector('[data-sn-b-range]')?.addEventListener('input',e=>{st.snB=Number(e.target.value);renderSieveNzdLab(root)});
+  root.querySelectorAll('[data-sn-a]').forEach(btn=>btn.addEventListener('click',()=>{st.snA=Math.max(2,Math.min(96,st.snA+Number(btn.dataset.snA)));renderSieveNzdLab(root)}));
+  root.querySelectorAll('[data-sn-b]').forEach(btn=>btn.addEventListener('click',()=>{st.snB=Math.max(2,Math.min(96,st.snB+Number(btn.dataset.snB)));renderSieveNzdLab(root)}));
+}
+
 function mount(id,container){
   const type=labTypeFor(id);
   if(!type||!container)return false;
@@ -614,6 +910,16 @@ function mount(id,container){
       eyebrow:tx('INTERAKTIVNA LABORATORIJA · SKUPOVI','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · СКУПОВИ'),
       title:tx('Interaktivni Venov dijagram','Интерактивни Венов дијаграм'),
       desc:tx('Rasporedi brojeve u prave zone skupa A i skupa B sa zasebnim tačkicama i uživo prati uniju, presek i razliku skupova.','Распореди бројеве у праве зоне скупа A и скупа B са засебним тачкицама и уживо прати унију, пресек и разлику скупова.')
+    },
+    symmetry:{
+      eyebrow:tx('INTERAKTIVNA LABORATORIJA · GEOMETRIJA','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · ГЕОМЕТРИЈА'),
+      title:tx('Laboratorija za osnu simetriju','Лабораторија за осну симетрију'),
+      desc:tx('Preslikaj zadate figure preko ose simetrije s ili slobodno crtaj sa ogledalom i proveri da je svaka tačka jednako udaljena od ose.','Пресликај задате фигуре преко осе симетрије s или слободно цртај са огледалом и провери да је свака тачка једнако удаљена од осе.')
+    },
+    'sieve-nzd':{
+      eyebrow:tx('INTERAKTIVNA LABORATORIJA · DELJIVOST','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · ДЕЉИВОСТ'),
+      title:tx('Eratostenovo sito i vizuelni NZD / NZS','Ератостеново сито и визуелни НЗД / НЗС'),
+      desc:tx('Precrtaj sadržaoce prostih brojeva u situ od 1 do 60 ili istraži rastavljanje na proste činioce, NZD i NZS kroz Venov dijagram.','Прецртај садржаоце простих бројева у ситу од 1 до 60 или истражи растављање на просте чиниоце, НЗД и НЗС кроз Венов дијаграм.')
     }
   }[type];
 
@@ -635,6 +941,8 @@ function mount(id,container){
   if(type==='protractor')renderProtractor(mountEl);
   else if(type==='fraction-line')renderFractionLine(mountEl);
   else if(type==='venn')renderVennLab(mountEl);
+  else if(type==='symmetry')renderSymmetryLab(mountEl);
+  else if(type==='sieve-nzd')renderSieveNzdLab(mountEl);
   return true;
 }
 
@@ -648,8 +956,10 @@ if(typeof MutationObserver!=='undefined'&&document.documentElement){
     if(type==='protractor')renderProtractor(el);
     else if(type==='fraction-line')renderFractionLine(el);
     else if(type==='venn')renderVennLab(el);
+    else if(type==='symmetry')renderSymmetryLab(el);
+    else if(type==='sieve-nzd')renderSieveNzdLab(el);
   }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 
-window.MatematikONLabs={LAB_MAP,labTypeFor,mount,buildProtractorSvg,buildFractionLineSvg,buildVennLabSvg};
+window.MatematikONLabs={LAB_MAP,labTypeFor,mount,buildProtractorSvg,buildFractionLineSvg,buildVennLabSvg,buildPrimeVennSvg};
 })();

@@ -3,7 +3,59 @@ const NOTEBOOK_KEY='matematikon-notebook-v1';
 const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set();
-let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A';
+let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45,speakingBtn=null;
+
+function mathToSpeech(raw){
+  return String(raw||'')
+    .replace(/<br\s*\/?>/gi,'. ')
+    .replace(/<[^>]+>/g,' ')
+    .replace(/(\d+)\s*\/\s*(\d+)/g,'$1 kroz $2')
+    .replace(/·/g,' puta ')
+    .replace(/:/g,' podeljeno sa ')
+    .replace(/[−-]/g,' minus ')
+    .replace(/=/g,' jednako ')
+    .replace(/≤/g,' manje ili jednako ')
+    .replace(/≥/g,' veće ili jednako ')
+    .replace(/≠/g,' različito od ')
+    .replace(/°/g,' stepeni ')
+    .replace(/[′']/g,' minuta ')
+    .replace(/∈/g,' pripada ')
+    .replace(/∉/g,' ne pripada ')
+    .replace(/∪/g,' unija ')
+    .replace(/∩/g,' presek ')
+    .replace(/∖/g,' bez ')
+    .replace(/⇒/g,' sledi ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function stopSpeech(){
+  try{window.speechSynthesis?.cancel()}catch(e){}
+  if(speakingBtn){
+    speakingBtn.classList.remove('is-speaking');
+    speakingBtn.textContent='🔊 '+tx('Pročitaj','Прочитај');
+    speakingBtn=null;
+  }
+}
+function toggleSpeech(rawText,btn){
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+  if(speakingBtn===btn){stopSpeech();return}
+  stopSpeech();
+  const utter=new SpeechSynthesisUtterance(mathToSpeech(rawText));
+  utter.lang='sr-RS';
+  utter.rate=0.94;
+  try{
+    const voices=window.speechSynthesis.getVoices()||[];
+    const sr=voices.find(v=>/^(?:sr|hr|bs)/i.test(v.lang));
+    if(sr)utter.voice=sr;
+  }catch(e){}
+  speakingBtn=btn;
+  btn.classList.add('is-speaking');
+  btn.textContent='⏹ '+tx('Zaustavi','Заустави');
+  utter.onend=()=>{if(speakingBtn===btn)stopSpeech()};
+  utter.onerror=()=>{if(speakingBtn===btn)stopSpeech()};
+  try{window.speechSynthesis.speak(utter)}catch(e){stopSpeech()}
+}
+function hasTts(){return typeof window!=='undefined'&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
@@ -763,7 +815,7 @@ function renderWrittenExam(id,exam,container){
   const totalPts=tasks.reduce((acc,t)=>acc+(Number(t.points)||0),0)||100;
   if(examTimerForId!==storeKey){
     stopExamTimer();
-    examSecondsLeft=(exam.durationMin||45)*60;
+    examSecondsLeft=(examTimerMode||exam.durationMin||45)*60;
     examTimerForId=storeKey;
   }
   const exState=readExamState();
@@ -855,12 +907,18 @@ function renderWrittenExam(id,exam,container){
             <p class="exam-advice">💡 ${pick(exam.advice)}</p>
           </div>
           <aside class="exam-timer-box" aria-label="${tx('Tajmer za pismeni test','Тајмер за писмени тест')}">
-            <span class="exam-timer-label">⏱ ${tx('Simulacija časa (45 min)','Симулација часа (45 мин)')}</span>
-            <strong class="exam-timer-clock ${examSecondsLeft===0?'expired':examSecondsLeft<=600?'warn':''}" data-exam-clock>${formatExamClock(examSecondsLeft)}</strong>
+            <span class="exam-timer-label">⏱ ${examTimerMode===0?tx('Slobodan tempo (bez tajmera)','Слободан темпо (без тајмера)'):tx(`Simulacija časa (${examTimerMode} min)`,`Симулација часа (${examTimerMode} мин)`)}</span>
+            <div class="exam-timer-modes" role="group" aria-label="${tx('Izbor trajanja testa','Избор трајања теста')}">
+              <button type="button" class="exam-mode-chip ${examTimerMode===45?'active':''}" data-exam-timer-mode="45">45 ${tx('min','мин')}</button>
+              <button type="button" class="exam-mode-chip ${examTimerMode===60?'active':''}" data-exam-timer-mode="60">60 ${tx('min','мин')}</button>
+              <button type="button" class="exam-mode-chip ${examTimerMode===0?'active':''}" data-exam-timer-mode="0">${tx('Bez tajmera','Без тајмера')}</button>
+            </div>
+            <strong class="exam-timer-clock ${examTimerMode===0?'free':(examSecondsLeft===0?'expired':examSecondsLeft<=600?'warn':'')}" data-exam-clock>${examTimerMode===0?'∞':formatExamClock(examSecondsLeft)}</strong>
+            ${examTimerMode>0?`
             <div class="exam-timer-actions">
               <button type="button" class="ppt-action-btn primary" data-exam-timer-toggle>${examTimerRunning?'⏸ '+tx('Pauza','Пауза'):'▶ '+tx('Pokreni','Покрени')}</button>
               <button type="button" class="ppt-action-btn" data-exam-timer-reset>↺ ${tx('Reset','Ресет')}</button>
-            </div>
+            </div>`:''}
             <button type="button" class="ppt-action-btn exam-print-btn" data-exam-print>🖨 ${tx('Odštampaj list za test','Одштампај лист за тест')}</button>
           </aside>
         </div>
@@ -902,6 +960,7 @@ function renderWrittenExam(id,exam,container){
                 <div class="nb-task-actions">
                   <button type="button" class="nb-btn hint-btn" data-nb-hint="${idx}" aria-expanded="${hintOpen}">💡 ${tx('Pomoć (nagoveštaj)','Помоћ (наговештај)')}</button>
                   <button type="button" class="nb-btn sol-btn" data-nb-sol="${idx}" aria-expanded="${solOpen}">${solOpen?tx('✕ Sakrij postupak i bodovanje','✕ Сакриј поступак и бодовање'):tx('✓ Prikaži ceo postupak i bodovanje','✓ Прикажи цео поступак и бодовање')}</button>
+                  ${hasTts()?`<button type="button" class="nb-btn tts-btn" data-tts-exam="${idx}">🔊 ${tx('Pročitaj','Прочитај')}</button>`:''}
                 </div>
                 <div class="nb-panel nb-hint-panel" data-nb-hint-panel="${idx}" ${hintOpen?'':'hidden'}>
                   <strong>💡 ${tx('Nagoveštaj:','Наговештај:')}</strong>
@@ -962,11 +1021,24 @@ function renderWrittenExam(id,exam,container){
       }
     },1000);
   });
+  container.querySelectorAll('[data-exam-timer-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+    const mode=Number(btn.dataset.examTimerMode);
+    if(mode===examTimerMode)return;
+    stopExamTimer();
+    examTimerMode=mode;
+    examSecondsLeft=(mode||45)*60;
+    render();
+  }));
   container.querySelector('[data-exam-timer-reset]')?.addEventListener('click',()=>{
     stopExamTimer();
-    examSecondsLeft=(exam.durationMin||45)*60;
+    examSecondsLeft=(examTimerMode||exam.durationMin||45)*60;
     updateClockUi();
   });
+  container.querySelectorAll('[data-tts-exam]').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.ttsExam);
+    const task=tasks[idx];
+    if(task)toggleSpeech(pick(task.prompt),btn);
+  }));
   container.querySelector('[data-exam-print]')?.addEventListener('click',()=>{window.print()});
 
   /* Prebacivanje između Grupe A i Grupe B */
@@ -1040,6 +1112,11 @@ function renderWrittenExam(id,exam,container){
     panel.hidden=!open;
     if(open)openHints.add(idx);else openHints.delete(idx);
     btn.setAttribute('aria-expanded',String(open));
+  }));
+  container.querySelectorAll('[data-tts-nb]').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.ttsNb);
+    const task=tasks[idx];
+    if(task)toggleSpeech(pick(task.prompt),btn);
   }));
   container.querySelectorAll('[data-nb-sol]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.nbSol);
@@ -1233,6 +1310,7 @@ function render(){
                   <div class="nb-task-actions">
                     <button type="button" class="nb-btn hint-btn" data-nb-hint="${task._idx}" aria-expanded="${hintOpen}">💡 ${tx('Pomoć (nagoveštaj)','Помоћ (наговештај)')}</button>
                     <button type="button" class="nb-btn sol-btn" data-nb-sol="${task._idx}" aria-expanded="${solOpen}">${solOpen?tx('✕ Sakrij postupak i rešenje','✕ Сакриј поступак и решење'):tx('✓ Prikaži postupak i rešenje','✓ Прикажи поступак и решење')}</button>
+                    ${hasTts()?`<button type="button" class="nb-btn tts-btn" data-tts-nb="${task._idx}">🔊 ${tx('Pročitaj','Прочитај')}</button>`:''}
                   </div>
                   <div class="nb-panel nb-hint-panel" data-nb-hint-panel="${task._idx}" ${hintOpen?'':'hidden'}>
                     <strong>💡 ${tx('Nagoveštaj:','Наговештај:')}</strong>
@@ -1374,6 +1452,11 @@ function render(){
     panel.hidden=!open;
     if(open)openHints.add(idx);else openHints.delete(idx);
     btn.setAttribute('aria-expanded',String(open));
+  }));
+  container.querySelectorAll('[data-tts-nb]').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.ttsNb);
+    const task=tasks[idx];
+    if(task)toggleSpeech(pick(task.prompt),btn);
   }));
   container.querySelectorAll('[data-nb-sol]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.nbSol);

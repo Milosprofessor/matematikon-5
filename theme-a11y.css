@@ -1434,6 +1434,25 @@ html[data-theme="dark"] .card-pill.exam.g1 { background: #3d1522; color: #fda4af
   font-size: 26px;
 }
 
+.podsetnik-promo-card.olymp-promo {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #fffdf5 0%, #f5efff 60%, #fff4cc 100%);
+  border-color: #e7d49e;
+}
+
+.podsetnik-promo-icon.olymp-icon {
+  background: #d97706;
+}
+
+html[data-theme="dark"] .podsetnik-promo-card.olymp-promo {
+  background: linear-gradient(135deg, #171c31 0%, #241b4a 60%, #2e2614 100%);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+html[data-theme="dark"] .podsetnik-promo-icon.olymp-icon {
+  background: #d97706;
+}
+
 .podsetnik-promo-card h3 {
   margin: 0 0 4px;
   font-size: 20px;

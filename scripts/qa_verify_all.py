@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html", "podsetnik.html"]
+HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html", "podsetnik.html", "takmicenje.html"]
 REMOVED_CLASSROOM_FILES = [
     "cas.html",
     "classroom.js",
@@ -284,6 +284,7 @@ const pnCases = [
   ['12', 12], ['3,5', 3.5], ['3.5', 3.5], ['-4,25', -4.25], ['−7', -7],
   ['12 cm', 12], ['45°', 45], ['1 200', 1200], ['1/2', 0.5], ['3 / 4', 0.75],
   ['1 1/2', 1.5], ['2 3/4', 2.75], ['12 см', 12],
+  ['x = 7', 7], ['a=14', 14], ['45 stepeni', 45], ['60 dinara', 60], ["45° 30'", 45.5], ['3:4', 0.75],
   ['3+2', NaN], ['1,2,3', NaN], ['1/0', NaN], ['abc', NaN], ['', NaN], ['5 i 6', NaN]
 ];
 for (const [inp, exp] of pnCases) {
@@ -292,8 +293,8 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Written Exams + Visuals + Labs + Search + Progress + route catalog + Podsetnik
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','interactive-labs.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + Labs + Search + Progress + route catalog + Podsetnik + Takmicenje
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','interactive-labs.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js','takmicenje.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
@@ -487,6 +488,12 @@ if (!searchApi || !Array.isArray(searchApi.ITEMS)) {
     ['venov dijagram', 'razlika-skupova'],
     ['formule', 'podsetnik-formula'],
     ['подсетник', 'podsetnik-formula'],
+    ['jednacina', 'jednacine'],
+    ['merenje ugla', 'merenje-crtanje-uglova'],
+    ['skratiti', 'prosirivanje-skracivanje'],
+    ['razlomki', 'pojam-razlomka'],
+    ['kako se skracuju razlomci', 'prosirivanje-skracivanje'],
+    ['takmicenje', 'takmicenje-5'],
   ];
   for (const [q, expId] of searchTests) {
     const hits = searchApi.search(q).map(x => x.id);
@@ -552,16 +559,36 @@ if (!labsApi || typeof labsApi.buildProtractorSvg !== 'function' || typeof labsA
   const labPro = labsApi.buildProtractorSvg(65);
   const labFrac = labsApi.buildFractionLineSvg(7, 4);
   const labVenn = labsApi.buildVennLabSvg({ 2: 'a', 6: 'ab', 3: 'b', 5: 'out' });
-  if (!labPro.includes('<svg') || !labFrac.includes('<svg') || !labVenn.includes('<svg')) {
+  const labPrimeVenn = labsApi.buildPrimeVennSvg(24, 36);
+  if (!labPro.includes('<svg') || !labFrac.includes('<svg') || !labVenn.includes('<svg') || !labPrimeVenn.includes('<svg')) {
     errs.push('MatematikONLabs SVG izlazi su neispravni');
   }
-  if (!labVenn.includes('venn-dot')) {
+  if (!labVenn.includes('venn-dot') || !labPrimeVenn.includes('venn-dot')) {
     errs.push('Interaktivni Venov dijagram nema zasebne tačkice (venn-dot)');
+  }
+  if (labsApi.labTypeFor('osna-simetrija') !== 'symmetry' || labsApi.labTypeFor('sito') !== 'sieve-nzd') {
+    errs.push('Nedostaju nove laboratorije symmetry / sieve-nzd');
   }
   const vennLabTexts = (labVenn.match(/<text[^>]*>([^<]+)<\/text>/g) || []).map(t => t.replace(/<[^>]+>/g, ''));
   if (vennLabTexts.some(t => /^\d+\s*,\s*\d+/.test(t.trim()))) {
     errs.push('Interaktivni Venov dijagram koristi zareze umesto zasebnih tačkica');
   }
+}
+
+// Validate Takmičarski kutak (15 Olympiad tasks, Cyrillic/Latin & math formatting)
+const olympApi = sandbox.MatematikONOlympiad;
+if (!olympApi || !Array.isArray(olympApi.TASKS) || olympApi.TASKS.length !== 15) {
+  errs.push(`Takmičarski kutak: očekivano 15 zadataka, nađeno ${olympApi?.TASKS?.length}`);
+} else {
+  olympApi.TASKS.forEach((t, i) => {
+    checkPair(t.title, `olymp[${i}].title`);
+    checkPair(t.prompt, `olymp[${i}].prompt`);
+    checkPair(t.hint1, `olymp[${i}].hint1`);
+    checkPair(t.hint2, `olymp[${i}].hint2`);
+    checkPair(t.answer, `olymp[${i}].answer`);
+    if (!Array.isArray(t.steps) || t.steps.length < 3) errs.push(`olymp[${i}]: očekivano bar 3 koraka`);
+    else t.steps.forEach((st, si) => checkPair(st, `olymp[${i}].steps[${si}]`));
+  });
 }
 
 // Generate sample PPTX binaries in Cyrillic and Latin (sa ugrađenim PNG ilustracijama i skraćivanjem)
