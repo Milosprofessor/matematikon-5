@@ -301,7 +301,11 @@ function syncActive(){
 
 function renderModalCopy(){
   if(!modalBackdrop)return;
-  if(inputEl)inputEl.placeholder=tx('Pretraži lekcije, formule, pojmove ili testove (npr. skraćivanje, NZS, uglovi)…','Претражи лекције, формуле, појмове или тестове (нпр. скраћивање, НЗС, углови)…');
+  modalBackdrop.setAttribute('aria-label',tx('Pretraga sajta MatematikON 5','Претрага сајта MatematikON 5'));
+  if(inputEl){
+    inputEl.placeholder=tx('Pretraži lekcije, formule, pojmove ili testove (npr. skraćivanje, NZS, uglovi)…','Претражи лекције, формуле, појмове или тестове (нпр. скраћивање, НЗС, углови)…');
+    inputEl.setAttribute('aria-label',tx('Pretraga lekcija i testova','Претрага лекција и тестова'));
+  }
   const closeBtn=modalBackdrop.querySelector('[data-search-close]');
   if(closeBtn)closeBtn.setAttribute('aria-label',tx('Zatvori pretragu','Затвори претрагу'));
   const foot=modalBackdrop.querySelector('.search-modal-foot');

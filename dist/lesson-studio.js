@@ -127,8 +127,9 @@ function formatMath(input,isFormula=false){
     const FRAC_RE='<span class="math-fraction"><span>[^<]*<\\/span><span>[^<]*<\\/span><\\/span>';
     s=s.replace(new RegExp('(^|[\\s(„])(\\d{1,3})\\s+('+FRAC_RE+')([.,;:?!])?','g'),(_,pre,whole,fr,punct)=>`${pre}<span class="math-nowrap">${whole} ${fr}${punct||''}</span>`);
     s=s.replace(new RegExp('('+FRAC_RE+')([.,;:?!])(?!<\\/span>)','g'),'<span class="math-nowrap">$1$2</span>');
-    /* 6. Vizuelno precrtavanje pri skraćivanju (~15^1, ~4_1, ~~8^2, ~~4_1) */
+    /* 6. Vizuelno precrtavanje pri skraćivanju (~15^1, ~4_1, ~~8^2, ~~4_1) i čuvanje NZS/NZD zapisa u jednoj liniji */
     s=formatCancelTokens(s);
+    s=s.replace(/(?<![A-Za-zА-Яа-яЂђЈјЉљЊњЋћЏџ])((?:НЗС|НЗД|NZS|NZD)\([^()]{1,24}\))/g,'<span class="math-nowrap">$1</span>');
     if(isFormula){
       s=s.replace(/\s{2,}\|\s{2,}/g,'<span class="formula-sep" aria-hidden="true"></span>');
       s=s.replace(/\(([a-z]\s*≠\s*0(?:,\s*[a-z]\s*≠\s*0)*)\)/g,'<span class="formula-cond">($1)</span>');

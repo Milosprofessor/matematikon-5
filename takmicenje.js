@@ -269,8 +269,8 @@ function render(){
         <h1>🏆 ${tx('Takmičarski kutak','Такмичарски кутак')}</h1>
         <p>${tx('15 pažljivo odabranih autorskih zadataka ranga Opštinskog i Okružnog takmičenja iz svih 5 oblasti — sa po 2 postupna nagoveštaja i detaljnim dokazom za svesku.','15 пажљиво одабраних ауторских задатака ранга Општинског и Окружног такмичења из свих 5 области — са по 2 поступна наговештаја и детаљним доказом за свеску.')}</p>
         <div class="olymp-hero-stats">
-          <span>🏅 8 ${tx('Opštinski nivo','Општински ниво')}</span>
-          <span>🏆 7 ${tx('Okružni nivo','Окружни ниво')}</span>
+          <span>🏅 ${TASKS.filter(t=>t.rank==='opstinsko').length} ${tx('Opštinski nivo','Општински ниво')}</span>
+          <span>🏆 ${TASKS.filter(t=>t.rank==='okruzno').length} ${tx('Okružni nivo','Окружни ниво')}</span>
           <span>💡 2 ${tx('postupna nagoveštaja po zadatku','поступна наговештаја по задатку')}</span>
         </div>
       </div>

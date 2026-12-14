@@ -131,7 +131,8 @@ def math_to_serbian_cyrillic(raw: str) -> str:
 
     s = re.sub(r"(^|[\s;:])([a-fабвгд])\)", repl_subitem, s)
 
-    # 3. Special multi-digit-letter patterns like 5а2b, 3a4b, 7x2y (divisibility digit templates)
+    # 3. Special multi-digit-letter patterns like 5а2b, 47аб, 3a4b (divisibility digit templates)
+    cyrl_digit_letters = {"а": "а", "б": "бе", "в": "ве", "г": "ге", "д": "де", "х": "икс"}
     def repl_digit_template(m: re.Match) -> str:
         tok = m.group(0)
         pieces = []
@@ -142,6 +143,8 @@ def math_to_serbian_cyrillic(raw: str) -> str:
                 pieces.append(LOWER_NAMES[ch])
             elif ch in UPPER_NAMES:
                 pieces.append(UPPER_NAMES[ch])
+            elif ch.lower() in cyrl_digit_letters:
+                pieces.append(cyrl_digit_letters[ch.lower()])
             else:
                 pieces.append(ch)
         return " ".join(pieces)
@@ -150,8 +153,15 @@ def math_to_serbian_cyrillic(raw: str) -> str:
                lambda m: repl_digit_template(m) if re.search(r"\d[a-zA-Zабвгдхxy]|[a-zA-Zабвгдхxy]\d", m.group(0)) else m.group(0),
                s)
 
-    # 4. Clock times like 7:30, 08:15 (no spaces around colon, preceded by у/од/до)
+    # 4. Clock times like 7:30, 08:15 (no spaces around colon)
     s = re.sub(r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{int(m.group(1))} часова и {int(m.group(2))} минута" if int(m.group(2)) > 0 else f"{int(m.group(1))} часова", s)
+
+    # 4b. Division colon with spaces on BOTH sides (runs BEFORE fraction/symbol expansion so
+    # "3/5 : 9/10" matches cleanly, while "∉: 6" or "Ен Ем: имају" never falsely match!)
+    s = re.sub(r"([0-9)a-z\]])\s+:\s+([0-9(a-z\[])", r"\1 подељено са \2", s)
+
+    # 4c. Prose slash separator between Serbian words ("правац / смер / дужину") -> ", или "
+    s = re.sub(r"([а-шА-ШЂђЈјЉљЊњЋћЏџ])\s+/\s+([а-шА-ШЂђЈјЉљЊњЋћЏџ])", r"\1, \2", s)
 
     # 5. NZD / NZS with parentheses: НЗД(72, 120, 180)
     def repl_nzd(m: re.Match) -> str:
@@ -228,7 +238,25 @@ def math_to_serbian_cyrillic(raw: str) -> str:
     # 9. Decimal numbers: "3,5" -> "3 зарез 5" (only when comma directly between digits)
     s = re.sub(r"(\d),(\d)", r"\1 зарез \2", s)
 
-    # 10. Segment lengths |AB|, |OA|, etc.
+    # 10. Segment lengths |AB|, |OA|, etc. (avoid "дужина дужина дужи" or "дужи дужина дужи")
+    s = re.sub(
+        r"\b(дужине)\s+\|([A-Z][A-Z0-9′₀₁₂]{1,4})\|\s+и\s+\|([A-Z][A-Z0-9′₀₁₂]{1,4})\|",
+        lambda m: f"{m.group(1)} дужи {spell_geo_seq(m.group(2))} и {spell_geo_seq(m.group(3))}",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(
+        r"\b(дужи)\s+\|([A-Z][A-Z0-9′₀₁₂]{1,4})\|",
+        lambda m: f"{m.group(1)} {spell_geo_seq(m.group(2))}",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(
+        r"\b(дужина|дужину|дужине)\s+\|([A-Z][A-Z0-9′₀₁₂]{1,4})\|",
+        lambda m: f"{m.group(1)} дужи {spell_geo_seq(m.group(2))}",
+        s,
+        flags=re.IGNORECASE,
+    )
     s = re.sub(
         r"(израчунај|одреди|нађи)\s+\|([A-Z][A-Z0-9′₀₁₂]{1,4})\|",
         lambda m: f"{m.group(1)} дужину дужи {spell_geo_seq(m.group(2))}",
@@ -252,6 +280,9 @@ def math_to_serbian_cyrillic(raw: str) -> str:
 
     # 12. Blanks ___
     s = re.sub(r"_{2,}", " празно поље ", s)
+
+    # 12c. Avoid "угао угао" / "угла угао" when text already says "угао ∠PQR"
+    s = re.sub(r"\b(угао|угла|углу|углом|углове|углова)\s*∠", r"\1 ", s, flags=re.IGNORECASE)
 
     # 13. Mathematical & geometric symbols
     symbol_replacements = [
@@ -285,8 +316,6 @@ def math_to_serbian_cyrillic(raw: str) -> str:
     for sym, word in symbol_replacements:
         s = s.replace(sym, word)
 
-    # Division colon with spaces around it (e.g. "87 : 9", "(x + 14) : 6")
-    s = re.sub(r"([0-9)\w])\s+:\s+([0-9(\w])", r"\1 подељено са \2", s)
     # Standalone slash if any left
     s = s.replace("/", " кроз ")
 
@@ -483,12 +512,18 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None, help="Limit number of clips (for testing)")
     ap.add_argument("--concurrency", type=int, default=8, help="Concurrent TTS workers")
     ap.add_argument("--force", action="store_true", help="Overwrite existing MP3 files")
+    ap.add_argument("--keys", type=str, default=None, help="Comma-separated list of specific task keys to regenerate")
     args = ap.parse_args()
 
     tasks = load_all_tasks()
     print(f"Loaded {len(tasks)} tasks from MatematikON 5.")
     converted = validate_all_texts(tasks)
     print(f"Validation OK: 0 stray Latin characters or unmapped math symbols across all {len(converted)} tasks!")
+
+    if args.keys:
+        wanted = {k.strip() for k in args.keys.split(",") if k.strip()}
+        converted = [item for item in converted if item[0] in wanted]
+        print(f"Filtered to {len(converted)} specific keys: {[x[0] for x in converted]}")
 
     if args.dry_run:
         # Print 20 diverse samples covering all areas
