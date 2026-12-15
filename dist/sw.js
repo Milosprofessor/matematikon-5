@@ -1,4 +1,4 @@
-const CACHE_NAME='matematikon-5-v8';
+const CACHE_NAME='matematikon-5-v9';
 const CORE_URLS=[
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE_URLS=[
   './pametno-vezbanje.html',
   './podsetnik.html',
   './takmicenje.html',
+  './izvestaj.html',
   './content.html?v=20261209h',
   './manifest.webmanifest',
   './favicon.svg',

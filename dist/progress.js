@@ -57,10 +57,8 @@ if(cat){
 }
 testIds.forEach(tid=>{if(examSummaryFor(tid,ex).complete)doneExams++});
 let strip=hero.querySelector('.home-stats-strip');
-if(doneLessons||totalNb||doneExams){
-  if(!strip){strip=document.createElement('div');strip.className='home-stats-strip';card.insertAdjacentElement('afterend',strip)}
-  strip.innerHTML=`<span>📘 <b>${doneLessons}/${totalLessons}</b> ${text('lekcija','лекција')}</span><span>📓 <b>${totalNb}</b> ${text('u svesci','у свесци')}</span><span>📝 <b>${doneExams}/5</b> ${text('pismenih','писмених')}</span>`;
-}else if(strip){strip.remove()}
+if(!strip){strip=document.createElement('div');strip.className='home-stats-strip';card.insertAdjacentElement('afterend',strip)}
+strip.innerHTML=`${(doneLessons||totalNb||doneExams)?`<span>📘 <b>${doneLessons}/${totalLessons}</b> ${text('lekcija','лекција')}</span><span>📓 <b>${totalNb}</b> ${text('u svesci','у свесци')}</span><span>📝 <b>${doneExams}/5</b> ${text('pismenih','писмених')}</span>`:''}<a class="home-report-link" href="/izvestaj.html">📊 ${text('Moj izveštaj napretka','Мој извештај напретка')} →</a>`;
 document.querySelectorAll('.area-card').forEach(ac=>{
   const href=ac.getAttribute('href')||'';
   let meta=ac.querySelector('.area-card-meta');

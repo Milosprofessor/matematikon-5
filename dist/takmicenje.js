@@ -67,14 +67,20 @@ const RAW_TASKS=[
   {
     id:'ol-04',area:'deljivost',rank:'opstinsko',
     title:'Kombinovana deljivost sa 36',
-    prompt:'Odredi sve četvorocifrene brojeve oblika 3a4b koji su deljivi brojem 36.',
+    prompt:[
+      'Odredi sve četvorocifrene brojeve oblika 3a4b koji su deljivi brojem 36.',
+      'Одреди све четвороцифрене бројеве облика 3a4b који су дељиви бројем 36.'
+    ],
     hint1:'Pošto je 36 = 4 · 9 i NZD(4, 9) = 1, broj mora biti istovremeno deljiv sa 4 i sa 9.',
-    hint2:'Iz deljivosti sa 4 dvocifreni završetak 4b može biti 40, 44 ili 48 — za svako b odredi cifru a tako da zbir cifara bude deljiv sa 9.',
+    hint2:[
+      'Iz deljivosti sa 4 dvocifreni završetak 4b može biti 40, 44 ili 48 — za svako b odredi cifru a tako da zbir cifara bude deljiv sa 9.',
+      'Из дељивости са 4 двоцифрени завршетак 4b може бити 40, 44 или 48 — за свако b одреди цифру a тако да збир цифара буде дељив са 9.'
+    ],
     steps:[
-      'Broj 3a4b deljiv je sa 36 ako i samo ako je deljiv sa 4 i sa 9 (jer su 4 i 9 uzajamno prosti).',
-      'Deljivost sa 4 traži da 4b bude deljivo sa 4 ⇒ b ∈ {0, 4, 8}.',
-      'Za b = 0: zbir cifara 3 + a + 4 + 0 = 7 + a deljiv sa 9 ⇒ a = 2 (broj 3 240).',
-      'Za b = 4: 11 + a deljiv sa 9 ⇒ a = 7 (broj 3 744). Za b = 8: 15 + a deljiv sa 9 ⇒ a = 3 (broj 3 348).'
+      ['Broj 3a4b deljiv je sa 36 ako i samo ako je deljiv sa 4 i sa 9 (jer su 4 i 9 uzajamno prosti).','Број 3a4b дељив је са 36 ако и само ако је дељив са 4 и са 9 (јер су 4 и 9 узајамно прости).'],
+      ['Deljivost sa 4 traži da 4b bude deljivo sa 4 ⇒ b ∈ {0, 4, 8}.','Дељивост са 4 тражи да 4b буде дељиво са 4 ⇒ b ∈ {0, 4, 8}.'],
+      ['Za b = 0: zbir cifara 3 + a + 4 + 0 = 7 + a deljiv sa 9 ⇒ a = 2 (broj 3 240).','За b = 0: збир цифара 3 + a + 4 + 0 = 7 + a дељив са 9 ⇒ a = 2 (број 3 240).'],
+      ['Za b = 4: 11 + a deljiv sa 9 ⇒ a = 7 (broj 3 744). Za b = 8: 15 + a deljiv sa 9 ⇒ a = 3 (broj 3 348).','За b = 4: 11 + a дељив са 9 ⇒ a = 7 (број 3 744). За b = 8: 15 + a дељив са 9 ⇒ a = 3 (број 3 348).']
     ],
     answer:'Tri broja: 3 240, 3 348 i 3 744.'
   },

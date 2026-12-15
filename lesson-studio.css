@@ -3149,3 +3149,71 @@ html[data-theme="dark"] .nb-print-opt input {
     font-size: 9.5pt !important;
   }
 }
+
+/* Ciljano vežbanje baš ove lekcije CTA na dnu sveske */
+.lesson-practice-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #271b4e, #3f2878);
+  color: #ffffff;
+  border: 1px solid rgba(199, 255, 85, 0.32);
+  box-shadow: 0 14px 36px rgba(39, 27, 78, 0.16);
+}
+.lesson-practice-kicker {
+  display: block;
+  color: #c7ff55;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+}
+.lesson-practice-cta h3 {
+  margin: 5px 0 6px;
+  font-size: 20px;
+  color: #ffffff;
+}
+.lesson-practice-cta p {
+  margin: 0;
+  color: #ddd6f4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lesson-practice-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 13px;
+  background: #c7ff55;
+  color: #1f2d06;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lesson-practice-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(199, 255, 85, 0.28);
+}
+@media (max-width: 760px) {
+  .lesson-practice-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+  .lesson-practice-btn {
+    width: 100%;
+  }
+}
+@media print {
+  .lesson-practice-cta {
+    display: none !important;
+  }
+}

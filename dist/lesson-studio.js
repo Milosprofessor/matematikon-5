@@ -1262,6 +1262,16 @@ function render(){
               `;
             }).join('')}
           </div>
+          ${(!activeEntry.item[3]&&activeEntry.area&&activeEntry.area!=='testovi')?`
+            <div class="lesson-practice-cta">
+              <div>
+                <span class="lesson-practice-kicker">✦ ${tx('PAMETNO VEŽBANJE BAŠ OVE LEKCIJE','ПАМЕТНО ВЕЖБАЊЕ БАШ ОВЕ ЛЕКЦИЈЕ')}</span>
+                <h3>${tx('Proveri znanje iz lekcije','Провери знање из лекције')} „${lessonTitle}“</h3>
+                <p>${tx('Pokreni ciljanu sesiju zadataka isključivo iz ove teme — na osnovnom, srednjem ili naprednom nivou.','Покрени циљану сесију задатака искључиво из ове теме — на основном, средњем или напредном нивоу.')}</p>
+              </div>
+              <a class="lesson-practice-btn" href="/pametno-vezbanje.html?oblast=${encodeURIComponent(activeEntry.area)}&tema=${encodeURIComponent(id)}">🎯 ${tx('Vežbaj baš ovu lekciju','Вежбај баш ову лекцију')} →</a>
+            </div>
+          `:''}
         </div>
       </div>
     </section>

@@ -6,3 +6,61 @@
 @media(max-width:760px){.smart-area-card{padding:20px}.smart-area-card>div:first-child{gap:12px}.smart-area-actions{display:grid}.smart-area-actions a{width:100%}.smart-topic-stats li{align-items:flex-start;flex-direction:column;gap:2px}.smart-practice-page{padding:28px 0 65px}.smart-practice-page .breadcrumbs{margin-bottom:24px}.smart-head h1{font-size:40px;letter-spacing:-2px}.level-grid{grid-template-columns:1fr;gap:11px}.level-card{min-height:0;padding:19px}.level-card strong{margin-top:9px;font-size:20px}.weak-start{align-items:stretch;flex-direction:column}.practice-session-head{align-items:flex-start}.practice-session-head h1{font-size:29px}.smart-question-card{padding:19px;border-radius:19px}.practice-prompt{font-size:18px}.practice-choices{grid-template-columns:1fr}.practice-answer-form>div{grid-template-columns:minmax(0,1fr) auto}.practice-answer-form button{grid-column:1/-1;width:100%}.question-actions{align-items:stretch;flex-direction:column-reverse}.new-variant,.next-practice{width:100%;min-height:46px}.practice-result{padding:22px 17px}.practice-result h1{font-size:53px}.result-metrics.smart{grid-template-columns:1fr}.practice-diagram{min-height:125px;padding:8px}.practice-diagram svg{max-height:180px}}
 .practice-diagram .smart-venn rect{fill:#f8f6ff}.practice-diagram .smart-venn circle:first-of-type{fill:rgba(145,107,230,.28)}.practice-diagram .smart-venn circle:nth-of-type(2){fill:rgba(189,234,69,.3)}.practice-diagram .smart-venn circle.venn-dot{fill:#2f2351;stroke:none}.practice-diagram .smart-venn text.venn-el{text-anchor:start;font-size:18px;font-weight:800}.practice-diagram .image-shape{stroke:#7449d8;stroke-dasharray:7 4}.practice-diagram .dashed{stroke-dasharray:5 5}.practice-choices button,.practice-prompt{overflow-wrap:anywhere}
 .practice-diagram .strip-filled{fill:rgba(110,65,211,.68);stroke:#4f2dac}.practice-diagram .strip-empty{fill:#fff;stroke:#4f2dac}.practice-diagram .strip-frame{fill:#fff;stroke:#4f2dac}.practice-diagram .grid{stroke:#ded7ef;stroke-width:1}.practice-diagram .candidate-point{fill:#c7ff55;stroke:#2f2351}.practice-diagram .move-vector{stroke:#6d3ed1;stroke-width:5}.practice-diagram marker path{fill:#2f2351;stroke:none}@media(min-width:761px){.practice-choices:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Ciljano vežbanje lekcije (&tema), Moja sveska grešaka i Priprema za 1.-4. pismeni */
+.topic-focus-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:18px 22px;border:1.5px solid #9b7bff;border-radius:18px;background:linear-gradient(135deg,#f3ecff,#ffffff);box-shadow:0 10px 28px rgba(85,40,201,.09)}
+.topic-focus-kicker{display:block;color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.9px}
+.topic-focus-banner strong{display:block;margin-top:4px;color:var(--ink);font-size:19px}
+.topic-focus-banner p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.topic-focus-clear{flex:0 0 auto;min-height:42px;padding:9px 15px;border:1px solid #cdbcf7;border-radius:11px;background:#fff;color:var(--purple);font:800 13px Manrope;cursor:pointer;white-space:nowrap}
+.topic-focus-clear:hover{background:#f3ecff}
+.practice-pills-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.level-pill.topic-pill{background:#ece6ff;color:#4a23b5}
+.level-pill.mistakes-pill{background:#ffe8d6;color:#9a3412}
+.mistakes-start{border-color:#f6c7a5;background:#fffaf5}
+.mistakes-start.ready button{background:#c2410c}
+.mistakes-start.ready button:hover{background:#9a3412}
+.result-mistakes-btn{background:#c2410c!important;color:#fff!important}
+
+.pismeni-prep-section{margin-top:24px;padding:24px;border:1px solid #d7ccf3;border-radius:22px;background:linear-gradient(180deg,#ffffff,#f7f3ff);box-shadow:0 14px 40px rgba(45,28,96,.08)}
+.pismeni-prep-kicker{display:inline-block;color:var(--purple);font-size:11.5px;font-weight:800;letter-spacing:.9px}
+.pismeni-prep-head h2{margin:6px 0 6px;font-size:24px;letter-spacing:-.5px;color:var(--ink)}
+.pismeni-prep-head p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.pismeni-prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.pismeni-prep-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #ded5f4;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .16s,border-color .16s,box-shadow .16s}
+.pismeni-prep-card:hover{transform:translateY(-2px);border-color:#9b7bff;box-shadow:0 12px 30px rgba(85,40,201,.11)}
+.pismeni-prep-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pismeni-num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--purple);color:#fff;font-size:15px;font-weight:800}
+.pismeni-pill{padding:5px 10px;border-radius:999px;background:#f2ecff;color:#4a23b5;font-size:11.5px;font-weight:800}
+.pismeni-pill.done{background:#e7f9c4;color:#35560b}
+.pismeni-prep-card h3{margin:2px 0 0;font-size:17px;letter-spacing:-.2px;color:var(--ink)}
+.pismeni-prep-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.pismeni-go{margin-top:auto;padding-top:4px;color:var(--purple);font-size:13px;font-weight:800}
+
+html[data-theme="dark"] .topic-focus-banner{background:linear-gradient(135deg,#211942,#171a2d);border-color:rgba(167,139,250,.5)}
+html[data-theme="dark"] .topic-focus-kicker{color:#c4b5fd}
+html[data-theme="dark"] .topic-focus-banner strong{color:#f4f3ff}
+html[data-theme="dark"] .topic-focus-banner p{color:#b9c2e0}
+html[data-theme="dark"] .topic-focus-clear{background:#242144;border-color:rgba(167,139,250,.45);color:#ddd6fe}
+html[data-theme="dark"] .topic-focus-clear:hover{background:#312b5a}
+html[data-theme="dark"] .level-pill.topic-pill{background:rgba(139,92,246,.25);color:#ddd6fe}
+html[data-theme="dark"] .level-pill.mistakes-pill{background:rgba(249,115,22,.22);color:#fdba74}
+html[data-theme="dark"] .mistakes-start{background:#231b1b;border-color:rgba(251,146,60,.4)}
+html[data-theme="dark"] .pismeni-prep-section{background:linear-gradient(180deg,#181a2e,#14172a);border-color:rgba(155,123,255,.32)}
+html[data-theme="dark"] .pismeni-prep-kicker{color:#c7ff55}
+html[data-theme="dark"] .pismeni-prep-head h2{color:#f4f3ff}
+html[data-theme="dark"] .pismeni-prep-head p{color:#b7c0de}
+html[data-theme="dark"] .pismeni-prep-card{background:#1d2138;border-color:rgba(167,139,250,.28);color:#f4f3ff}
+html[data-theme="dark"] .pismeni-prep-card:hover{border-color:#a78bfa}
+html[data-theme="dark"] .pismeni-prep-card h3{color:#f4f3ff}
+html[data-theme="dark"] .pismeni-prep-card p{color:#b7c0de}
+html[data-theme="dark"] .pismeni-pill{background:rgba(139,92,246,.24);color:#ddd6fe}
+html[data-theme="dark"] .pismeni-pill.done{background:rgba(163,230,53,.2);color:#d9f99d}
+html[data-theme="dark"] .pismeni-go{color:#c7ff55}
+
+@media(max-width:760px){
+  .topic-focus-banner{flex-direction:column;align-items:stretch}
+  .topic-focus-clear{width:100%}
+  .pismeni-prep-section{padding:18px}
+  .pismeni-prep-grid{grid-template-columns:1fr}
+}

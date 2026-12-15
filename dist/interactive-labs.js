@@ -20,7 +20,11 @@ const LAB_MAP={
   'cinioci':'sieve-nzd',
   'nzd':'sieve-nzd',
   'nzs':'sieve-nzd',
-  'veza-nzd-nzs':'sieve-nzd'
+  'veza-nzd-nzs':'sieve-nzd',
+  'decimalni-zapis':'decimal-grid',
+  'zaokruzivanje-decimalnih':'decimal-grid',
+  'sabiranje-decimalnih':'decimal-grid',
+  'oduzimanje-decimalnih':'decimal-grid'
 };
 
 function sc(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
@@ -58,8 +62,24 @@ const st={
   snCrossed:new Set(),
   snInspect:36,
   snA:24,
-  snB:36
+  snB:36,
+
+  decCount:40,
+  decChallenge:null,
+  decScore:0,
+  decFb:null
 };
+
+const DEC_TARGETS=[
+  {val:40,labelLatn:'0,4 (pa uporedi sa 0,04!)',labelCyrl:'0,4 (па упореди са 0,04!)'},
+  {val:4,labelLatn:'0,04 (samo 4 stotine)',labelCyrl:'0,04 (само 4 стотине)'},
+  {val:75,labelLatn:'3/4 (tri četvrtine)',labelCyrl:'3/4 (три четвртине)'},
+  {val:25,labelLatn:'0,25 (jedna četvrtina)',labelCyrl:'0,25 (једна четвртина)'},
+  {val:20,labelLatn:'1/5 (jedna petina)',labelCyrl:'1/5 (једна петина)'},
+  {val:35,labelLatn:'0,35 (3 desetine i 5 stotina)',labelCyrl:'0,35 (3 десетине и 5 стотина)'},
+  {val:60,labelLatn:'3/5 (šest desetina)',labelCyrl:'3/5 (шест десетина)'},
+  {val:8,labelLatn:'0,08 (osam stotina)',labelCyrl:'0,08 (осам стотина)'}
+];
 
 const ANGLE_TARGETS=[25,35,45,50,60,75,90,105,115,120,135,145,155,165];
 const FRAC_TARGETS=[
@@ -99,6 +119,138 @@ const VENN_CHALLENGES=[
     inB:x=>x%2===0
   }
 ];
+
+/* ============================================================================
+   LAB 6: DECIMALNA MREŽA 10×10 (RAZLOMAK ↔ DECIMALNI BROJ ↔ PROCENAT)
+============================================================================ */
+function formatDecSr(hundredths){
+  if(hundredths===100)return {full:'1,00',short:'1'};
+  const d=Math.floor(hundredths/10),c=hundredths%10;
+  const full=`0,${d}${c}`;
+  const short=c===0?(d===0?'0':`0,${d}`):full;
+  return {full,short};
+}
+
+function renderDecimalGridLab(root){
+  const k=Math.max(0,Math.min(100,st.decCount));
+  const dec=formatDecSr(k);
+  const g=k===0?100:gcd(k,100);
+  const redN=k/g,redD=100/g;
+  const tenths=Math.floor(k/10),hundredths=k%10;
+  const fracSimple=k===0?'0':k===100?'1':(redD===100?fracHtml(k,100):`${fracHtml(k,100)} = ${fracHtml(redN,redD)}`);
+  const decDisplay=dec.full===dec.short?dec.full:`${dec.full} = ${dec.short}`;
+  const presets=[
+    {v:4,lbl:'0,04'},{v:40,lbl:'0,4'},{v:25,lbl:'0,25 (1/4)'},
+    {v:50,lbl:'0,5 (1/2)'},{v:75,lbl:'0,75 (3/4)'},{v:35,lbl:'0,35'},{v:100,lbl:'1,00'}
+  ];
+
+  // Build 10x10 grid ordered by columns (each full column = 1 tenth = 0,1!)
+  let cellsHtml='';
+  for(let r=0;r<10;r++){
+    for(let c=0;c<10;c++){
+      const idx=c*10+r; // column-major so 0..9 fills col 0 (one tenth strip!)
+      const active=idx<k;
+      const isTenthBoundary=c>0&&r===0;
+      cellsHtml+=`<button type="button" class="dec-cell ${active?'on':''} ${c%2===1?'alt-col':''}" data-dec-cell="${idx}" aria-label="${tx('Polje','Поље')} ${idx+1}/100" aria-pressed="${active}"></button>`;
+    }
+  }
+
+  const ch=st.decChallenge;
+  root.innerHTML=`
+    <div class="ilab-card">
+      <div class="ilab-challenge-box">
+        <div class="ilab-challenge-prompt">
+          ${ch
+            ?`🎯 ${tx('Izazov: oboji tačno','Изазов: обоји тачно')} <b>${tx(ch.labelLatn,ch.labelCyrl)}</b>`
+            :`🟦 ${tx('Oboji stote delove celine (1 kolona = 1 desetina = 0,1) i uporedi decimalni zapis, razlomak i procenat — posebno 0,4 naspram 0,04!','Обоји стоте делове целине (1 колона = 1 десетина = 0,1) и упореди децимални запис, разломак и проценат — посебно 0,4 наспрам 0,04!')}`}
+        </div>
+        <div class="ilab-challenge-actions">
+          ${ch?`<button type="button" class="ilab-btn primary" data-dec-check>✓ ${tx('Proveri','Провери')}</button>`:''}
+          <button type="button" class="ilab-btn ${ch?'':'primary'}" data-dec-new>🎯 ${ch?tx('Novi izazov','Нови изазов'):tx('Pokreni izazov','Покрени изазов')}</button>
+          ${st.decScore?`<span class="ilab-btn" style="cursor:default">★ ${tx('Pogodaka','Погодака')}: ${st.decScore}</span>`:''}
+        </div>
+      </div>
+      ${st.decFb?`<p class="ilab-feedback ${st.decFb.ok?'ok':'err'}">${st.decFb.msg}</p>`:''}
+
+      <div class="dec-lab-layout">
+        <div class="dec-grid-wrap">
+          <div class="dec-grid-caption">
+            <span>${tx('1 ceo kvadrat = 100 stotih delova','1 цео квадрат = 100 стотих делова')}</span>
+            <b>${k} / 100</b>
+          </div>
+          <div class="dec-grid" role="group" aria-label="${tx('Decimalna mreža 10 puta 10','Децимална мрежа 10 пута 10')}">
+            ${cellsHtml}
+          </div>
+          <div class="dec-quick-steps">
+            <button type="button" class="ilab-btn" data-dec-delta="-10">− 0,1</button>
+            <button type="button" class="ilab-btn" data-dec-delta="-1">− 0,01</button>
+            <button type="button" class="ilab-btn" data-dec-delta="1">+ 0,01</button>
+            <button type="button" class="ilab-btn" data-dec-delta="10">+ 0,1</button>
+            <button type="button" class="ilab-btn" data-dec-set="0">↺ ${tx('Očisti','Очисти')}</button>
+          </div>
+        </div>
+
+        <div class="dec-side-panel">
+          <div class="ilab-slider-card">
+            <div class="ilab-slider-head">
+              <span>${tx('Obojenih stotih delova','Обојених стотих делова')}</span>
+              <strong>${k} / 100 (${dec.short})</strong>
+            </div>
+            <input type="range" class="ilab-range" min="0" max="100" step="1" value="${k}" data-dec-range aria-label="${tx('Broj obojenih stotih delova','Број обојених стотих делова')}">
+            <div class="ilab-presets">
+              ${presets.map(p=>`<button type="button" class="ilab-preset ${k===p.v?'active':''}" data-dec-set="${p.v}">${p.lbl}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="ilab-readout-grid dec-readouts">
+            <div class="ilab-stat"><span>${tx('Decimalni zapis','Децимални запис')}</span><strong>${decDisplay}</strong></div>
+            <div class="ilab-stat"><span>${tx('Razlomak','Разломак')}</span><strong>${fracSimple}</strong></div>
+            <div class="ilab-stat"><span>${tx('Desetine i stotine','Десетине и стотине')}</span><strong>${tenths} ${tx('des.','дес.')} + ${hundredths} ${tx('stot.','стот.')}</strong></div>
+            <div class="ilab-stat"><span>${tx('Procenat','Проценат')}</span><strong>${k}%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  function setDec(v){
+    st.decCount=Math.max(0,Math.min(100,Math.round(v)));
+    st.decFb=null;
+    renderDecimalGridLab(root);
+  }
+  root.querySelectorAll('[data-dec-cell]').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.decCell);
+    const next=(idx+1===st.decCount)?idx:idx+1;
+    setDec(next);
+  }));
+  const rangeEl=root.querySelector('[data-dec-range]');
+  if(rangeEl){
+    const onRange=e=>{const next=Number(e.target.value);if(next!==st.decCount)setDec(next)};
+    rangeEl.addEventListener('input',onRange);
+    rangeEl.addEventListener('change',onRange);
+  }
+  root.querySelectorAll('[data-dec-delta]').forEach(b=>b.addEventListener('click',()=>setDec(st.decCount+Number(b.dataset.decDelta))));
+  root.querySelectorAll('[data-dec-set]').forEach(b=>b.addEventListener('click',()=>setDec(Number(b.dataset.decSet))));
+  root.querySelector('[data-dec-new]')?.addEventListener('click',()=>{
+    const pool=DEC_TARGETS.filter(x=>x!==st.decChallenge);
+    st.decChallenge=pool[Math.floor(Math.random()*pool.length)];
+    st.decFb=null;
+    renderDecimalGridLab(root);
+  });
+  root.querySelector('[data-dec-check]')?.addEventListener('click',()=>{
+    if(!st.decChallenge)return;
+    if(st.decCount===st.decChallenge.val){
+      st.decScore++;
+      st.decFb={ok:true,msg:`✓ ${tx('Bravo! Tačno si obojio','Браво! Тачно си обојио')} ${tx(st.decChallenge.labelLatn,st.decChallenge.labelCyrl)} (${st.decCount}/100)!`};
+    }else{
+      const hint=st.decCount<st.decChallenge.val
+        ?tx('Potrebno je da obojiš još kvadratića (1 cela kolona = 0,1).','Потребно је да обојиш још квадратића (1 цела колона = 0,1).')
+        :tx('Obojio si malo više — smanji broj obojenih kvadratića.','Обојио си мало више — смањи број обојених квадратића.');
+      st.decFb={ok:false,msg:`✗ ${tx('Trenutno je obojeno','Тренутно је обојено')} ${formatDecSr(st.decCount).short} (${st.decCount}/100). ${hint}`};
+    }
+    renderDecimalGridLab(root);
+  });
+}
 
 function labTypeFor(id){return LAB_MAP[id]||null}
 
@@ -154,8 +306,8 @@ function buildProtractorSvg(deg){
     }
   }
 
-  const labelBx=deg<=12?cx+R:deg>=168?cx-R:cx+(R+19)*Math.cos(rad);
-  const labelBy=deg<=12||deg>=168?cy-16:cy-(R+19)*Math.sin(rad)+4;
+  const labelBx=deg<=12?cx+R+18:deg>=168?cx-R-18:cx+(R+19)*Math.cos(rad);
+  const labelBy=deg<=12||deg>=168?cy-12:cy-(R+19)*Math.sin(rad)+4;
 
   return `
     <svg class="ilab-svg ilab-protractor-svg" data-ilab-protractor-svg viewBox="0 0 420 245" role="img" aria-label="${tx('Interaktivni uglomer','Интерактивни угломер')} ${deg}°">
@@ -234,7 +386,15 @@ function renderProtractor(root){
     st.angleFb=null;
     renderProtractor(root);
   }
-  root.querySelector('[data-ilab-angle-range]')?.addEventListener('input',e=>setAngle(Number(e.target.value)));
+  const rangeEl=root.querySelector('[data-ilab-angle-range]');
+  if(rangeEl){
+    const onRange=e=>{
+      const next=Number(e.target.value);
+      if(next!==st.angle)setAngle(next);
+    };
+    rangeEl.addEventListener('input',onRange);
+    rangeEl.addEventListener('change',onRange);
+  }
   root.querySelectorAll('[data-ilab-angle-step]').forEach(b=>b.addEventListener('click',()=>setAngle(st.angle+Number(b.dataset.ilabAngleStep))));
   root.querySelectorAll('[data-ilab-angle-set]').forEach(b=>b.addEventListener('click',()=>setAngle(Number(b.dataset.ilabAngleSet))));
   root.querySelector('[data-ilab-angle-new]')?.addEventListener('click',()=>{
@@ -924,6 +1084,11 @@ function mount(id,container){
       eyebrow:tx('INTERAKTIVNA LABORATORIJA · DELJIVOST','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · ДЕЉИВОСТ'),
       title:tx('Eratostenovo sito i vizuelni NZD / NZS','Ератостеново сито и визуелни НЗД / НЗС'),
       desc:tx('Precrtaj sadržaoce prostih brojeva u situ od 1 do 60 ili istraži rastavljanje na proste činioce, NZD i NZS kroz Venov dijagram.','Прецртај садржаоце простих бројева у ситу од 1 до 60 или истражи растављање на просте чиниоце, НЗД и НЗС кроз Венов дијаграм.')
+    },
+    'decimal-grid':{
+      eyebrow:tx('INTERAKTIVNA LABORATORIJA · DECIMALNI BROJEVI','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · ДЕЦИМАЛНИ БРОЈЕВИ'),
+      title:tx('Decimalna mreža 10×10 (Razlomak ↔ Decimalni ↔ %)','Децимална мрежа 10×10 (Разломак ↔ Децимални ↔ %)') ,
+      desc:tx('Oboji delove celine od 100 stotina i uživo vidi zašto je 0,4 deset puta veće od 0,04 i kako se razlomci pretvaraju u decimalni zapis.','Обоји делове целине од 100 стотина и уживо види зашто је 0,4 десет пута веће од 0,04 и како се разломци претварају у децимални запис.')
     }
   }[type];
 
@@ -947,6 +1112,7 @@ function mount(id,container){
   else if(type==='venn')renderVennLab(mountEl);
   else if(type==='symmetry')renderSymmetryLab(mountEl);
   else if(type==='sieve-nzd')renderSieveNzdLab(mountEl);
+  else if(type==='decimal-grid')renderDecimalGridLab(mountEl);
   return true;
 }
 
@@ -962,6 +1128,7 @@ if(typeof MutationObserver!=='undefined'&&document.documentElement){
     else if(type==='venn')renderVennLab(el);
     else if(type==='symmetry')renderSymmetryLab(el);
     else if(type==='sieve-nzd')renderSieveNzdLab(el);
+    else if(type==='decimal-grid')renderDecimalGridLab(el);
   }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 

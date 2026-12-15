@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html", "podsetnik.html", "takmicenje.html"]
+HTML_PAGES = ["index.html", "oblast.html", "lekcija.html", "pametno-vezbanje.html", "podsetnik.html", "takmicenje.html", "izvestaj.html"]
 REMOVED_CLASSROOM_FILES = [
     "cas.html",
     "classroom.js",
@@ -117,6 +117,7 @@ def check_html_and_css_standards() -> None:
 
     a11y_css = (ROOT / "theme-a11y.css").read_text(encoding="utf-8")
     for token in [
+        "[hidden]",
         ":focus-visible",
         "prefers-reduced-motion",
         'data-theme="dark"',
@@ -296,9 +297,18 @@ for (const [inp, exp] of pnCases) {
   if (!ok) errs.push(`parseNumber("${inp}") => ${got}, ocekivano ${exp}`);
 }
 
-// Load Lesson Studio + Workbooks + Written Exams + Visuals + Labs + Search + Progress + route catalog + Podsetnik + Takmicenje
-for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','interactive-labs.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js','takmicenje.js']) {
+// Load Lesson Studio + Workbooks + Written Exams + Visuals + Labs + Search + Progress + route catalog + Podsetnik + Takmicenje + Izvestaj
+for (const f of ['workbook-helpers.js','workbook-data-1.js','workbook-data-2.js','workbook-data-3.js','written-exams-data.js','lesson-visuals.js','interactive-labs.js','lesson-studio.js','site-search.js','progress.js','route-loader.js','podsetnik.js','takmicenje.js','izvestaj.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+}
+if (!sandbox.MatematikONReport || typeof sandbox.MatematikONReport.collectReportData !== 'function') {
+  errs.push('MatematikONReport nije inicijalizovan');
+}
+if (sandbox.MatematikONLabs?.labTypeFor('decimalni-zapis') !== 'decimal-grid') {
+  errs.push('Lab 6 (decimal-grid) nije povezan na decimalni-zapis');
+}
+if (typeof sandbox.MatematikONSmartPractice.readMistakes !== 'function' || typeof sandbox.MatematikONSmartPractice.mistakesForArea !== 'function') {
+  errs.push('Moja sveska grešaka API nedostaje u MatematikONSmartPractice');
 }
 const workbooks = sandbox.MatematikONWorkbooks || {};
 const writtenExams = sandbox.MatematikONWrittenExams || {};

@@ -9,7 +9,8 @@ const AREAS={
   testovi:L('Testovi','Тестови'),
   vezbanje:L('Pametno vežbanje','Паметно вежбање'),
   podsetnik:L('Podsetnik','Подсетник'),
-  takmicenje:L('Takmičarski kutak','Такмичарски кутак')
+  takmicenje:L('Takmičarski kutak','Такмичарски кутак'),
+  izvestaj:L('Izveštaj','Извештај')
 };
 
 const CYR_TO_LAT={
@@ -112,17 +113,19 @@ const ITEMS=[
   /* Pametno vežbanje */
   {id:'sp-deljivost',url:'/pametno-vezbanje.html?oblast=deljivost',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Prirodni brojevi i deljivost','Паметно вежбање — Природни бројеви и дељивост'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
   {id:'sp-skupovi',url:'/pametno-vezbanje.html?oblast=skupovi',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Skupovi','Паметно вежбање — Скупови'),k:'interaktivno vezbanje nivoi venov dijagram zadaci'},
-  {id:'sp-razlomci',url:'/pametno-vezbanje.html?oblast=razlomci',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Razlomci i decimalni','Паметно веžбање — Разломци и децимални'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
+  {id:'sp-razlomci',url:'/pametno-vezbanje.html?oblast=razlomci',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Razlomci i decimalni','Паметно вежбање — Разломци и децимални'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
   {id:'sp-geometrija',url:'/pametno-vezbanje.html?oblast=geometrija',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Geometrija','Паметно вежбање — Геометрија'),k:'interaktivno vezbanje nivoi uglovi kruznica zadaci'},
 
   /* Alati i podsetnici */
   {id:'podsetnik-formula',url:'/podsetnik.html',area:'podsetnik',kind:'tool',t:L('Podsetnik svih formula 5. razreda','Подсетник свих формула 5. разреда'),k:'formule podsetnik puskice pravila definicije stampa pdf sva pravila 5 razred obim povrsina'},
-  {id:'takmicenje-5',url:'/takmicenje.html',area:'takmicenje',kind:'tool',t:L('Takmičarski kutak — 5. razred (15 zadataka)','Такмичарски кутак — 5. разред (15 задатака)'),k:'takmicenje opstinsko okruzno olimpijada mozgalice napredni daroviti tezi zadaci'}
+  {id:'takmicenje-5',url:'/takmicenje.html',area:'takmicenje',kind:'tool',t:L('Takmičarski kutak — 5. razred (15 zadataka)','Такмичарски кутак — 5. разред (15 задатака)'),k:'takmicenje opstinsko okruzno olimpijada mozgalice napredni daroviti tezi zadaci'},
+  {id:'izvestaj-napretka',url:'/izvestaj.html',area:'izvestaj',kind:'tool',t:L('Moj izveštaj napretka (A4 štampa + kopija)','Мој извештај напретка (А4 штампа + копија)'),k:'izvestaj napredak ocene rezultati stampa pdf roditelji nastavnik export import kopija json sveska gresaka'}
 ];
 
 const QUICK_CHIPS=[
   L('Formule','Формуле'),
   L('Takmičenje','Такмичење'),
+  L('Izveštaj','Извештај'),
   L('Razlomci','Разломци'),
   L('Skraćivanje','Скраћивање'),
   L('NZD i NZS','НЗД и НЗС'),
