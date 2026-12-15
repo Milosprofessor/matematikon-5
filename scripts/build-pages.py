@@ -40,11 +40,6 @@ def main() -> None:
     if DEST.exists():
         shutil.rmtree(DEST)
     shutil.copytree(SOURCE, DEST)
-    audio_src = ROOT / 'audio'
-    audio_count = 0
-    if audio_src.is_dir():
-        shutil.copytree(audio_src, DEST / 'audio')
-        audio_count = sum(1 for p in (DEST / 'audio').rglob('*.mp3'))
     filenames = {path.name for path in SOURCE.iterdir() if path.is_file()}
     changed = 0
     for file in DEST.iterdir():
@@ -80,9 +75,9 @@ def main() -> None:
                 problems.append(f'{file.name}: missing asset {match.group(1)}')
     if problems:
         sys.exit('\n'.join(problems))
-    if len([p for p in DEST.iterdir() if p.is_file()]) != len(filenames) + 1:
+    if len(list(DEST.iterdir())) != len(filenames) + 1:
         sys.exit('Unexpected published file count')
-    print(f'GitHub Pages build OK: {len(filenames)} source files, {changed} rewritten files, {audio_count} audio clips')
+    print(f'GitHub Pages build OK: {len(filenames)} source files, {changed} rewritten files')
 
 
 if __name__ == '__main__':

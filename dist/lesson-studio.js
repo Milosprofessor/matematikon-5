@@ -3,52 +3,7 @@ const NOTEBOOK_KEY='matematikon-notebook-v1';
 const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set();
-let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45,speakingBtn=null,activeAudio=null;
-
-function stopSpeech(){
-  if(activeAudio){
-    try{activeAudio.pause();activeAudio.currentTime=0;activeAudio.removeAttribute('src');activeAudio.load()}catch(e){}
-    activeAudio=null;
-  }
-  if(speakingBtn){
-    speakingBtn.classList.remove('is-speaking','is-loading');
-    speakingBtn.textContent='🔊 '+tx('Pročitaj','Прочитај');
-    speakingBtn=null;
-  }
-}
-function toggleSpeech(clipKey,btn){
-  if(typeof Audio==='undefined'||!clipKey)return;
-  if(speakingBtn===btn){stopSpeech();return}
-  stopSpeech();
-  const url=`./audio/tts/${encodeURIComponent(clipKey)}.mp3`;
-  const audio=new Audio(url);
-  audio.preload='auto';
-  activeAudio=audio;
-  speakingBtn=btn;
-  btn.classList.add('is-speaking','is-loading');
-  btn.textContent='⏳ '+tx('Učitavam…','Учитавам…');
-  audio.addEventListener('playing',()=>{
-    if(activeAudio!==audio)return;
-    btn.classList.remove('is-loading');
-    btn.textContent='⏹ '+tx('Zaustavi','Заустави');
-  });
-  audio.addEventListener('ended',()=>{if(activeAudio===audio)stopSpeech()});
-  audio.addEventListener('error',()=>{
-    if(activeAudio!==audio)return;
-    stopSpeech();
-    btn.textContent='⚠️ '+tx('Audio nedostupan','Аудио недоступан');
-    setTimeout(()=>{if(btn&&speakingBtn!==btn)btn.textContent='🔊 '+tx('Pročitaj','Прочитај')},2400);
-  });
-  const playPromise=audio.play();
-  if(playPromise&&typeof playPromise.catch==='function'){
-    playPromise.catch(()=>{
-      if(activeAudio!==audio)return;
-      stopSpeech();
-    });
-  }
-}
-function hasTts(){return typeof window!=='undefined'&&typeof Audio!=='undefined'}
-if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){window.addEventListener('pagehide',stopSpeech)}
+let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45;
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
@@ -954,7 +909,6 @@ function renderWrittenExam(id,exam,container){
                 <div class="nb-task-actions">
                   <button type="button" class="nb-btn hint-btn" data-nb-hint="${idx}" aria-expanded="${hintOpen}">💡 ${tx('Pomoć (nagoveštaj)','Помоћ (наговештај)')}</button>
                   <button type="button" class="nb-btn sol-btn" data-nb-sol="${idx}" aria-expanded="${solOpen}">${solOpen?tx('✕ Sakrij postupak i bodovanje','✕ Сакриј поступак и бодовање'):tx('✓ Prikaži ceo postupak i bodovanje','✓ Прикажи цео поступак и бодовање')}</button>
-                  ${hasTts()?`<button type="button" class="nb-btn tts-btn" data-tts-exam="${idx}">🔊 ${tx('Pročitaj','Прочитај')}</button>`:''}
                 </div>
                 <div class="nb-panel nb-hint-panel" data-nb-hint-panel="${idx}" ${hintOpen?'':'hidden'}>
                   <strong>💡 ${tx('Nagoveštaj:','Наговештај:')}</strong>
@@ -1028,17 +982,12 @@ function renderWrittenExam(id,exam,container){
     examSecondsLeft=(examTimerMode||exam.durationMin||45)*60;
     updateClockUi();
   });
-  container.querySelectorAll('[data-tts-exam]').forEach(btn=>btn.addEventListener('click',()=>{
-    const idx=Number(btn.dataset.ttsExam);
-    if(tasks[idx])toggleSpeech(`ex-${id}-${grp}-${idx}`,btn);
-  }));
   container.querySelector('[data-exam-print]')?.addEventListener('click',()=>{window.print()});
 
   /* Prebacivanje između Grupe A i Grupe B */
   container.querySelectorAll('[data-exam-group]').forEach(btn=>btn.addEventListener('click',()=>{
     const nextGrp=btn.dataset.examGroup==='B'?'B':'A';
     if(nextGrp===grp)return;
-    stopSpeech();
     activeExamGroup=nextGrp;
     openHints=new Set();
     openSols=new Set();
@@ -1299,7 +1248,6 @@ function render(){
                   <div class="nb-task-actions">
                     <button type="button" class="nb-btn hint-btn" data-nb-hint="${task._idx}" aria-expanded="${hintOpen}">💡 ${tx('Pomoć (nagoveštaj)','Помоћ (наговештај)')}</button>
                     <button type="button" class="nb-btn sol-btn" data-nb-sol="${task._idx}" aria-expanded="${solOpen}">${solOpen?tx('✕ Sakrij postupak i rešenje','✕ Сакриј поступак и решење'):tx('✓ Prikaži postupak i rešenje','✓ Прикажи поступак и решење')}</button>
-                    ${hasTts()?`<button type="button" class="nb-btn tts-btn" data-tts-nb="${task._idx}">🔊 ${tx('Pročitaj','Прочитај')}</button>`:''}
                   </div>
                   <div class="nb-panel nb-hint-panel" data-nb-hint-panel="${task._idx}" ${hintOpen?'':'hidden'}>
                     <strong>💡 ${tx('Nagoveštaj:','Наговештај:')}</strong>
@@ -1442,10 +1390,6 @@ function render(){
     if(open)openHints.add(idx);else openHints.delete(idx);
     btn.setAttribute('aria-expanded',String(open));
   }));
-  container.querySelectorAll('[data-tts-nb]').forEach(btn=>btn.addEventListener('click',()=>{
-    const idx=Number(btn.dataset.ttsNb);
-    if(tasks[idx])toggleSpeech(`nb-${id}-${idx}`,btn);
-  }));
   container.querySelectorAll('[data-nb-sol]').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=Number(btn.dataset.nbSol);
     const panel=container.querySelector(`[data-nb-sol-panel="${idx}"]`);
@@ -1459,7 +1403,6 @@ function render(){
 }
 
 function mount(entry,stage){
-  stopSpeech();
   activeEntry=entry;
   activeStage=stage;
   if(!entry||!stage)return;
