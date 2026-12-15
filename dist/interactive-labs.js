@@ -127,7 +127,7 @@ function buildProtractorSvg(deg){
   const textCol=dark?'#e7ebff':'#22184a';
   const baseRay=dark?'#cbd5f5':'#251b4d';
 
-  let ticks='';
+  let ticks='',tickLabels='';
   for(let d=0;d<=180;d++){
     const a=d*Math.PI/180;
     const is10=d%10===0,is5=d%5===0;
@@ -138,7 +138,7 @@ function buildProtractorSvg(deg){
     if(d%30===0){
       const lr=R-36;
       const lx=cx+lr*Math.cos(a),ly=d===0||d===180?cy-8:cy-lr*Math.sin(a)+4;
-      ticks+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="${textCol}">${d}°</text>`;
+      tickLabels+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="${textCol}" paint-order="stroke" stroke="${bgFill}" stroke-width="5" stroke-linejoin="round">${d}°</text>`;
     }
   }
 
@@ -154,6 +154,9 @@ function buildProtractorSvg(deg){
     }
   }
 
+  const labelBx=deg<=12?cx+R:deg>=168?cx-R:cx+(R+19)*Math.cos(rad);
+  const labelBy=deg<=12||deg>=168?cy-16:cy-(R+19)*Math.sin(rad)+4;
+
   return `
     <svg class="ilab-svg ilab-protractor-svg" data-ilab-protractor-svg viewBox="0 0 420 245" role="img" aria-label="${tx('Interaktivni uglomer','Интерактивни угломер')} ${deg}°">
       <path d="M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy} Z" fill="${bgFill}" stroke="${ringStroke}" stroke-width="2.2"/>
@@ -163,11 +166,12 @@ function buildProtractorSvg(deg){
       ${sector}
       <line x1="${cx}" y1="${cy}" x2="${cx+R+8}" y2="${cy}" stroke="${baseRay}" stroke-width="3.2" stroke-linecap="round"/>
       <line x1="${cx}" y1="${cy}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${info.color}" stroke-width="3.6" stroke-linecap="round"/>
+      ${tickLabels}
       <circle cx="${cx}" cy="${cy}" r="6" fill="${ringStroke}"/>
       <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9" fill="${info.color}" stroke="#ffffff" stroke-width="2.4"/>
-      <text x="${cx+R+14}" y="${cy+4}" font-size="13" font-weight="800" fill="${textCol}">A</text>
-      <text x="${cx-4}" y="${cy+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${textCol}">O</text>
-      <text x="${(cx+(R+19)*Math.cos(rad)).toFixed(1)}" y="${(cy-(R+19)*Math.sin(rad)+4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${info.color}">B</text>
+      <text x="${cx+R+4}" y="${cy+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${textCol}">A</text>
+      <text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="13" font-weight="800" fill="${textCol}">O</text>
+      <text x="${labelBx.toFixed(1)}" y="${labelBy.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="${info.color}">B</text>
     </svg>
   `;
 }

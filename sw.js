@@ -1,4 +1,4 @@
-const CACHE_NAME='matematikon-5-v7';
+const CACHE_NAME='matematikon-5-v8';
 const CORE_URLS=[
   './',
   './index.html',

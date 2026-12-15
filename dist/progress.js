@@ -110,7 +110,7 @@ if(target){
 document.querySelectorAll('.lesson-card[data-lesson-id]').forEach(card=>{
   const id=card.dataset.lessonId,item=data.items.find(x=>x[0]===id),isTest=item&&item[3]==='test',complete=item&&!item[3]&&Boolean(state.completed[id]),badge=card.querySelector('.completion-badge');
   card.classList.toggle('completed',complete);
-  if(badge){badge.hidden=!complete;badge.textContent=text('✓ Završeno','✓ Завршено')}
+  if(badge){badge.hidden=!complete;badge.textContent=complete?text('✓ Završeno','✓ Завршено'):''}
   let row=card.querySelector('.card-progress-row');
   const pills=[];
   if(isTest){

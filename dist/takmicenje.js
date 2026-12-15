@@ -30,14 +30,23 @@ const RAW_TASKS=[
   {
     id:'ol-02',area:'prirodni',rank:'opstinsko',
     title:'Dvocifren broj i zamenjene cifre',
-    prompt:'Zbir dvocifrenog broja ab i broja ba dobijenog zamenom njegovih cifara iznosi 143. Ako je cifra desetica a za 3 veća od cifre jedinica b, odredi broj ab.',
-    hint1:'Zapiši oba broja u dekadnom obliku: ab = 10 · a + b i ba = 10 · b + a.',
-    hint2:'Njihov zbir je 11 · (a + b) = 143, odakle odmah dobijaš a + b = 13.',
+    prompt:[
+      'Zbir dvocifrenog broja ab i broja ba dobijenog zamenom njegovih cifara iznosi 143. Ako je cifra desetica a za 3 veća od cifre jedinica b, odredi broj ab.',
+      'Збир двоцифреног броја ab и броја ba добијеног заменом његових цифара износи 143. Ако је цифра десетица a за 3 већа од цифре јединица b, одреди број ab.'
+    ],
+    hint1:[
+      'Zapiši oba broja u dekadnom obliku: ab = 10 · a + b i ba = 10 · b + a.',
+      'Запиши оба броја у декадном облику: ab = 10 · a + b и ba = 10 · b + a.'
+    ],
+    hint2:[
+      'Njihov zbir je 11 · (a + b) = 143, odakle odmah dobijaš a + b = 13.',
+      'Њихов збир је 11 · (a + b) = 143, одакле одмах добијаш a + b = 13.'
+    ],
     steps:[
-      'Dekadni zapis: ab = 10 · a + b i ba = 10 · b + a.',
-      'Saberemo: (10 · a + b) + (10 · b + a) = 11 · a + 11 · b = 11 · (a + b) = 143.',
-      'Podelimo sa 11: a + b = 143 : 11 = 13. Po uslovu je a = b + 3.',
-      'Zamenimo: (b + 3) + b = 13 ⇒ 2 · b = 10 ⇒ b = 5 i a = 8. Provera: 85 + 58 = 143.'
+      ['Dekadni zapis: ab = 10 · a + b i ba = 10 · b + a.','Декадни запис: ab = 10 · a + b и ba = 10 · b + a.'],
+      ['Saberemo: (10 · a + b) + (10 · b + a) = 11 · a + 11 · b = 11 · (a + b) = 143.','Саберемо: (10 · a + b) + (10 · b + a) = 11 · a + 11 · b = 11 · (a + b) = 143.'],
+      ['Podelimo sa 11: a + b = 143 : 11 = 13. Po uslovu je a = b + 3.','Поделимо са 11: a + b = 143 : 11 = 13. По услову је a = b + 3.'],
+      ['Zamenimo: (b + 3) + b = 13 ⇒ 2 · b = 10 ⇒ b = 5 i a = 8. Provera: 85 + 58 = 143.','Заменимо: (b + 3) + b = 13 ⇒ 2 · b = 10 ⇒ b = 5 и a = 8. Провера: 85 + 58 = 143.']
     ],
     answer:'Traženi dvocifreni broj je 85.'
   },

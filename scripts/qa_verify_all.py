@@ -140,6 +140,9 @@ def check_html_and_css_standards() -> None:
         fail("site-search.js: pogrešan localStorage ključ (matematikon-progress-v1 umesto matematikon-learning-v1)")
 
     studio_css = (ROOT / "lesson-studio.css").read_text(encoding="utf-8")
+    site_css = (ROOT / "site.css").read_text(encoding="utf-8")
+    if ".completion-badge[hidden]" not in site_css:
+        fail("site.css: nedostaje .completion-badge[hidden]{display:none!important} (sprečava lažni prikaz ✓ Završeno na nezavršenim karticama)")
     for token in [
         ".ppt-window",
         ".ppt-window:fullscreen",
